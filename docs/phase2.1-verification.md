@@ -99,3 +99,15 @@ Review UI: **http://localhost:5173**. API contracts: **http://localhost:8000/api
 - The application remains a local portfolio MVP. Public authentication, tenancy, TLS and deployment operations are outside this phase.
 
 **No blocker remains for local Phase 2.1 design review.** The application is left running. Implementation stops here pending approval for Phase 3 or any external publication.
+
+## Appearance-menu refinement
+
+The subsequent appearance-menu change replaces the native select with the same shared `PreferenceMenu` used by language selection. Trigger spacing, glass surface, checked-option background/check mark, collapsed positioning and menu motion now match. Existing light/dark/system behaviour, storage, locale and analytical scope remain unchanged.
+
+Arrow keys and Home/End navigate options, Escape restores trigger focus, Tab leaves and dismisses the menu, and outside clicks close it. The mobile menu dismisses independently of its parent navigation dialog. The shared component also retains the compact language control inside order details. Capture regeneration uses the updated menu interaction, preserving all earlier screenshot pixels.
+
+Focused browser checks passed (**2 tests / 3.9s**), including matched trigger geometry, no analytical refetch, persisted appearance, keyboard/focus behaviour, collapsed positioning and 320px Chinese navigation. TypeScript and Vite production build passed; the production web image was rebuilt and recreated. No analytical/backend logic changed, so Pytest was not rerun for this presentation-only refinement.
+
+The final complete Playwright suite against the updated production build passed: **41 tests / 2.5 minutes**, including both locales/themes, all five viewport widths, existing workflows and automated accessibility checks. Logs are retained locally in ignored `data/appearance-menu-browser-final.log`.
+
+[Desktop/mobile light-menu captures](screenshots/appearance-menu/README.md) document the actual production build. The local application remains at http://localhost:5173; no external publication was performed.

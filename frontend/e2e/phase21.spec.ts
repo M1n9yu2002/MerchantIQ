@@ -56,7 +56,10 @@ test("language is immediate, persistent and does not refetch or reset table stat
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-TW");
   await ready(page);
-  await page.getByLabel("外觀", { exact: true }).selectOption("dark");
+  await page.getByRole("button", { name: "外觀", exact: true }).click();
+  await page
+    .getByRole("menuitemradio", { name: "深色外觀", exact: true })
+    .click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await language(page, "English");
   await expect(page.locator("html")).toHaveAttribute("lang", "en-GB");
@@ -308,15 +311,13 @@ test("narrow Chinese daily axis is readable and stays within the plot", async ({
   await page.addInitScript(() => localStorage.setItem("mqi-locale", "zh-TW"));
   await page.goto("/?start=2018-08-01&end=2018-08-31");
   await ready(page);
-  const ticks = await page
-    .locator("[data-axis-tick]")
-    .evaluateAll((nodes) =>
-      nodes.map((n) => ({
-        text: n.textContent,
-        left: n.getBoundingClientRect().left,
-        right: n.getBoundingClientRect().right,
-      })),
-    );
+  const ticks = await page.locator("[data-axis-tick]").evaluateAll((nodes) =>
+    nodes.map((n) => ({
+      text: n.textContent,
+      left: n.getBoundingClientRect().left,
+      right: n.getBoundingClientRect().right,
+    })),
+  );
   expect(ticks.length).toBeGreaterThan(1);
   for (let i = 1; i < ticks.length; i++)
     expect(ticks[i].left).toBeGreaterThanOrEqual(ticks[i - 1].right);

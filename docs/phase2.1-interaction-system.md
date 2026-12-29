@@ -14,9 +14,9 @@ Text panels enter by translation without fading the entire text layer: an initia
 
 The native dialog provides modal semantics and background inertness. Focus is trapped at its boundaries and restored to the originating control; body scrolling is restored on unmount. Table column positions have stable keys across translation so the originating order link remains connected when the drawer language changes. The drawer scrolls independently, and mobile uses a full-screen view.
 
-## Language menu
+## Shared language and appearance menus
 
-The labelled Language control supports expanded/collapsed sidebar layouts and a compact order-drawer variant. Menu items expose their checked language. Arrow keys, Home/End, Escape, outside click and focus return are supported. Selecting a language updates the store immediately without navigating or resetting analytical state.
+Language and appearance use the same `PreferenceMenu` component, button geometry, glass surface, checked-option highlight, check mark and entrance/exit styling. This replaces the native appearance select while retaining the existing system/light/dark preference and storage key. The labelled Language control supports expanded/collapsed sidebar layouts and a compact order-drawer variant. Menu items expose their checked language. Arrow keys, Home/End, Escape, outside click and focus return are supported. Menu items are reached through arrow keys rather than separate Tab stops; Tab leaves and dismisses the menu. Selecting a language updates the store immediately without navigating or resetting analytical state.
 
 ## Filters, charts and data states
 

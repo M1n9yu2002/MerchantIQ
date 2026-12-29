@@ -1,0 +1,23 @@
+{
+  "capturedAt": "2026-12-29T08:55:58.917203+00:00",
+  "baseline": "c8a237d",
+  "source": "Local production Docker build, real Olist data",
+  "captures": [
+    {
+      "file": "desktop-light.png",
+      "locale": "zh-TW",
+      "appearance": "light",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "a5d8f4d8ed96c436cce8d98118c7319cc10fdb2d602948980063a964cf0b34f3"
+    },
+    {
+      "file": "mobile-light.png",
+      "locale": "zh-TW",
+      "appearance": "light",
+      "width": 390,
+      "height": 844,
+      "sha256": "d467e2dc27760ae68819a8af3241450fea0e9bf66b4d73760761cda0667b91b1"
+    }
+  ]
+}

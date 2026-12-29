@@ -38,13 +38,19 @@ test("sidebar state, keyboard navigation, appearance and system preference persi
   await expect(
     page.getByRole("button", { name: "Customers", exact: true }),
   ).toBeFocused();
-  await page.getByLabel("Appearance", { exact: true }).selectOption("dark");
+  await page.getByRole("button", { name: "Appearance", exact: true }).click();
+  await page
+    .getByRole("menuitemradio", { name: "Dark appearance", exact: true })
+    .click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();
-  await expect(page.getByLabel("Appearance", { exact: true })).toHaveValue(
-    "dark",
-  );
-  await page.getByLabel("Appearance", { exact: true }).selectOption("system");
+  await expect(
+    page.getByRole("button", { name: "Appearance", exact: true }),
+  ).toContainText("Dark appearance");
+  await page.getByRole("button", { name: "Appearance", exact: true }).click();
+  await page
+    .getByRole("menuitemradio", { name: "System appearance", exact: true })
+    .click();
   await page.emulateMedia({ colorScheme: "light" });
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.emulateMedia({ colorScheme: "dark" });

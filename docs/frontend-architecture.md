@@ -72,7 +72,7 @@ Existing backend oracles remain the authority for money, joins, grains, cohorts 
 
 ## Phase 2.1 extensions
 
-`messages.ts` and `i18n.ts` provide the central typed bilingual catalog, subscribed locale state and source-safe formatting. `LanguageControl.tsx` owns the accessible radio menu; `BrandMark.tsx` owns the product mark. Neither locale nor appearance enters an analytical request key. Stable column keys retain originating order-link focus when language changes inside a modal.
+`messages.ts` and `i18n.ts` provide the central typed bilingual catalog, subscribed locale state and source-safe formatting. `PreferenceMenu.tsx` owns the shared accessible radio-menu presentation and keyboard/dismissal behaviour. `LanguageControl.tsx` and `AppearanceControl.tsx` supply their options and state; `BrandMark.tsx` owns the product mark. Neither locale nor appearance enters an analytical request key. Stable column keys retain originating order-link focus when language changes inside a modal.
 
 `analytics/KeyInsights.tsx` presents server-calculated evidence, not client-side estimates. `backend/experience.py` registers two additive read-only routes using the original filter dependency, order-grain scope and query helpers. `/api/timeseries` returns real day/week/month observations, while `/api/insights` returns complete-scope period, concentration and delivery evidence. Their definitions are documented in [KPI contracts](kpis.md); the original five API snapshots remain exactly equal to the baseline.
 

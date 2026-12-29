@@ -15,10 +15,10 @@ import {
   BookOpen,
   Code2,
   ChartNoAxesCombined,
-  SunMoon,
 } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { LanguageControl } from "./LanguageControl";
+import { AppearanceControl } from "./AppearanceControl";
 import { Dialog } from "./components";
 import { useAppearance, usePreference, useDismiss } from "./ui";
 const destinations = [
@@ -160,19 +160,7 @@ export function Shell({
           </a>
         </nav>
         <LanguageControl />
-        <label className="appearance-control" title={tr("Appearance")}>
-          <SunMoon size={18} aria-hidden="true" />
-          <span className="sr-only">{tr("Appearance")} </span>
-          <select
-            aria-label={tr("Appearance")}
-            value={appearance}
-            onChange={(e) => setAppearance(e.target.value as typeof appearance)}
-          >
-            <option value="system">{tr("System appearance")} </option>
-            <option value="light">{tr("Light appearance")} </option>
-            <option value="dark">{tr("Dark appearance")} </option>
-          </select>
-        </label>
+        <AppearanceControl value={appearance} onChange={setAppearance} />
         {!isMobile && (
           <button
             className="collapse-control"

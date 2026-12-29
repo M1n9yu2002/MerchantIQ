@@ -1,5 +1,7 @@
 # MerchantIQ — Phase 2.1 screenshots and interactions
 
+Later refinement: [matching appearance and language menus](../appearance-menu/README.md). The captures below retain the original Phase 2.1 baseline.
+
 Representative captures from the running production Docker build. Earlier Phase 1/2 screenshot directories are retained unchanged. Full-page captures may exceed viewport height; native overlays use element captures.
 
 | Capture | Context |

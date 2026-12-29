@@ -297,25 +297,6 @@ svg {
   margin-top: auto;
   padding-top: 24px;
 }
-.appearance-control {
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-  padding: 10px 10px;
-  border-top: 1px solid var(--border);
-  min-height: 58px;
-  color: var(--muted);
-}
-.appearance-control select {
-  width: 100%;
-  border: 0;
-  padding: 6px 0;
-  background: transparent;
-  font-size: var(--text-xs);
-}
 .collapse-control {
   position: relative;
   display: flex;
@@ -361,21 +342,6 @@ svg {
 .sidebar-collapsed .sidebar nav a {
   justify-content: center;
   padding: 12px 0;
-}
-.sidebar-collapsed .sidebar .appearance-control {
-  padding: 12px;
-  min-height: 52px;
-}
-.sidebar-collapsed .sidebar .appearance-control select {
-  position: absolute;
-  inset: 4px;
-  opacity: 0;
-  width: calc(100% - 8px);
-  cursor: pointer;
-}
-.sidebar-collapsed .sidebar .appearance-control:focus-within {
-  outline: 2px solid var(--focus);
-  border-radius: var(--radius-sm);
 }
 .sidebar-collapsed .sidebar .collapse-control {
   justify-content: center;
@@ -1799,7 +1765,7 @@ body {
   .sidebar,
   .mobile-nav-drawer,
   .drawer-header,
-  .language-menu {
+  .preference-menu {
     background: var(--surface);
   }
 }
@@ -1820,11 +1786,11 @@ body {
   width: 22px;
   height: 22px;
 }
-.language-control {
+.preference-control {
   position: relative;
   margin-top: 12px;
 }
-.language-control > button {
+.preference-control > button {
   width: 100%;
   justify-content: flex-start;
   gap: 10px;
@@ -1833,13 +1799,13 @@ body {
   color: var(--muted);
   padding: 9px 12px;
 }
-.language-label {
+.preference-label {
   font-size: 12px;
 }
-.language-chevron {
+.preference-chevron {
   margin-left: auto;
 }
-.language-menu {
+.preference-menu {
   position: absolute;
   bottom: calc(100% + 8px);
   left: 0;
@@ -1853,7 +1819,7 @@ body {
   border-radius: 14px;
   animation: popover-in var(--duration-fast) var(--ease);
 }
-.language-menu button {
+.preference-menu button {
   width: 100%;
   justify-content: space-between;
   border: 0;
@@ -1861,27 +1827,23 @@ body {
   min-height: 42px;
   text-align: left;
 }
-.language-menu button[aria-checked="true"] {
+.preference-menu button[aria-checked="true"] {
   background: var(--accent-wash);
   color: var(--accent-strong);
 }
-.sidebar-collapsed .sidebar .language-label,
-.sidebar-collapsed .sidebar .language-chevron {
+.sidebar-collapsed .sidebar .preference-label,
+.sidebar-collapsed .sidebar .preference-chevron {
   display: none;
 }
-.sidebar-collapsed .sidebar .language-control > button {
+.sidebar-collapsed .sidebar .preference-control > button {
   padding: 12px;
   justify-content: center;
 }
-.sidebar-collapsed .sidebar .language-menu {
+.sidebar-collapsed .sidebar .preference-menu {
   left: calc(100% + 20px);
   bottom: 0;
 }
-.appearance-control {
-  margin-top: 4px;
-}
-.appearance-control:focus-within,
-.language-control > button:focus-visible {
+.preference-control > button:focus-visible {
   border-radius: var(--radius-control);
 }
 .filter-chip {
@@ -2028,10 +1990,10 @@ dialog.is-closing[open]::backdrop {
     width: 30px;
     min-height: 30px;
   }
-  .language-control > button {
+  .preference-control > button {
     min-height: 44px;
   }
-  .language-menu button {
+  .preference-menu button {
     min-height: 44px;
   }
   .mobile-nav-drawer .brand-text {
@@ -2251,14 +2213,10 @@ dialog.is-closing[open]::backdrop {
     min-height: 32px;
     padding-block: 6px;
   }
-  .sidebar .appearance-control {
-    min-height: 44px;
-    padding-block: 6px;
-  }
-  .sidebar .language-control {
+  .sidebar .preference-control {
     margin-top: 6px;
   }
-  .sidebar .language-control > button {
+  .sidebar .preference-control > button {
     min-height: 34px;
     padding-block: 6px;
   }
@@ -2272,28 +2230,28 @@ dialog.is-closing[open]::backdrop {
   align-items: center;
   gap: 6px;
 }
-.drawer-actions .language-control {
+.drawer-actions .preference-control {
   margin: 0;
 }
-.language-compact .language-label,
-.language-compact .language-chevron {
+.preference-compact .preference-label,
+.preference-compact .preference-chevron {
   display: none;
 }
-.drawer-actions .language-control > button {
+.drawer-actions .preference-control > button {
   width: 40px;
   height: 40px;
   min-height: 40px;
   justify-content: center;
   padding: 8px;
 }
-.drawer-header .language-menu {
+.drawer-header .preference-menu {
   top: calc(100% + 8px);
   bottom: auto;
   right: 0;
   left: auto;
 }
 
-.language-menu.is-closing {
+.preference-menu.is-closing {
   animation: popover-out 120ms var(--ease) forwards;
 }
 @keyframes popover-out {
