@@ -2386,5 +2386,27 @@ dialog.is-closing[open]::backdrop {
   }
 }
 
-
-.sidebar-collapsed .sidebar > nav { overflow: visible; }
+/* Whitespace separates ordinary content; tables, controls and glass keep boundaries. */
+.filter-wrap {
+  border-block: 0;
+  padding-top: 8px;
+}
+.metric + .metric {
+  border-left: 0;
+}
+.insights-list > article {
+  border-top: 0;
+}
+footer {
+  border-top: 0;
+}
+.method-note {
+  border-top: 0;
+}
+.growth {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sidebar-collapsed .sidebar > nav {
+  overflow: visible;
+}

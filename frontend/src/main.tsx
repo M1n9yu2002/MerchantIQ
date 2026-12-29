@@ -37,7 +37,7 @@ function App() {
       ?.setAttribute(
         "content",
         tr(
-          "MerchantIQ is an independent historical ecommerce portfolio by Mingyu Wang. No affiliation with Uber, Uber Eats or Olist.",
+          "MerchantIQ connects merchant performance, customers and fulfilment using historical Olist ecommerce data.",
         ),
       );
   }, [locale]);

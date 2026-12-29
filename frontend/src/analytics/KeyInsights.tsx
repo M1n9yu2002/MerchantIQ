@@ -45,12 +45,7 @@ export function KeyInsights({ filters }: { filters: Filters }) {
     no_positive_baseline: "No positive comparison baseline",
   };
   return (
-    <Section
-      title={tr("Key insights")}
-      description={tr(
-        "Historical observations, not causal or predictive claims.",
-      )}
-    >
+    <Section title={tr("Key insights")}>
       <State {...request}>
         {d && (
           <div className="insights-list">

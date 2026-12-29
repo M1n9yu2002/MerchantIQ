@@ -22,12 +22,7 @@ export function Merchants({
   const d = r.data;
   return (
     <>
-      <PageHeading
-        title={tr("Merchant performance")}
-        description={tr(
-          "Compare merchandise contribution, growth and customer outcomes.",
-        )}
-      />
+      <PageHeading title={tr("Merchant performance")} />
       <Section
         className="ranking-table"
         title={tr("Merchant ranking")}

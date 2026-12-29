@@ -10,12 +10,7 @@ export function Overview({ filters }: { filters: Filters }) {
   const d = r.data;
   return (
     <>
-      <PageHeading
-        title={tr("Executive overview")}
-        description={tr(
-          "Merchandise performance across the selected marketplace scope.",
-        )}
-      />
+      <PageHeading title={tr("Executive overview")} />
       <State {...r}>
         {d && (
           <>

@@ -113,14 +113,18 @@ export function PageHeading({
   children,
 }: {
   title: string;
-  description: ReactNode;
+  description?: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <header className="page-heading">
       <div>
         <h1>{tr(title)}</h1>
-        <p>{typeof description === "string" ? tr(description) : description}</p>
+        {description && (
+          <p>
+            {typeof description === "string" ? tr(description) : description}
+          </p>
+        )}
       </div>
       {children}
     </header>

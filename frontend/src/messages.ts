@@ -476,8 +476,8 @@ export const enGB = {
   "Not seasonally adjusted. Inspect coverage before interpreting change.":
     "Not seasonally adjusted. Inspect coverage before interpreting change.",
   "Insights unavailable": "Insights unavailable",
-  "MerchantIQ is an independent historical ecommerce portfolio by Mingyu Wang. No affiliation with Uber, Uber Eats or Olist.":
-    "MerchantIQ is an independent historical ecommerce portfolio by Mingyu Wang. No affiliation with Uber, Uber Eats or Olist.",
+  "MerchantIQ connects merchant performance, customers and fulfilment using historical Olist ecommerce data.":
+    "MerchantIQ connects merchant performance, customers and fulfilment using historical Olist ecommerce data.",
   "orders: primary key": "orders: primary key",
   "items: primary key": "items: primary key",
   "payments: primary key": "payments: primary key",
@@ -1000,8 +1000,8 @@ export const zhTW: Record<MessageKey, string> = {
   "Not seasonally adjusted. Inspect coverage before interpreting change.":
     "未經季節性調整，解讀變化前請檢查覆蓋期間。",
   "Insights unavailable": "無法取得洞察",
-  "MerchantIQ is an independent historical ecommerce portfolio by Mingyu Wang. No affiliation with Uber, Uber Eats or Olist.":
-    "MerchantIQ 為 Mingyu Wang 的獨立歷史電商分析作品，與 Uber、Uber Eats 或 Olist 無隸屬關係。",
+  "MerchantIQ connects merchant performance, customers and fulfilment using historical Olist ecommerce data.":
+    "MerchantIQ 使用 Olist 歷史電商資料，串連商家績效、顧客與履約分析。",
   "orders: primary key": "訂單主鍵",
   "items: primary key": "商品明細主鍵",
   "payments: primary key": "付款主鍵",

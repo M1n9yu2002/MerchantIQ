@@ -30,12 +30,7 @@ export function MethodologyPage() {
   }, [document]);
   return (
     <>
-      <PageHeading
-        title="Methodology & references"
-        description={tr(
-          "Auditable definitions, source limitations and technical documentation.",
-        )}
-      />
+      <PageHeading title="Methodology & references" />
       <details className="method-note">
         <summary>{tr("About MerchantIQ")}</summary>
         <p>{tr("MerchantIQ is an independent project by Mingyu Wang.")}</p>

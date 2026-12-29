@@ -15,7 +15,7 @@ try{
   await expect(card.locator('a[href="https://github.com/M1n9yu2002/MerchantIQ"]')).toBeVisible();
   await expect(card.locator('a[href*="localhost"],a[href*="127.0.0.1"]')).toHaveCount(0);
   if(width!==320)await card.screenshot({path:`${output}/portfolio-card-${zh?'zh':'en'}-${width}.png`,animations:'disabled'});
-  await card.getByRole('link',{name:zh?'查看案例: MerchantIQ':'View case study: MerchantIQ',exact:true}).click();
+  await card.getByRole('link',{name:zh?'查看專案: MerchantIQ':'View project: MerchantIQ',exact:true}).click();
   await page.waitForLoadState('networkidle');await expect(page.getByRole('heading',{name:'MerchantIQ',exact:true})).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang',zh?'zh-Hant':'en');
   await expect(page.locator('#development')).toContainText(zh?'Phase 2.1 已完成':'Phase 2.1 completed');

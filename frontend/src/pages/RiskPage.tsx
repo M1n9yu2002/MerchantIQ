@@ -34,12 +34,7 @@ export function RiskPage({
   const d = r.data;
   return (
     <>
-      <PageHeading
-        title={tr("Merchant risk signals")}
-        description={tr(
-          "An explainable monitoring workspace for historical merchant outcomes.",
-        )}
-      />
+      <PageHeading title={tr("Merchant risk signals")} />
       <State {...r}>
         {d && (
           <>

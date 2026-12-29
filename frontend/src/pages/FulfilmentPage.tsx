@@ -15,12 +15,7 @@ export function FulfilmentPage({ filters }: { filters: Filters }) {
   const d = r.data;
   return (
     <>
-      <PageHeading
-        title={tr("Fulfilment & customer experience")}
-        description={tr(
-          "Delivery reliability, cancellations and reviews for Olist ecommerce orders.",
-        )}
-      />
+      <PageHeading title={tr("Fulfilment & customer experience")} />
       <State {...r}>
         {d && (
           <>
