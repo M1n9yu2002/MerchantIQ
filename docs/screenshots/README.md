@@ -1,5 +1,7 @@
 # MVP screenshots
 
+Historical Phase 1 evidence is preserved below. Current MerchantIQ review artifacts: [Phase 2.1 screenshots and recordings](phase2.1/README.md); previous redesign: [Phase 2](phase2/README.md).
+
 Captured with Playwright Chromium 161.0.8219.4 against the running local production app at `http://127.0.0.1:5173` on 2026-12-29T02:45:59.253Z.
 
 Desktop viewport: **1440 × 1000**. Mobile viewport: **390 × 844**, touch/mobile emulation. Device scale factor: 1. All feature and filter screenshots use full-page capture, so image heights expand to include the rendered page. Navigation strips and supplementary order-dialog images are element captures.

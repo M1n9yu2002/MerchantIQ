@@ -1,3 +1,4 @@
+import { tr, useLocale } from "./i18n";
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { defaults, useAPI, type Filters } from "./api";
@@ -26,6 +27,19 @@ function readURL() {
   };
 }
 function App() {
+  const locale = useLocale();
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.title = "MerchantIQ — " + tr("Merchant Intelligence & Analytics");
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute(
+        "content",
+        tr(
+          "MerchantIQ is an independent historical ecommerce portfolio by Mingyu Wang. No affiliation with Uber, Uber Eats or Olist.",
+        ),
+      );
+  }, [locale]);
   const [page, setPage] = useState(readURL),
     [order, setOrder] = useState("");
   const meta = useAPI<{ start: string; end: string; states: string[] }>("meta");
@@ -65,7 +79,14 @@ function App() {
           value={page.filters}
           states={meta.data?.states ?? []}
           bounds={meta.data ?? defaults}
-          onApply={(filters) => navigate(page.view, filters)}
+          onApply={(filters) =>
+            navigate(
+              page.view === "merchant" && !filters.merchant
+                ? "merchants"
+                : page.view,
+              filters,
+            )
+          }
           onReset={() =>
             navigate(
               "overview",
@@ -78,7 +99,7 @@ function App() {
       )}
       {meta.error && (
         <p className="error data-state" role="alert">
-          Data service unavailable. {meta.error}
+          {tr("Data service unavailable.")} {meta.error}
         </p>
       )}
       {page.view === "overview" ? (
@@ -113,7 +134,7 @@ function App() {
       ) : page.view === "methodology" ? (
         <MethodologyPage />
       ) : (
-        <p>Unknown page. Select a view in the navigation.</p>
+        <p>{tr("Unknown page. Select a view in the navigation.")} </p>
       )}
       {order && (
         <OrderModal

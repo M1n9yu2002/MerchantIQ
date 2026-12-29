@@ -1,7 +1,8 @@
 :root {
   --font-sans:
     "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
-    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    "Segoe UI", "PingFang TC", "Noto Sans TC", "Helvetica Neue", Arial,
+    sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --text-xs: 0.75rem;
   --text-sm: 0.8125rem;
@@ -29,6 +30,9 @@
   --sidebar-expanded: 240px;
   --sidebar-collapsed: 68px;
   --sidebar-gap: 16px;
+  --duration-micro: 120ms;
+  --duration-standard: 200ms;
+  --duration-drawer: 300ms;
   --duration-fast: 140ms;
   --duration-layout: 240ms;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -53,7 +57,7 @@
   --warning-wash: #faf0da;
   --positive: #09694f;
   --focus: #2469b2;
-  --glass: rgba(255, 255, 255, 0.78);
+  --glass: rgba(255, 255, 255, 0.66);
   --glass-border: rgba(255, 255, 255, 0.9);
   --shadow-glass:
     0 8px 30px rgba(24, 45, 42, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.6);

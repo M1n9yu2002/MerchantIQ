@@ -1,5 +1,8 @@
 # Phase 2 design system
 
+> Historical baseline documentation. The current product is MerchantIQ; see the Phase 2.1 documentation for current branding and interactions.
+
+
 Merchant Intelligence Platform remains the product name. The visual system adapts Mingyu Wang's personal portfolio to a working analytics application with its own green palette. It is an independent historical Olist ecommerce portfolio, not an official Uber Eats product or dataset.
 
 ## Reference audit

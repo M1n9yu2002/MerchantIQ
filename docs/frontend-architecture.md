@@ -1,4 +1,6 @@
-# Frontend architecture — Phase 2
+# MerchantIQ frontend architecture
+
+Phase 2.1 extends the Phase 2 baseline (`170b515`) without changing the warehouse or original KPI contracts.
 
 The application remains React + TypeScript + Vite. The PostgreSQL warehouse, ingestion, dimensions, facts and SQL KPI definitions remain unchanged. No generated transactions or hard-coded analytical values were introduced.
 
@@ -67,3 +69,13 @@ Sidebar geometry and workspace margin share CSS variables and 240ms transitions;
 ## Verification
 
 Existing backend oracles remain the authority for money, joins, grains, cohorts and outcome denominators. New real-data tests cover full-scope search, pagination, monitoring-summary reconciliation, evidence/reason consistency and the reference allowlist. Browser assertions inspect every chart point against API values and cover shell/appearance persistence, focus, filters, staleness suppression, drill-down baskets and contained overflow at 1440, 1280, 768 and 390px. Light and dark WCAG AA scans cover all main analytical routes; manual screen inspection and screenshot review complement these checks.
+
+## Phase 2.1 extensions
+
+`messages.ts` and `i18n.ts` provide the central typed bilingual catalog, subscribed locale state and source-safe formatting. `LanguageControl.tsx` owns the accessible radio menu; `BrandMark.tsx` owns the product mark. Neither locale nor appearance enters an analytical request key. Stable column keys retain originating order-link focus when language changes inside a modal.
+
+`analytics/KeyInsights.tsx` presents server-calculated evidence, not client-side estimates. `backend/experience.py` registers two additive read-only routes using the original filter dependency, order-grain scope and query helpers. `/api/timeseries` returns real day/week/month observations, while `/api/insights` returns complete-scope period, concentration and delivery evidence. Their definitions are documented in [KPI contracts](kpis.md); the original five API snapshots remain exactly equal to the baseline.
+
+`TrendChart.tsx` selects a sensible automatic grain, allows explicit overrides and disables additional monthly fetching when the original overview series suffices. Missing calendar buckets are not interpolated. Single-bucket results use a compact summary. The SVG axis uses compact day/week labels at narrow widths while exact dates and values remain available through inspection and the data table.
+
+See [Phase 2.1 verification](phase2.1-verification.md), [internationalisation](phase2.1-internationalisation.md) and [interaction lifecycle](phase2.1-interaction-system.md) for executed checks and limitations. No runtime package was added in Phase 2.1.

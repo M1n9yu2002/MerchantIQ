@@ -20,7 +20,7 @@ test("real overview, filters, URL state, and empty results", async ({
       { exact: true },
     ),
   ).toBeVisible();
-  await page.getByLabel("Merchant state").selectOption("SP");
+  await page.getByLabel("Merchant state", { exact: true }).selectOption("SP");
   await page.getByLabel("Purchase / cohort start").fill("2018-08-01");
   await page.getByLabel("End (inclusive)").fill("2018-08-31");
   await page.getByRole("button", { name: "Apply filters" }).click();
@@ -40,13 +40,17 @@ test("real overview, filters, URL state, and empty results", async ({
   ).toBeVisible();
   await expect(page).toHaveURL(/state=SP/);
   await page.reload();
-  await expect(page.getByLabel("Merchant state")).toHaveValue("SP");
+  await expect(page.getByLabel("Merchant state", { exact: true })).toHaveValue(
+    "SP",
+  );
   await page.getByLabel("End (inclusive)").fill("2020-01-31");
   await page.getByLabel("Purchase / cohort start").fill("2020-01-01");
   await page.getByRole("button", { name: "Apply filters" }).click();
   await expect(page.getByText("No records match these filters.")).toBeVisible();
   await page.getByRole("button", { name: "Reset", exact: true }).click();
-  await expect(page.getByLabel("Merchant state")).toHaveValue("");
+  await expect(page.getByLabel("Merchant state", { exact: true })).toHaveValue(
+    "",
+  );
   expect(errors).toEqual([]);
 });
 

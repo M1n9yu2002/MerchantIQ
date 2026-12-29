@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 export function usePreference<T extends string | boolean>(
   key: string,
   initial: T,
@@ -39,4 +39,30 @@ export function useAppearance() {
     return () => media.removeEventListener("change", apply);
   }, [appearance]);
   return [appearance, setAppearance] as const;
+}
+
+/** Closing retains the native modal until its short exit finishes; navigation remains immediate. */
+export function useDismiss(onClose: () => void) {
+  const [closing, setClosing] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined),
+    callback = useRef(onClose);
+  callback.current = onClose;
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const reset = () => {
+    clearTimeout(timer.current);
+    setClosing(false);
+  };
+  const dismiss = () => {
+    if (closing) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      callback.current();
+      return;
+    }
+    setClosing(true);
+    timer.current = setTimeout(() => {
+      callback.current();
+      setClosing(false);
+    }, 280);
+  };
+  return { closing, dismiss, reset };
 }

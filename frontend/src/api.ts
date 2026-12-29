@@ -16,7 +16,7 @@ export const defaults: Filters = {
 export function params(f: Filters) {
   return new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString();
 }
-export function useAPI<T>(path: string) {
+export function useAPI<T>(path: string, enabled = true) {
   const [version, setVersion] = useState(0);
   const [result, setResult] = useState<{
     key: string;
@@ -26,6 +26,7 @@ export function useAPI<T>(path: string) {
   }>({ key: "", error: "", loading: true });
   const key = path + "#" + version;
   useEffect(() => {
+    if (!enabled) return;
     const c = new AbortController();
     setResult({ key, error: "", loading: true });
     fetch("/api/" + path, { signal: c.signal })
@@ -47,11 +48,13 @@ export function useAPI<T>(path: string) {
           setResult({ key, error: e.message, loading: false });
       });
     return () => c.abort();
-  }, [key, path]);
+  }, [key, path, enabled]);
   return {
-    ...(result.key === key
-      ? result
-      : { data: undefined, error: "", loading: true }),
+    ...(!enabled
+      ? { data: undefined, error: "", loading: false }
+      : result.key === key
+        ? result
+        : { data: undefined, error: "", loading: true }),
     retry: () => setVersion((v) => v + 1),
   };
 }

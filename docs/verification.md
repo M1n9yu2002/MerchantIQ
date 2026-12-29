@@ -1,5 +1,8 @@
 # Verification report
 
+> Historical baseline documentation. The current product is MerchantIQ; see the Phase 2.1 documentation for current branding and interactions.
+
+
 Verified locally on the user's Apple Silicon Mac on **2026-12-29**. Project root: `<local-project-root>`; safe local root check passed. No external disk is required. No repository was published or pushed.
 
 ## Completed MVP scope

@@ -1,3 +1,4 @@
+import { tr, sourceStatus, getLocale } from "../i18n";
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import {
@@ -52,23 +53,23 @@ export function MerchantDetail({
     m = stats.data?.rows[0];
   return (
     <>
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
+      <nav className="breadcrumbs" aria-label={tr("Breadcrumb")}>
         <button className="link" onClick={onBack}>
-          Merchants
+          {tr("Merchants")}{" "}
         </button>
         <ChevronRight size={14} />
-        <span>Merchant detail</span>
+        <span>{tr("Merchant detail")} </span>
       </nav>
       <State {...dimension}>
         {dimension.data && (
           <>
             <PageHeading
               title={`${dimension.data.city}, ${dimension.data.state}`}
-              description="Merchant detail · anonymised Olist seller"
+              description={tr("Merchant detail · anonymised Olist seller")}
             />
             <CopyID
               id={dimension.data.merchant_id}
-              label="merchant identifier"
+              label={tr("merchant identifier")}
             />
           </>
         )}
@@ -78,26 +79,28 @@ export function MerchantDetail({
           <KPIs
             items={[
               {
-                label: "Merchant GMV",
+                label: tr("Merchant GMV"),
                 value: money(d.summary.gmv),
-                note: "Selected merchant contribution",
+                note: tr("Selected merchant contribution"),
               },
               {
-                label: "Eligible orders",
+                label: tr("Eligible orders"),
                 value: number(d.summary.orders),
-                note: `${number(d.summary.all_orders)} total orders in scope`,
+                note: tr("{v0} total orders in scope", {
+                  v0: number(d.summary.all_orders),
+                }),
               },
               {
-                label: "Average order value",
+                label: tr("Average order value"),
                 value: money(d.summary.aov),
-                note: "Merchant GMV / eligible orders",
+                note: tr("Merchant GMV / eligible orders"),
               },
               {
-                label: "Period growth",
+                label: tr("Period growth"),
                 value: m ? pct(m.growth) : "—",
                 note: stats.data
                   ? `${stats.data.comparison.start} — ${stats.data.comparison.end}`
-                  : "Equal-span previous period",
+                  : tr("Equal-span previous period"),
               },
             ]}
           />
@@ -106,37 +109,48 @@ export function MerchantDetail({
       <div className="split">
         <Section
           title="Delivery & reviews"
-          description="Whole-order outcomes associated with this merchant."
+          description={tr(
+            "Whole-order outcomes associated with this merchant.",
+          )}
         >
           <State {...stats}>
             {m ? (
               <dl className="metric-list">
                 <div>
-                  <dt>Late deliveries</dt>
+                  <dt>{tr("Late deliveries")} </dt>
                   <dd>
                     {pct(m.late_rate)}
-                    <small>n={number(m.delivery_observed)} observed</small>
+                    <small>
+                      {tr("n=")} {number(m.delivery_observed)}{" "}
+                      {tr("observed")}{" "}
+                    </small>
                   </dd>
                 </div>
                 <div>
-                  <dt>Review average</dt>
+                  <dt>{tr("Review average")} </dt>
                   <dd>
                     {decimal(m.review_score)} / 5
-                    <small>n={number(m.reviewed)} reviewed</small>
+                    <small>
+                      {tr("n=")} {number(m.reviewed)} {tr("reviewed")}{" "}
+                    </small>
                   </dd>
                 </div>
                 <div>
-                  <dt>Cancellation rate</dt>
+                  <dt>{tr("Cancellation rate")} </dt>
                   <dd>
                     {pct(m.cancellation_rate)}
-                    <small>n={number(m.orders)} selected orders</small>
+                    <small>
+                      {tr("n=")} {number(m.orders)} {tr("selected orders")}{" "}
+                    </small>
                   </dd>
                 </div>
                 <div>
-                  <dt>GMV comparison</dt>
+                  <dt>{tr("GMV comparison")} </dt>
                   <dd>
                     <Growth value={m.growth} />
-                    <small>Prior GMV {money(m.previous_gmv)}</small>
+                    <small>
+                      {tr("Prior GMV")} {money(m.previous_gmv)}
+                    </small>
                   </dd>
                 </div>
               </dl>
@@ -146,8 +160,8 @@ export function MerchantDetail({
           </State>
         </Section>
         <Section
-          title="Monitoring signals"
-          description="Thresholds, observed evidence and sample coverage."
+          title={tr("Monitoring signals")}
+          description={tr("Thresholds, observed evidence and sample coverage.")}
         >
           <State {...stats}>
             {m ? <RiskEvidence merchant={m} /> : <Empty />}
@@ -157,26 +171,28 @@ export function MerchantDetail({
       <State {...overview}>
         {d && (
           <TrendChart
-            title="Merchant historical trends"
+            title={tr("Merchant historical trends")}
             rows={d.trends}
             filters={filters}
           />
         )}
       </State>
       <Section
-        title="Order drill-down"
-        description="Values below show this merchant’s contribution. Open an order for its full basket."
+        title={tr("Order drill-down")}
+        description={tr(
+          "Values below show this merchant’s contribution. Open an order for its full basket.",
+        )}
       >
         <State {...orders}>
           {orders.data && (
             <>
               <Table
-                caption="Merchant order history"
+                caption={tr("Merchant order history")}
                 rows={orders.data.rows}
                 keyOf={(r) => r.order_id}
                 columns={[
                   {
-                    title: "Order",
+                    title: tr("Order"),
                     className: "sticky-id",
                     render: (r) => (
                       <button
@@ -189,11 +205,11 @@ export function MerchantDetail({
                     ),
                   },
                   {
-                    title: "Purchased",
+                    title: tr("Purchased"),
                     render: (r) => r.purchased_at.slice(0, 10),
                   },
                   {
-                    title: "Status",
+                    title: tr("Status"),
                     render: (r) => (
                       <span
                         className={
@@ -201,22 +217,28 @@ export function MerchantDetail({
                           (r.status === "canceled" ? "negative" : "")
                         }
                       >
-                        {r.status === "canceled" ? "Cancelled" : r.status}
+                        {r.status === "canceled"
+                          ? tr("Cancelled")
+                          : sourceStatus(r.status)}
                       </span>
                     ),
                   },
                   {
-                    title: "Merchandise",
+                    title: tr("Merchandise"),
                     numeric: true,
                     render: (r) => money(r.item_value),
                   },
                   {
-                    title: "Late",
+                    title: tr("Late"),
                     render: (r) =>
-                      r.late == null ? "Unavailable" : r.late ? "Yes" : "No",
+                      r.late == null
+                        ? tr("Unavailable")
+                        : r.late
+                          ? tr("Yes")
+                          : tr("No"),
                   },
                   {
-                    title: "Review",
+                    title: tr("Review"),
                     numeric: true,
                     render: (r) => r.review_score ?? "—",
                   },

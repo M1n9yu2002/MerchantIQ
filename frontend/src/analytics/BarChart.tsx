@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import { useState } from "react";
 import { Empty, Table, number, pct } from "../components";
 export function BarChart({
@@ -12,7 +13,7 @@ export function BarChart({
     max = Math.max(...rows.map((r) => r.value), 1);
   return rows.length ? (
     <>
-      <ul className="bar-chart" aria-label={label}>
+      <ul className="bar-chart" aria-label={tr(label)}>
         {rows.map((r, i) => (
           <li key={r.label}>
             <button
@@ -20,9 +21,16 @@ export function BarChart({
               onMouseEnter={() => setActive(i)}
               onClick={() => setActive(i)}
               className={"bar-row " + (r.missing ? "bar-missing" : "")}
-              aria-label={`${r.label}: ${number(r.value)} orders, ${pct(total ? r.value / total : 0)}`}
+              aria-label={
+                tr(r.label) +
+                ": " +
+                tr("{v0} orders, {v1}", {
+                  v0: number(r.value),
+                  v1: pct(total ? r.value / total : 0),
+                })
+              }
             >
-              <span className="bar-label">{r.label}</span>
+              <span className="bar-label">{tr(r.label)}</span>
               <span className="bar-track">
                 <span style={{ width: `${(r.value / max) * 100}%` }} />
               </span>
@@ -33,17 +41,24 @@ export function BarChart({
       </ul>
       <div className="chart-inspector" aria-live="polite">
         {active === null
-          ? "Focus or hover a bar to inspect its share."
-          : `${rows[active].label}: ${number(rows[active].value)} of ${number(total)} (${pct(total ? rows[active].value / total : 0)})`}
+          ? tr("Focus or hover a bar to inspect its share.")
+          : tr("{v0}: {v1} of {v2} ({v3})", {
+              v0: tr(rows[active].label),
+              v1: number(rows[active].value),
+              v2: number(total),
+              v3: pct(total ? rows[active].value / total : 0),
+            })}
       </div>
       <details className="data-details">
-        <summary>{label} data table</summary>
+        <summary>
+          {tr(label)} {tr("data table")}{" "}
+        </summary>
         <Table
           rows={rows}
           keyOf={(r) => r.label}
           caption={label}
           columns={[
-            { title: "Category", render: (r) => r.label },
+            { title: tr("Category"), render: (r) => r.label },
             {
               title: "Orders / merchants",
               numeric: true,

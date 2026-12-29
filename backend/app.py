@@ -6,7 +6,7 @@ from psycopg.errors import UndefinedTable, InvalidSchemaName
 from backend.db import connect
 from backend.metrics import risk_reasons, risk_evidence
 
-app = FastAPI(title='Merchant Intelligence Platform', version='1.0.0', docs_url='/api/docs', openapi_url='/api/openapi.json', redoc_url=None)
+app = FastAPI(title='MerchantIQ — Merchant Intelligence & Analytics', version='1.0.0', docs_url='/api/docs', openapi_url='/api/openapi.json', redoc_url=None)
 app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173','http://127.0.0.1:5173'], allow_methods=['GET'])
 Status = Literal['delivered','shipped','canceled','unavailable','invoiced','processing','created','approved']
 
@@ -204,10 +204,14 @@ def reference(document: str):
     """Read-only, allowlisted technical documentation; no filesystem paths accepted."""
     from pathlib import Path
     from fastapi.responses import PlainTextResponse
-    allowed = {'kpis','architecture','data-dictionary','provenance','phase2-design-system','frontend-architecture'}
+    allowed = {'kpis','architecture','data-dictionary','provenance','phase2-design-system','frontend-architecture','phase2.1-design-system','phase2.1-interaction-system','phase2.1-internationalisation'}
     if document not in allowed:
         raise HTTPException(404,'Reference not found')
     path = Path(__file__).resolve().parents[1] / 'docs' / (document + '.md')
     if not path.is_file():
         raise HTTPException(404,'Reference not available')
     return PlainTextResponse(path.read_text())
+
+# Import after the original scope/dependency definitions to preserve original contracts.
+from backend.experience import register_experience
+register_experience(app, Filters, scope, query)

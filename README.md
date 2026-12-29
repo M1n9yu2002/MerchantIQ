@@ -1,4 +1,17 @@
-# Merchant Intelligence Platform
+# MerchantIQ
+
+**Merchant Intelligence & Analytics · 商家智慧分析平台**
+
+Phase 2.1 adds a distinct MerchantIQ identity, English/Traditional Chinese, adaptive real-data temporal aggregation, evidence-backed Key Insights and refined interactions. The physical project path and infrastructure identifiers remain unchanged.
+
+- [Phase 2.1 design system](docs/phase2.1-design-system.md)
+- [Interaction system](docs/phase2.1-interaction-system.md)
+- [Internationalisation](docs/phase2.1-internationalisation.md)
+- [Phase 2.1 verification](docs/phase2.1-verification.md)
+- [MerchantIQ screenshots and recordings](docs/screenshots/phase2.1/README.md)
+
+With the production app running, use `node scripts/capture-phase21.mjs` to regenerate the representative Phase 2.1 PNGs, silent WebM recordings, capture manifest and local frame-timing sample. This script preserves earlier screenshot directories.
+
 
 A functional analytics engineering portfolio for the Uber Eats Analytics Engineer, Data Products role. Real Olist marketplace transactions power executive KPIs, merchant rankings and growth, customer retention, fulfilment analysis, explainable risk rules and quality monitoring. This is a historical ecommerce case study, not Uber Eats or restaurant data.
 

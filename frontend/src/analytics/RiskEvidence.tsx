@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import { type Merchant } from "../api";
 import { Table, number, pct, decimal } from "../components";
 export function RiskEvidence({ merchant }: { merchant: Merchant }) {
@@ -9,48 +10,53 @@ export function RiskEvidence({ merchant }: { merchant: Merchant }) {
           {merchant.evidence
             .filter((e) => e.triggered)
             .map((e) => (
-              <li key={e.key}>{e.label}</li>
+              <li key={e.key}>{tr(e.label)}</li>
             ))}
         </ul>
       ) : (
-        <span className="muted">No rule triggered</span>
+        <span className="muted">{tr("No rule triggered")} </span>
       )}
       <small>
-        {available}/4 rules observable
-        {available < 4 ? " · incomplete evidence" : ""}
+        {available}
+        {tr("/4 rules observable")}{" "}
+        {available < 4 ? tr(" · incomplete evidence") : ""}
       </small>
       <details>
-        <summary>Inspect evidence</summary>
+        <summary>{tr("Inspect evidence")} </summary>
         <Table
-          caption="Merchant rule evidence"
+          caption={tr("Merchant rule evidence")}
           rows={merchant.evidence}
           keyOf={(e) => e.key}
           columns={[
-            { title: "Rule", render: (e) => e.label },
+            { title: tr("Rule"), render: (e) => e.label },
             {
-              title: "Observed",
+              title: tr("Observed"),
               numeric: true,
               render: (e) =>
                 e.unit === "rate" ? pct(e.value) : decimal(e.value),
             },
             {
-              title: "Sample",
+              title: tr("Sample"),
               numeric: true,
-              render: (e) => `${number(e.sample)} / ${e.minimum} min.`,
+              render: (e) =>
+                tr("{v0} / {v1} min.", {
+                  v0: number(e.sample),
+                  v1: number(e.minimum),
+                }),
             },
             {
-              title: "Trigger",
+              title: tr("Trigger"),
               render: (e) =>
                 `${e.direction === "above" ? ">" : "<"} ${e.unit === "rate" ? pct(e.threshold) : decimal(e.threshold)}`,
             },
             {
-              title: "Result",
+              title: tr("Result"),
               render: (e) =>
                 e.triggered
-                  ? "Triggered"
+                  ? tr("Triggered")
                   : e.available
-                    ? "Not triggered"
-                    : "Insufficient observations",
+                    ? tr("Not triggered")
+                    : tr("Insufficient observations"),
             },
           ]}
         />
@@ -61,28 +67,28 @@ export function RiskEvidence({ merchant }: { merchant: Merchant }) {
 export function RuleDefinitions() {
   return (
     <details className="method-note">
-      <summary>Rule definitions</summary>
+      <summary>{tr("Rule definitions")} </summary>
       <div className="rule-grid">
         {[
           {
-            title: "Late delivery",
-            rule: "More than 20% late",
-            sample: "At least 20 observed delivered orders",
+            title: tr("Late delivery"),
+            rule: tr("More than 20% late"),
+            sample: tr("At least 20 observed delivered orders"),
           },
           {
-            title: "Cancellation",
-            rule: "More than 5% cancelled",
-            sample: "At least 20 selected orders",
+            title: tr("Cancellation"),
+            rule: tr("More than 5% cancelled"),
+            sample: tr("At least 20 selected orders"),
           },
           {
-            title: "Review average",
+            title: tr("Review average"),
             rule: "Below 3.5 / 5",
-            sample: "At least 20 reviewed orders",
+            sample: tr("At least 20 reviewed orders"),
           },
           {
-            title: "GMV decline",
-            rule: "More than 30% decline",
-            sample: "At least 20 prior eligible orders; positive prior GMV",
+            title: tr("GMV decline"),
+            rule: tr("More than 30% decline"),
+            sample: tr("At least 20 prior eligible orders; positive prior GMV"),
           },
         ].map((r) => (
           <div key={r.title}>
@@ -93,10 +99,9 @@ export function RuleDefinitions() {
         ))}
       </div>
       <p>
-        Illustrative historical monitoring rules, not predictive probabilities.
-        Delivery and review outcomes describe the full order, shared by its
-        participating merchants. Small samples may trigger no rules; this does
-        not establish low risk.
+        {tr(
+          "Illustrative historical monitoring rules, not predictive probabilities. Delivery and review outcomes describe the full order, shared by its participating merchants. Small samples may trigger no rules; this does not establish low risk.",
+        )}{" "}
       </p>
     </details>
   );

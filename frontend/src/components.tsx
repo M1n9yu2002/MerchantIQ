@@ -1,3 +1,4 @@
+import { tr, getLocale, sourceStatus } from "./i18n";
 import {
   useEffect,
   useLayoutEffect,
@@ -21,32 +22,34 @@ import { defaults, type Filters } from "./api";
 export const number = (n: number | null | undefined) =>
   n == null
     ? "—"
-    : new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 }).format(n);
+    : new Intl.NumberFormat(getLocale(), { maximumFractionDigits: 0 }).format(
+        n,
+      );
 export const money = (n: number | null | undefined) =>
   n == null
     ? "—"
-    : new Intl.NumberFormat("en-GB", {
+    : new Intl.NumberFormat(getLocale(), {
         style: "currency",
         currency: "BRL",
       }).format(n);
 export const pct = (n: number | null | undefined) =>
   n == null
     ? "—"
-    : new Intl.NumberFormat("en-GB", {
+    : new Intl.NumberFormat(getLocale(), {
         style: "percent",
         maximumFractionDigits: 1,
       }).format(n);
 export const decimal = (n: number | null | undefined) =>
   n == null ? "—" : n.toFixed(2);
 export const shortDate = (s: string) =>
-  new Intl.DateTimeFormat("en-GB", {
+  new Intl.DateTimeFormat(getLocale(), {
     day: "numeric",
     month: "short",
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(s.slice(0, 10) + "T00:00:00Z"));
 export const monthLabel = (s: string) =>
-  new Intl.DateTimeFormat("en-GB", {
+  new Intl.DateTimeFormat(getLocale(), {
     month: "short",
     year: "2-digit",
     timeZone: "UTC",
@@ -67,8 +70,8 @@ export function State({
       <div className="data-state" role="status">
         <LoaderCircle className="spinner" size={20} />
         <div>
-          <strong>Loading data…</strong>
-          <p>Updating this view for the selected scope.</p>
+          <strong>{tr("Loading data…")} </strong>
+          <p>{tr("Updating this view for the selected scope.")} </p>
         </div>
       </div>
     );
@@ -77,16 +80,16 @@ export function State({
       <div className="data-state error" role="alert">
         <Info size={20} />
         <div>
-          <strong>Unable to load data.</strong>
-          <p>{error}</p>
-          {retry && <button onClick={retry}>Try again</button>}
+          <strong>{tr("Unable to load data.")} </strong>
+          <p>{tr(error)}</p>
+          {retry && <button onClick={retry}>{tr("Try again")} </button>}
         </div>
       </div>
     );
   return <>{children}</>;
 }
 export function Empty({
-  children = "No records match these filters.",
+  children = tr("No records match these filters."),
 }: {
   children?: ReactNode;
 }) {
@@ -94,7 +97,9 @@ export function Empty({
     <div className="empty-state">
       <Info size={22} />
       <p>{children}</p>
-      <small>Try a wider historical period or reset the filters.</small>
+      <small>
+        {tr("Try a wider historical period or reset the filters.")}{" "}
+      </small>
     </div>
   );
 }
@@ -110,8 +115,8 @@ export function PageHeading({
   return (
     <header className="page-heading">
       <div>
-        <h1>{title}</h1>
-        <p>{description}</p>
+        <h1>{tr(title)}</h1>
+        <p>{typeof description === "string" ? tr(description) : description}</p>
       </div>
       {children}
     </header>
@@ -134,8 +139,12 @@ export function Section({
     <section className={"panel " + className}>
       <div className="section-heading">
         <div>
-          <h2>{title}</h2>
-          {description && <p>{description}</p>}
+          <h2>{tr(title)}</h2>
+          {description && (
+            <p>
+              {typeof description === "string" ? tr(description) : description}
+            </p>
+          )}
         </div>
         {action}
       </div>
@@ -158,12 +167,12 @@ export function KPIs({
       {items.map((x) => (
         <article
           className={"metric " + (x.value.length > 12 ? "metric-long" : "")}
-          key={x.label}
+          key={tr(x.label)}
         >
-          <h2>{x.label}</h2>
+          <h2>{tr(x.label)}</h2>
           <strong>{x.value}</strong>
           {x.trend != null && <Growth value={x.trend} />}
-          <small>{x.note ?? " "}</small>
+          <small>{x.note ? tr(x.note) : " "}</small>
         </article>
       ))}
     </div>
@@ -171,8 +180,8 @@ export function KPIs({
 }
 export function Growth({ value }: { value: number | null }) {
   return value == null ? (
-    <span className="muted" title="No positive prior-period GMV baseline">
-      —<span className="sr-only"> No comparison baseline</span>
+    <span className="muted" title={tr("No positive prior-period GMV baseline")}>
+      —<span className="sr-only"> {tr("No comparison baseline")} </span>
     </span>
   ) : (
     <span className={"growth " + (value < 0 ? "negative" : "positive")}>
@@ -186,36 +195,59 @@ export function Table<T>({
   keyOf,
   empty,
   caption,
+  sort,
+  onSort,
 }: {
   rows: T[];
   columns: {
     title: string;
     render: (r: T) => ReactNode;
     numeric?: boolean;
+    sortKey?: string;
     className?: string;
   }[];
   keyOf: (r: T) => string;
   empty?: string;
   caption?: string;
+  sort?: string;
+  onSort?: (key: string) => void;
 }) {
   return rows.length ? (
     <div
       className="table-scroll"
       tabIndex={0}
       role="region"
-      aria-label={caption ?? "Scrollable data table"}
+      aria-label={caption ? tr(caption) : tr("Scrollable data table")}
     >
       <table>
-        {caption && <caption className="sr-only">{caption}</caption>}
+        {caption && <caption className="sr-only">{tr(caption)}</caption>}
         <thead>
           <tr>
-            {columns.map((c) => (
+            {columns.map((c, columnIndex) => (
               <th
                 scope="col"
+                aria-sort={
+                  c.sortKey && sort === c.sortKey ? "descending" : undefined
+                }
                 className={(c.numeric ? "numeric " : "") + (c.className ?? "")}
-                key={c.title}
+                key={columnIndex}
               >
-                {c.title}
+                {c.sortKey && onSort ? (
+                  <button
+                    className="sort-header"
+                    aria-label={tr("Sort by {v0}", { v0: tr(c.title) })}
+                    onClick={() => onSort(c.sortKey!)}
+                  >
+                    {tr(c.title)}
+                    <ArrowDown
+                      size={12}
+                      aria-hidden="true"
+                      className={sort === c.sortKey ? "positive" : "muted"}
+                    />
+                  </button>
+                ) : (
+                  tr(c.title)
+                )}
               </th>
             ))}
           </tr>
@@ -223,14 +255,16 @@ export function Table<T>({
         <tbody>
           {rows.map((r) => (
             <tr key={keyOf(r)}>
-              {columns.map((c) => (
+              {columns.map((c, columnIndex) => (
                 <td
                   className={
                     (c.numeric ? "numeric " : "") + (c.className ?? "")
                   }
-                  key={c.title}
+                  key={columnIndex}
                 >
-                  {c.render(r)}
+                  {typeof c.render(r) === "string"
+                    ? tr(c.render(r) as string)
+                    : c.render(r)}
                 </td>
               ))}
             </tr>
@@ -239,7 +273,7 @@ export function Table<T>({
       </table>
     </div>
   ) : (
-    <Empty>{empty ?? "No records match these filters."}</Empty>
+    <Empty>{empty ?? tr("No records match these filters.")}</Empty>
   );
 }
 export function Pager({
@@ -260,13 +294,13 @@ export function Pager({
       <span>
         {total
           ? `${number(offset + 1)}–${number(Math.min(offset + size, total))} of ${number(total)}`
-          : "No results"}
+          : tr("No results")}
       </span>
       {onSize && (
         <label>
-          Rows per page
+          {tr("Rows per page")}{" "}
           <select
-            aria-label="Rows per page"
+            aria-label={tr("Rows per page")}
             value={size}
             onChange={(e) => onSize(Number(e.target.value))}
           >
@@ -281,14 +315,13 @@ export function Pager({
         onClick={() => onChange(Math.max(0, offset - size))}
       >
         <ChevronLeft size={14} />
-        Previous
+        {tr("Previous")}{" "}
       </button>
       <button
         disabled={offset + size >= total}
         onClick={() => onChange(offset + size)}
       >
-        Next
-        <ChevronRight size={14} />
+        {tr("Next")} <ChevronRight size={14} />
       </button>
     </div>
   );
@@ -312,7 +345,7 @@ export function CopyID({
       <code title={id}>{id}</code>
       <button
         className="icon-button"
-        aria-label={"Copy " + label}
+        aria-label={tr("Copy {v0}", { v0: tr(label) })}
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(id);
@@ -326,9 +359,9 @@ export function CopyID({
       </button>
       <span className="sr-only" role="status" aria-live="polite">
         {copied
-          ? "Copied"
+          ? tr("Copied")
           : failed
-            ? "Copy unavailable. Select and copy the full identifier."
+            ? tr("Copy unavailable. Select and copy the full identifier.")
             : ""}
       </span>
     </div>
@@ -422,24 +455,70 @@ export function FilterBar({
     [open, setOpen] = useState(false);
   useEffect(() => setDraft(value), [value]);
   const set = (k: keyof Filters, v: string) => setDraft({ ...draft, [k]: v });
-  const active = [
-    value.start !== bounds.start || value.end !== bounds.end
-      ? `${shortDate(value.start)} – ${shortDate(value.end)}`
-      : "Full source history",
-    value.state && `State: ${value.state}`,
-    value.status &&
-      `Status: ${value.status === "canceled" ? "cancelled" : value.status}`,
-    value.merchant && `Merchant: ${value.merchant.slice(0, 8)}…`,
-  ].filter(Boolean);
+  const chips = [
+    {
+      key: "period",
+      label:
+        value.start !== bounds.start || value.end !== bounds.end
+          ? `${shortDate(value.start)} – ${shortDate(value.end)}`
+          : tr("Full source history"),
+      removable: value.start !== bounds.start || value.end !== bounds.end,
+      clear: () => onApply({ ...value, start: bounds.start, end: bounds.end }),
+    },
+    ...(value.state
+      ? [
+          {
+            key: "state",
+            label: tr("Merchant state") + ": " + value.state,
+            removable: true,
+            clear: () => onApply({ ...value, state: "" }),
+          },
+        ]
+      : []),
+    ...(value.status
+      ? [
+          {
+            key: "status",
+            label: sourceStatus(value.status),
+            removable: true,
+            clear: () => onApply({ ...value, status: "" }),
+          },
+        ]
+      : []),
+    ...(value.merchant
+      ? [
+          {
+            key: "merchant",
+            label: tr("Merchant") + ": " + value.merchant.slice(0, 8) + "…",
+            removable: true,
+            clear: () => onApply({ ...value, merchant: "" }),
+          },
+        ]
+      : []),
+  ];
+  const dirty = JSON.stringify(draft) !== JSON.stringify(value);
   return (
     <div className="filter-wrap">
       <div className="filter-summary">
         <span className="filter-caption">
           <SlidersHorizontal size={15} />
-          Scope
+          {tr("Scope")}{" "}
         </span>
-        <span className="active-filters" aria-label="Active filters">
-          {active.join(" · ")}
+        <span className="active-filters" aria-label={tr("Active filters")}>
+          {chips.map((chip) => (
+            <span className="filter-chip" key={chip.key}>
+              <span>{chip.label}</span>
+              {chip.removable && (
+                <button
+                  type="button"
+                  aria-label={tr("Remove filter: {v0}", { v0: chip.label })}
+                  onClick={chip.clear}
+                >
+                  <X size={12} />
+                </button>
+              )}
+            </span>
+          ))}
         </span>
         <button
           className="mobile-filter-toggle"
@@ -447,8 +526,7 @@ export function FilterBar({
           aria-expanded={open}
           aria-controls="filter-form"
         >
-          Filters
-          <SlidersHorizontal size={15} />
+          {tr("Filters")} <SlidersHorizontal size={15} />
         </button>
       </div>
       <form
@@ -460,9 +538,9 @@ export function FilterBar({
         }}
       >
         <label>
-          Historical period
+          {tr("Historical period")}{" "}
           <select
-            aria-label="Historical period preset"
+            aria-label={tr("Historical period preset")}
             value="custom"
             onChange={(e) => {
               const v = e.target.value;
@@ -474,14 +552,14 @@ export function FilterBar({
                 setDraft({ ...draft, start: "2018-01-01", end: "2018-08-31" });
             }}
           >
-            <option value="custom">Custom dates</option>
-            <option value="full">Full source history</option>
-            <option value="august">August 2018</option>
-            <option value="year">Jan–Aug 2018</option>
+            <option value="custom">{tr("Custom dates")} </option>
+            <option value="full">{tr("Full source history")} </option>
+            <option value="august">{tr("August 2018")} </option>
+            <option value="year">{tr("Jan–Aug 2018")} </option>
           </select>
         </label>
         <label>
-          Purchase / cohort start
+          {tr("Purchase / cohort start")}{" "}
           <input
             required
             type="date"
@@ -491,7 +569,7 @@ export function FilterBar({
           />
         </label>
         <label>
-          End (inclusive)
+          {tr("End (inclusive)")}{" "}
           <input
             required
             type="date"
@@ -501,26 +579,26 @@ export function FilterBar({
           />
         </label>
         <label>
-          Merchant state
+          {tr("Merchant state")}{" "}
           <select
-            aria-label="Merchant state"
+            aria-label={tr("Merchant state")}
             value={draft.state}
             onChange={(e) => set("state", e.target.value)}
           >
-            <option value="">All states</option>
+            <option value="">{tr("All states")} </option>
             {states.map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
         </label>
         <label>
-          Order status
+          {tr("Order status")}{" "}
           <select
-            aria-label="Order status"
+            aria-label={tr("Order status")}
             value={draft.status}
             onChange={(e) => set("status", e.target.value)}
           >
-            <option value="">All statuses</option>
+            <option value="">{tr("All statuses")} </option>
             {[
               "delivered",
               "shipped",
@@ -532,19 +610,22 @@ export function FilterBar({
               "approved",
             ].map((s) => (
               <option value={s} key={s}>
-                {s === "canceled"
-                  ? "Cancelled"
-                  : s.charAt(0).toUpperCase() + s.slice(1)}
+                {sourceStatus(s)}
               </option>
             ))}
           </select>
         </label>
         <div className="filter-actions">
+          {dirty && (
+            <small className="draft-notice">
+              {tr("Draft changes not yet applied")}
+            </small>
+          )}
           <button className="primary" type="submit">
-            Apply filters
+            {tr("Apply filters")}{" "}
           </button>
           <button type="button" onClick={onReset}>
-            Reset
+            {tr("Reset")}{" "}
           </button>
         </div>
       </form>

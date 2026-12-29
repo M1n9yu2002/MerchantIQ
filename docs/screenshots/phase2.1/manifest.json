@@ -1,0 +1,368 @@
+{
+  "product": "MerchantIQ",
+  "baseline": "170b515",
+  "branch": "phase2.1/merchantiq-interactive-experience",
+  "capturedAt": "2026-12-29T08:13:16.380Z",
+  "browser": "161.0.8219.4",
+  "baseURL": "http://127.0.0.1:5173",
+  "screenshots": [
+    {
+      "file": "01-overview-en-light-day.png",
+      "label": "English overview, automatic daily aggregation, genuine August insights",
+      "locale": "en-GB",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 1440,
+      "height": 1834,
+      "sha256": "8794843b69fa9a65854be37d1d1d496c023ab6da8a38e395166fa297a7d20ebe",
+      "simulatedFailure": false
+    },
+    {
+      "file": "02-chart-week-inspection.png",
+      "label": "Weekly observations with keyboard-selected exact value",
+      "locale": "en-GB",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 1440,
+      "height": 1834,
+      "sha256": "699f9706e67b56f9f3aa46d2f0cecffe2f4bdf521706e95b81869090aaac54e9",
+      "simulatedFailure": false
+    },
+    {
+      "file": "03-language-and-appearance.png",
+      "label": "Sidebar language menu and native appearance selector",
+      "locale": "en-GB",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 1440,
+      "height": 1834,
+      "sha256": "6fef858e23427152df93e8485ff03ed68e358a16092163f70676681da15cfcc8",
+      "simulatedFailure": false
+    },
+    {
+      "file": "04-collapsed-language-menu.png",
+      "label": "Collapsed sidebar with accessible language menu",
+      "locale": "en-GB",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 1440,
+      "height": 1834,
+      "sha256": "e9951897efdee084b760acdb925250360b70b24ca95f7698b5c09f1f746e3727",
+      "simulatedFailure": false
+    },
+    {
+      "file": "05-merchant-search-sort.png",
+      "label": "Full-scope search and visible descending sort indicator",
+      "locale": "en-GB",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=merchants&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 1440,
+      "height": 1379,
+      "sha256": "0946b24f4ba39cf222eb7e2f3572ba2ab2514d5383f90df531ce0d143a82e6ff",
+      "simulatedFailure": false
+    },
+    {
+      "file": "06-merchant-detail.png",
+      "label": "Merchant contribution, period comparison, evidence and daily history",
+      "locale": "en-GB",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=merchant&start=2018-08-01&end=2018-08-31&merchant=c2d70ce2c5d0a2eb75e78668236e6dc8",
+      "fullPage": true,
+      "width": 1440,
+      "height": 2187,
+      "sha256": "5dc04c79e28e3a27127beadbc31ea963c66a8adca6fb8678d9a0285d928c85fb",
+      "simulatedFailure": false
+    },
+    {
+      "file": "07-order-drawer.png",
+      "label": "Full-basket desktop order drawer with compact language control",
+      "locale": "en-GB",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=merchant&start=2018-08-01&end=2018-08-31&merchant=c2d70ce2c5d0a2eb75e78668236e6dc8",
+      "fullPage": false,
+      "width": 780,
+      "height": 1000,
+      "sha256": "e969be4d039d5491c184cbb0739dd59d7ec26a25c06d2b0f531877935031f72c",
+      "simulatedFailure": false
+    },
+    {
+      "file": "08-customers-en-light.png",
+      "label": "Cohort identity, retention counts, M0 and observation context",
+      "locale": "en-GB",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=cohorts&start=2016-09-04&end=2018-10-17",
+      "fullPage": true,
+      "width": 1440,
+      "height": 1833,
+      "sha256": "91034c55b0d5b6e35da3018dcd11d657389f4c0a9ee117fee410777bbafc1569",
+      "simulatedFailure": false
+    },
+    {
+      "file": "09-fulfilment-en-light.png",
+      "label": "Interactive real status and review distributions",
+      "locale": "en-GB",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=fulfilment&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 1440,
+      "height": 1175,
+      "sha256": "978ee2a9d143eeecb506bc2629df761894b51f65e124650f07cd3e3ba0cdcb51",
+      "simulatedFailure": false
+    },
+    {
+      "file": "10-quality-en-light.png",
+      "label": "Publication gates, warnings, historical failures and technical evidence",
+      "locale": "en-GB",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=quality&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 1440,
+      "height": 3822,
+      "sha256": "ecb87c80a8796d96ff0c7577783416852ca7b2a5075d93e6d5d44a0d3e5373f6",
+      "simulatedFailure": false
+    },
+    {
+      "file": "11-single-observation.png",
+      "label": "One-day summary without a fabricated trend",
+      "locale": "en-GB",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2018-08-01&end=2018-08-01",
+      "fullPage": true,
+      "width": 1440,
+      "height": 1587,
+      "sha256": "941cceaaa27b8f122022f60336f99e62a9f2fbd50c4d0a4038dfb2be3d7e8bd5",
+      "simulatedFailure": false
+    },
+    {
+      "file": "12-error-en-light.png",
+      "label": "Simulated HTTP 503 with real retry state",
+      "locale": "en-GB",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2018-08-01&end=2018-08-31&status=delivered",
+      "fullPage": true,
+      "width": 1440,
+      "height": 1000,
+      "sha256": "88a0ce19823fa45882c88edb63705a341f65217ffbca7c46bd5ca56f76884732",
+      "simulatedFailure": true
+    },
+    {
+      "file": "13-overview-zh-dark-month.png",
+      "label": "Traditional Chinese dark appearance, single monthly summary and insights",
+      "locale": "zh-TW",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 1440,
+      "height": 1587,
+      "sha256": "aa2d40a0c402bed6db2b490db7046cb1a3583ae8ea1a5b7d8e5947478725f478",
+      "simulatedFailure": false
+    },
+    {
+      "file": "14-risk-evidence-zh-dark.png",
+      "label": "Chinese monitoring queue, thresholds, samples and incomplete coverage",
+      "locale": "zh-TW",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=risk&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 1440,
+      "height": 4134,
+      "sha256": "ed16b825f807748a15ae64af6a234c77a5be579ca71656997c4ae82ad19243b9",
+      "simulatedFailure": false
+    },
+    {
+      "file": "15-quality-zh-dark.png",
+      "label": "Chinese source warnings with original filenames and failure evidence",
+      "locale": "zh-TW",
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=quality&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 1440,
+      "height": 3822,
+      "sha256": "bf883772cd7c63fc38ff22bca6df55237791ed3a0d22df2f90a2a057fefd4047",
+      "simulatedFailure": false
+    },
+    {
+      "file": "16-cohorts-zh-dark-tablet.png",
+      "label": "Tablet heatmap with sticky identifiers and bilingual data formatting",
+      "locale": "zh-TW",
+      "theme": "dark",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "url": "http://127.0.0.1:5173/?view=cohorts&start=2016-09-04&end=2018-10-17",
+      "fullPage": true,
+      "width": 768,
+      "height": 1959,
+      "sha256": "426b5c0fe067b2f790f5a57d82bc7f2527cf1660bb1cbf2aeb712eca2694ce6f",
+      "simulatedFailure": false
+    },
+    {
+      "file": "17-overview-en-dark-laptop.png",
+      "label": "Laptop layout with visible lower navigation preferences",
+      "locale": "en-GB",
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2016-09-04&end=2018-10-17",
+      "fullPage": true,
+      "width": 1280,
+      "height": 1801,
+      "sha256": "3efdeda7e3d0d0710beed35424853fcaa97a678387d3218c8dd5620f9d7b81a2",
+      "simulatedFailure": false
+    },
+    {
+      "file": "18-empty-zh-mobile.png",
+      "label": "Chinese zero/unavailable metrics and empty result context",
+      "locale": "zh-TW",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2020-01-01&end=2020-01-31",
+      "fullPage": true,
+      "width": 390,
+      "height": 1912,
+      "sha256": "a80721c60a93da86c43c278fb3c908deeadf13265311c85312103e0cd932bec0",
+      "simulatedFailure": false
+    },
+    {
+      "file": "19-mobile-navigation-preferences.png",
+      "label": "Off-canvas glass menu, language and appearance controls",
+      "locale": "zh-TW",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2018-08-01&end=2018-08-31",
+      "fullPage": false,
+      "width": 320,
+      "height": 812,
+      "sha256": "44edceb97d8db665ba93893ee464b3de044bf81c2c0efbf9650acbc55909ba43",
+      "simulatedFailure": false
+    },
+    {
+      "file": "20-order-mobile-zh.png",
+      "label": "Full-screen mobile order detail, delivery dates and original items",
+      "locale": "zh-TW",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=merchant&start=2018-08-01&end=2018-08-31&merchant=1025f0e2d44d7041d6cf58b6550e0bfa",
+      "fullPage": false,
+      "width": 390,
+      "height": 844,
+      "sha256": "b0b666bf2333ef8aaf227254ce98000e992e7b8debaaef88c14212e06d47588b",
+      "simulatedFailure": false
+    },
+    {
+      "file": "21-narrow-mobile-filters.png",
+      "label": "320px Chinese historical filter controls and active scope",
+      "locale": "zh-TW",
+      "theme": "dark",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 320,
+      "height": 2665,
+      "sha256": "e06413063de7b673e9ab2ad73686fa1d97d43bf418902cb575a143822d40cd48",
+      "simulatedFailure": false
+    }
+  ],
+  "recordings": [
+    {
+      "file": "recordings/desktop-workflow.webm",
+      "label": "Sidebar, bilingual and theme switching, weekly chart, merchant and order drawers",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "bytes": 2921183,
+      "sha256": "360c105bf5f38ddba847ed47e32c8adf5b18e37ce05c70204da4785bbb2c266a"
+    },
+    {
+      "file": "recordings/mobile-workflow.webm",
+      "label": "Touch navigation, language/appearance, merchant and full-screen order detail",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 709491,
+      "sha256": "a6032ba72a14a6f49a98f9ae224fa7e13acd5674eda3b6aa8bdf071624e4a02f"
+    }
+  ]
+}

@@ -1,3 +1,6 @@
+import { tr, sourceStatus, getLocale } from "../i18n";
+import { LanguageControl } from "../LanguageControl";
+import { useDismiss } from "../ui";
 import { X, ArrowUpRight } from "lucide-react";
 import { useAPI, type Order } from "../api";
 import {
@@ -21,6 +24,7 @@ export function OrderModal({
   merchant?: string;
   onMerchant?: (id: string) => void;
 }) {
+  const motion = useDismiss(onClose);
   const r = useAPI<{
     order: Order & {
       freight: number;
@@ -39,26 +43,39 @@ export function OrderModal({
   }>("orders/" + id);
   const d = r.data;
   return (
-    <Dialog label="Order detail" onClose={onClose} className="order-drawer">
+    <Dialog
+      label={tr("Order detail")}
+      onClose={motion.dismiss}
+      className={"order-drawer " + (motion.closing ? "is-closing" : "")}
+    >
       <header className="drawer-header">
         <div>
-          <span className="eyebrow">Full basket · all merchants</span>
-          <h2>Order detail</h2>
+          <span className="eyebrow">{tr("Full basket · all merchants")} </span>
+          <h2>{tr("Order detail")} </h2>
         </div>
-        <button className="icon-button" aria-label="Close" onClick={onClose}>
-          <X size={20} />
-        </button>
+        <div className="drawer-actions">
+          <LanguageControl compact />{" "}
+          <button
+            className="icon-button"
+            aria-label={tr("Close")}
+            onClick={motion.dismiss}
+          >
+            <X size={20} />
+          </button>
+        </div>
       </header>
       <div className="drawer-content">
-        <CopyID id={id} label="order identifier" />
+        <CopyID id={id} label={tr("order identifier")} />
         <State {...r}>
           {d && (
             <>
               <p className="order-scope-note">
-                Full order basket across all merchants.{" "}
+                {tr("Full order basket across all merchants.")}{" "}
                 {merchant
-                  ? "Your selected merchant’s contribution is identified in the item breakdown."
-                  : "Values include every participating merchant."}
+                  ? tr(
+                      "Your selected merchant’s contribution is identified in the item breakdown.",
+                    )
+                  : tr("Values include every participating merchant.")}
               </p>
               <div className="order-status">
                 <span
@@ -67,66 +84,78 @@ export function OrderModal({
                     (d.order.status === "canceled" ? "negative" : "")
                   }
                 >
-                  {d.order.status === "canceled" ? "Cancelled" : d.order.status}
+                  {d.order.status === "canceled"
+                    ? tr("Cancelled")
+                    : sourceStatus(d.order.status)}
                 </span>
-                <span>Eligible for GMV: {d.order.eligible ? "Yes" : "No"}</span>
+                <span>
+                  {tr("Eligible for GMV:")}{" "}
+                  {d.order.eligible ? tr("Yes") : tr("No")}
+                </span>
               </div>
               <KPIs
                 items={[
-                  { label: "Merchandise", value: money(d.order.item_value) },
-                  { label: "Freight", value: money(d.order.freight) },
                   {
-                    label: "Payments",
+                    label: tr("Merchandise"),
+                    value: money(d.order.item_value),
+                  },
+                  { label: tr("Freight"), value: money(d.order.freight) },
+                  {
+                    label: tr("Payments"),
                     value: money(d.order.payment_value),
-                    note: `${d.order.payment_rows} original payment rows`,
+                    note: tr("{v0} original payment rows", {
+                      v0: d.order.payment_rows,
+                    }),
                   },
                 ]}
               />
-              <Section title="Delivery timing">
+              <Section title={tr("Delivery timing")}>
                 <dl className="metric-list">
                   <div>
-                    <dt>Purchased</dt>
+                    <dt>{tr("Purchased")} </dt>
                     <dd>{shortDate(d.order.purchased_at)}</dd>
                   </div>
                   <div>
-                    <dt>Estimated delivery</dt>
+                    <dt>{tr("Estimated delivery")} </dt>
                     <dd>
                       {d.order.estimated_at
                         ? shortDate(d.order.estimated_at)
-                        : "Missing"}
+                        : tr("Missing")}
                     </dd>
                   </div>
                   <div>
-                    <dt>Delivered</dt>
+                    <dt>{tr("Delivered")} </dt>
                     <dd>
                       {d.order.delivered_at
                         ? shortDate(d.order.delivered_at)
-                        : "Missing"}
+                        : tr("Missing")}
                     </dd>
                   </div>
                   <div>
-                    <dt>Late delivery</dt>
+                    <dt>{tr("Late delivery")} </dt>
                     <dd>
                       {d.order.late == null
-                        ? "Unavailable"
+                        ? tr("Unavailable")
                         : d.order.late
-                          ? "Yes"
-                          : "No"}
+                          ? tr("Yes")
+                          : tr("No")}
                     </dd>
                   </div>
                 </dl>
               </Section>
               <Section
-                title="Order item breakdown"
-                description="Original item grain; price and freight remain separate."
+                title={tr("Order item breakdown")}
+                description={tr(
+                  "Original item grain; price and freight remain separate.",
+                )}
               >
                 <Table
-                  caption="Full order item breakdown"
+                  caption={tr("Full order item breakdown")}
                   rows={d.items}
                   keyOf={(r) => String(r.item_number)}
                   columns={[
                     {
-                      title: "Item",
+                      title: tr("Item"),
                       render: (r) => (
                         <span title={r.product_id}>
                           #{r.item_number}
@@ -137,7 +166,7 @@ export function OrderModal({
                       ),
                     },
                     {
-                      title: "Merchant",
+                      title: tr("Merchant"),
                       render: (r) => (
                         <>
                           <button
@@ -149,18 +178,18 @@ export function OrderModal({
                             <ArrowUpRight size={12} />
                           </button>
                           {r.merchant_id === merchant && (
-                            <small>Selected merchant</small>
+                            <small>{tr("Selected merchant")} </small>
                           )}
                         </>
                       ),
                     },
                     {
-                      title: "Price",
+                      title: tr("Price"),
                       numeric: true,
                       render: (r) => money(r.price),
                     },
                     {
-                      title: "Freight",
+                      title: tr("Freight"),
                       numeric: true,
                       render: (r) => money(r.freight),
                     },
@@ -168,8 +197,9 @@ export function OrderModal({
                 />
               </Section>
               <p className="chart-note">
-                Payment-to-basket differences are retained from the source. No
-                refund or adjustment ledger is available to explain them.
+                {tr(
+                  "Payment-to-basket differences are retained from the source. No refund or adjustment ledger is available to explain them.",
+                )}{" "}
               </p>
             </>
           )}

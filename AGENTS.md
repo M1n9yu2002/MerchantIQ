@@ -1,4 +1,4 @@
-# Merchant Intelligence Platform
+# MerchantIQ
 
 Work only from `<local-project-root>` on this Mac. Run `~/.local/bin/codex-local check "$PWD"` before writing. Keep projects, datasets, caches, virtual environments and build output outside synced directories. Do not publish, push, or send material externally without explicit approval. Never commit data/raw, the dataset archive, .env or credentials. Do not replace real transactions with generated examples.
 

@@ -1,3 +1,4 @@
+import { tr, sourceStatus, getLocale } from "../i18n";
 import { CheckCircle2, AlertTriangle, XCircle, Clock3 } from "lucide-react";
 import { useAPI, type Quality } from "../api";
 import {
@@ -16,8 +17,10 @@ export function QualityPage() {
   return (
     <>
       <PageHeading
-        title="Data quality monitoring"
-        description="Global source snapshot. Dashboard filters do not apply to this view."
+        title={tr("Data quality monitoring")}
+        description={tr(
+          "Global source snapshot. Dashboard filters do not apply to this view.",
+        )}
       />
       <State {...r}>
         {d && (
@@ -25,44 +28,50 @@ export function QualityPage() {
             <KPIs
               items={[
                 {
-                  label: "Publication checks passed",
+                  label: tr("Publication checks passed"),
                   value: `${checks.filter((c) => c.failures === 0).length} / ${checks.length}`,
-                  note: "Gates evaluated before publication",
+                  note: tr("Gates evaluated before publication"),
                 },
                 {
-                  label: "Source warnings",
+                  label: tr("Source warnings"),
                   value: number(warnings.filter((c) => c.failures > 0).length),
-                  note: "Retained source limitations",
+                  note: tr("Retained source limitations"),
                 },
                 {
-                  label: "Source rows",
+                  label: tr("Source rows"),
                   value: number(d.manifest.reduce((n, f) => n + f.rows, 0)),
-                  note: `${d.manifest.length} original CSV files`,
+                  note: tr("{v0} original CSV files", {
+                    v0: d.manifest.length,
+                  }),
                 },
               ]}
             />
             <div className="ingestion-banner">
               <CheckCircle2 size={19} className="positive" />
               <div>
-                <strong>Last successful ingestion</strong>
+                <strong>{tr("Last successful ingestion")} </strong>
                 <p>
-                  {new Date(d.finished_at).toLocaleString("en-GB")} · Published
-                  warehouse preserved until the next successful load.
+                  {new Date(d.finished_at).toLocaleString(getLocale())}{" "}
+                  {tr(
+                    "· Published warehouse preserved until the next successful load.",
+                  )}{" "}
                 </p>
               </div>
             </div>
             <Section
-              title="Publication-gating checks"
-              description="Validation errors must be zero before a warehouse version can be published."
+              title={tr("Publication-gating checks")}
+              description={tr(
+                "Validation errors must be zero before a warehouse version can be published.",
+              )}
             >
               <Table
-                caption="Publication validation"
+                caption={tr("Publication validation")}
                 rows={checks}
                 keyOf={(c) => c.name}
                 columns={[
-                  { title: "Check", render: (c) => c.name },
+                  { title: tr("Check"), render: (c) => c.name },
                   {
-                    title: "Result",
+                    title: tr("Result"),
                     render: (c) => (
                       <span
                         className={
@@ -76,12 +85,12 @@ export function QualityPage() {
                         ) : (
                           <CheckCircle2 size={15} />
                         )}{" "}
-                        {c.failures ? "Failed" : "Passed"}
+                        {c.failures ? tr("Failed") : tr("Passed")}
                       </span>
                     ),
                   },
                   {
-                    title: "Failures",
+                    title: tr("Failures"),
                     numeric: true,
                     render: (c) => number(c.failures),
                   },
@@ -89,17 +98,19 @@ export function QualityPage() {
               />
             </Section>
             <Section
-              title="Source warnings & reconciliation"
-              description="These observations are retained, reported and never silently repaired."
+              title={tr("Source warnings & reconciliation")}
+              description={tr(
+                "These observations are retained, reported and never silently repaired.",
+              )}
             >
               <Table
-                caption="Source warning evidence"
+                caption={tr("Source warning evidence")}
                 rows={warnings}
                 keyOf={(c) => c.name}
                 columns={[
-                  { title: "Observation", render: (c) => c.name },
+                  { title: tr("Observation"), render: (c) => c.name },
                   {
-                    title: "Status",
+                    title: tr("Status"),
                     render: (c) => (
                       <span
                         className={
@@ -112,46 +123,50 @@ export function QualityPage() {
                         ) : (
                           <CheckCircle2 size={15} />
                         )}{" "}
-                        {c.failures ? "Source warning" : "No affected rows"}
+                        {c.failures
+                          ? tr("Source warning")
+                          : tr("No affected rows")}
                       </span>
                     ),
                   },
                   {
-                    title: "Affected rows",
+                    title: tr("Affected rows"),
                     numeric: true,
                     render: (c) => number(c.failures),
                   },
                 ]}
               />
               <p className="chart-note">
-                Payment totals reconcile from raw to the order fact.
-                Payment-versus-basket discrepancies are a separate source
-                observation, not a failed aggregation check.
+                {tr(
+                  "Payment totals reconcile from raw to the order fact. Payment-versus-basket discrepancies are a separate source observation, not a failed aggregation check.",
+                )}{" "}
               </p>
             </Section>
             <Section
-              title="Recent ingestion attempts"
-              description="Failed attempts retain the previous published warehouse; historical failures remain visible."
+              title={tr("Recent ingestion attempts")}
+              description={tr(
+                "Failed attempts retain the previous published warehouse; historical failures remain visible.",
+              )}
             >
               <Table
-                caption="Ingestion attempt history"
+                caption={tr("Ingestion attempt history")}
                 rows={d.attempts}
                 keyOf={(c) => c.started_at}
                 columns={[
                   {
-                    title: "Started",
+                    title: tr("Started"),
                     render: (c) =>
-                      new Date(c.started_at).toLocaleString("en-GB"),
+                      new Date(c.started_at).toLocaleString(getLocale()),
                   },
                   {
-                    title: "Finished",
+                    title: tr("Finished"),
                     render: (c) =>
                       c.finished_at
-                        ? new Date(c.finished_at).toLocaleString("en-GB")
-                        : "Not finished",
+                        ? new Date(c.finished_at).toLocaleString(getLocale())
+                        : tr("Not finished"),
                   },
                   {
-                    title: "Status",
+                    title: tr("Status"),
                     render: (c) => (
                       <span
                         className={
@@ -170,43 +185,47 @@ export function QualityPage() {
                         ) : (
                           <Clock3 size={15} />
                         )}{" "}
-                        {c.status}
+                        {sourceStatus(c.status)}
                       </span>
                     ),
                   },
                   {
-                    title: "Technical evidence",
+                    title: tr("Technical evidence"),
                     render: (c) => <code>{c.error ?? "—"}</code>,
                   },
                 ]}
               />
               <p className="chart-note">
-                DivisionByZero entries are retained resilience-test failures.
-                Interrupted attempts can remain marked running and require
-                investigation.
+                {tr(
+                  "DivisionByZero entries are retained resilience-test failures. Interrupted attempts can remain marked running and require investigation.",
+                )}{" "}
               </p>
             </Section>
             <Section
-              title="Source manifest"
-              description="Original file counts, SHA-256 hashes and per-column missing values."
+              title={tr("Source manifest")}
+              description={tr(
+                "Original file counts, SHA-256 hashes and per-column missing values.",
+              )}
             >
               <Table
-                caption="Source provenance manifest"
+                caption={tr("Source provenance manifest")}
                 rows={d.manifest}
                 keyOf={(c) => c.file}
                 columns={[
-                  { title: "File", render: (c) => <code>{c.file}</code> },
+                  { title: tr("File"), render: (c) => <code>{c.file}</code> },
                   {
-                    title: "Rows",
+                    title: tr("Rows"),
                     numeric: true,
                     render: (c) => number(c.rows),
                   },
                   {
-                    title: "Evidence",
+                    title: tr("Evidence"),
                     render: (c) => (
                       <details>
-                        <summary>Hash & missing values</summary>
-                        <p className="hash mono">SHA-256: {c.sha256}</p>
+                        <summary>{tr("Hash & missing values")} </summary>
+                        <p className="hash mono">
+                          {tr("SHA-256:")} {c.sha256}
+                        </p>
                         <pre>{JSON.stringify(c.nulls, null, 2)}</pre>
                       </details>
                     ),
@@ -220,24 +239,24 @@ export function QualityPage() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Data lineage & ERD ↗
+                {tr("Data lineage & ERD ↗")}{" "}
               </a>
               <a href="/api/reference/kpis" target="_blank" rel="noreferrer">
-                Metric methodology ↗
+                {tr("Metric methodology ↗")}{" "}
               </a>
               <a
                 href="/api/reference/provenance"
                 target="_blank"
                 rel="noreferrer"
               >
-                Provenance & licence ↗
+                {tr("Provenance & licence ↗")}{" "}
               </a>
               <a
                 href="/api/reference/data-dictionary"
                 target="_blank"
                 rel="noreferrer"
               >
-                Data dictionary ↗
+                {tr("Data dictionary ↗")}{" "}
               </a>
             </div>
           </>

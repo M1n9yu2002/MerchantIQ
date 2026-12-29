@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { useAPI, params, type Filters, type MerchantResult } from "../api";
@@ -22,12 +23,17 @@ export function Merchants({
   return (
     <>
       <PageHeading
-        title="Merchant performance"
-        description="Compare merchandise contribution, growth and customer outcomes."
+        title={tr("Merchant performance")}
+        description={tr(
+          "Compare merchandise contribution, growth and customer outcomes.",
+        )}
       />
       <Section
-        title="Merchant ranking"
-        description="Merchant order counts are not additive: an order can contain items from more than one seller."
+        className="ranking-table"
+        title={tr("Merchant ranking")}
+        description={tr(
+          "Merchant order counts are not additive: an order can contain items from more than one seller.",
+        )}
       >
         <div className="table-toolbar">
           <form
@@ -40,14 +46,14 @@ export function Merchants({
           >
             <label className="search-field">
               <Search size={16} aria-hidden="true" />
-              <span className="sr-only">Search merchants</span>
+              <span className="sr-only">{tr("Search merchants")} </span>
               <input
                 value={search}
-                placeholder="Merchant ID, city or state"
+                placeholder={tr("Merchant ID, city or state")}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </label>
-            <button type="submit">Search</button>
+            <button type="submit">{tr("Search")} </button>
             {query && (
               <button
                 type="button"
@@ -57,22 +63,23 @@ export function Merchants({
                   setOffset(0);
                 }}
               >
-                Clear search
+                {tr("Clear search")}{" "}
               </button>
             )}
           </form>
           <label className="inline-label">
-            Sort by
+            {tr("Sort by")}{" "}
             <select
+              aria-label={tr("Sort by")}
               value={sort}
               onChange={(e) => {
                 setSort(e.target.value);
                 setOffset(0);
               }}
             >
-              <option value="gmv">GMV</option>
-              <option value="growth">GMV growth</option>
-              <option value="risk">Number of risk signals</option>
+              <option value="gmv">{tr("GMV")} </option>
+              <option value="growth">{tr("GMV growth")} </option>
+              <option value="risk">{tr("Number of risk signals")} </option>
             </select>
           </label>
         </div>
@@ -80,12 +87,22 @@ export function Merchants({
           {d && (
             <>
               <p className="comparison-note">
-                {number(d.total)} matching merchants · Growth compares with{" "}
-                {d.comparison.start} to {d.comparison.end} (equal day span, not
-                seasonally adjusted). A dash means no positive prior GMV
-                baseline.
+                {number(d.total)}{" "}
+                {tr("matching merchants · Growth compares with")}{" "}
+                {d.comparison.start} {tr("to")} {d.comparison.end}{" "}
+                {tr(
+                  "(equal day span, not seasonally adjusted). A dash means no positive prior GMV baseline.",
+                )}{" "}
               </p>
-              <MerchantTable rows={d.rows} onMerchant={onMerchant} />
+              <MerchantTable
+                rows={d.rows}
+                onMerchant={onMerchant}
+                sort={sort}
+                onSort={(key) => {
+                  setSort(key);
+                  setOffset(0);
+                }}
+              />
               <Pager
                 offset={offset}
                 total={d.total}

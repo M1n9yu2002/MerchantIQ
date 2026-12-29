@@ -1,3 +1,4 @@
+import { tr } from "./i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   LayoutDashboard,
@@ -16,8 +17,10 @@ import {
   ChartNoAxesCombined,
   SunMoon,
 } from "lucide-react";
+import { BrandMark } from "./BrandMark";
+import { LanguageControl } from "./LanguageControl";
 import { Dialog } from "./components";
-import { useAppearance, usePreference } from "./ui";
+import { useAppearance, usePreference, useDismiss } from "./ui";
 const destinations = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "merchants", label: "Merchants", icon: Store },
@@ -43,6 +46,7 @@ export function Shell({
   );
   const [appearance, setAppearance] = useAppearance();
   const [mobile, setMobile] = useState(false);
+  const navMotion = useDismiss(() => setMobile(false));
   const menuRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const media = matchMedia("(min-width: 961px)");
@@ -59,23 +63,23 @@ export function Shell({
   const contents = (isMobile = false) => (
     <>
       <div className="brand-row">
-        <ChartNoAxesCombined size={25} strokeWidth={1.6} aria-hidden="true" />
+        <BrandMark />
         <span className="brand-text">
-          Merchant Intelligence<span>Platform</span>
+          {tr("Merchant Intelligence")} <span>{tr("Platform")} </span>
         </span>
         {isMobile && (
           <button
             className="icon-button drawer-close"
-            aria-label="Close navigation"
-            onClick={() => setMobile(false)}
+            aria-label={tr("Close navigation")}
+            onClick={navMotion.dismiss}
           >
             <X size={20} />
           </button>
         )}
       </div>
-      <div className="sidebar-section-label">Workspace</div>
+      <div className="sidebar-section-label">{tr("Workspace")} </div>
       <nav
-        aria-label="Main navigation"
+        aria-label={tr("Main navigation")}
         onKeyDown={(e) => {
           if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
           const buttons = [...e.currentTarget.querySelectorAll("button")];
@@ -96,83 +100,85 @@ export function Shell({
         {destinations.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
-            aria-label={label}
+            aria-label={tr(label)}
             aria-current={
               view === id || (view === "merchant" && id === "merchants")
                 ? "page"
                 : undefined
             }
             onClick={() => navigate(id)}
-            data-tooltip={label}
+            data-tooltip={tr(label)}
           >
             <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
-            <span className="nav-label">{label}</span>
+            <span className="nav-label">{tr(label)}</span>
             <span className="nav-tooltip" aria-hidden="true">
-              {label}
+              {tr(label)}
             </span>
           </button>
         ))}
       </nav>
       <div className="sidebar-bottom">
-        <div className="sidebar-section-label">Resources</div>
-        <nav aria-label="Resources">
+        <div className="sidebar-section-label">{tr("Resources")} </div>
+        <nav aria-label={tr("Resources")}>
           <button
-            aria-label="Methodology"
+            aria-label={tr("Methodology")}
             onClick={() => navigate("methodology")}
             aria-current={view === "methodology" ? "page" : undefined}
-            data-tooltip="Methodology"
+            data-tooltip={tr("Methodology")}
           >
             <BookOpen size={18} aria-hidden="true" />
-            <span className="nav-label">Methodology</span>
+            <span className="nav-label">{tr("Methodology")} </span>
             <span className="nav-tooltip" aria-hidden="true">
-              Methodology
+              {tr("Methodology")}{" "}
             </span>
           </button>
           <a
             href="/api/docs"
             target="_blank"
             rel="noreferrer"
-            aria-label="API documentation (opens in new tab)"
+            aria-label={tr("API documentation (opens in new tab)")}
           >
             <Code2 size={18} aria-hidden="true" />
             <span className="nav-label">
-              API docs
-              <ArrowUpRight size={13} />
+              {tr("API docs")} <ArrowUpRight size={13} />
             </span>
             <span className="nav-tooltip" aria-hidden="true">
-              API documentation
+              {tr("API documentation")}{" "}
             </span>
           </a>
           <a
             href="https://m1n9yu2002.github.io/zh/"
             target="_blank"
             rel="noreferrer"
-            aria-label="Mingyu Wang portfolio (opens in new tab)"
+            aria-label={tr("Mingyu Wang portfolio (opens in new tab)")}
           >
             <ArrowUpRight size={18} aria-hidden="true" />
-            <span className="nav-label">Mingyu Wang</span>
+            <span className="nav-label">{tr("Mingyu Wang")} </span>
             <span className="nav-tooltip" aria-hidden="true">
-              Personal portfolio
+              {tr("Personal portfolio")}{" "}
             </span>
           </a>
         </nav>
-        <label className="appearance-control" title="Appearance">
+        <LanguageControl />
+        <label className="appearance-control" title={tr("Appearance")}>
           <SunMoon size={18} aria-hidden="true" />
-          <span className="sr-only">Appearance</span>
+          <span className="sr-only">{tr("Appearance")} </span>
           <select
-            aria-label="Appearance"
+            aria-label={tr("Appearance")}
             value={appearance}
             onChange={(e) => setAppearance(e.target.value as typeof appearance)}
           >
-            <option value="system">System appearance</option>
-            <option value="light">Light appearance</option>
-            <option value="dark">Dark appearance</option>
+            <option value="system">{tr("System appearance")} </option>
+            <option value="light">{tr("Light appearance")} </option>
+            <option value="dark">{tr("Dark appearance")} </option>
           </select>
         </label>
         {!isMobile && (
           <button
             className="collapse-control"
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-label={
+              collapsed ? tr("Expand sidebar") : tr("Collapse sidebar")
+            }
             aria-expanded={!collapsed}
             onClick={() => setCollapsed(!collapsed)}
           >
@@ -181,9 +187,9 @@ export function Shell({
             ) : (
               <PanelLeftClose size={18} />
             )}
-            <span className="nav-label">Collapse sidebar</span>
+            <span className="nav-label">{tr("Collapse sidebar")} </span>
             <span className="nav-tooltip" aria-hidden="true">
-              Expand sidebar
+              {tr("Expand sidebar")}{" "}
             </span>
           </button>
         )}
@@ -193,40 +199,45 @@ export function Shell({
   return (
     <div className={"app-shell " + (collapsed ? "sidebar-collapsed" : "")}>
       <a className="skip-link" href="#main-content">
-        Skip to main content
+        {tr("Skip to main content")}{" "}
       </a>
-      <aside className="sidebar" aria-label="Workspace sidebar">
+      <aside className="sidebar" aria-label={tr("Workspace sidebar")}>
         {contents()}
       </aside>
       <header className="mobile-topbar">
         <span>
-          <ChartNoAxesCombined size={20} />
-          Merchant Intelligence
+          <BrandMark />
+          {tr("Merchant Intelligence")}{" "}
         </span>
         <button
           ref={menuRef}
           className="icon-button"
-          aria-label="Open navigation"
+          aria-label={tr("Open navigation")}
           aria-expanded={mobile}
-          onClick={() => setMobile(true)}
+          onClick={() => {
+            navMotion.reset();
+            setMobile(true);
+          }}
         >
           <Menu size={22} />
         </button>
       </header>
       {mobile && (
         <Dialog
-          label="Navigation menu"
-          onClose={() => setMobile(false)}
-          className="mobile-nav-drawer"
+          label={tr("Navigation menu")}
+          onClose={navMotion.dismiss}
+          className={
+            "mobile-nav-drawer " + (navMotion.closing ? "is-closing" : "")
+          }
         >
           {contents(true)}
         </Dialog>
       )}
       <div className="workspace">
         <div className="workspace-bar">
-          <span>Olist / Brazil marketplace</span>
+          <span>{tr("Olist / Brazil marketplace")} </span>
           <span className="source-period">
-            Source history · {source?.start ?? "2016-09-04"} —{" "}
+            {tr("Source history ·")} {source?.start ?? "2016-09-04"} —{" "}
             {source?.end ?? "2018-10-17"}
           </span>
         </div>
@@ -235,15 +246,15 @@ export function Shell({
         </main>
         <footer>
           <span>
-            Independent historical ecommerce analytics by{" "}
-            <a href="https://m1n9yu2002.github.io/zh/">Mingyu Wang</a>. Not an
-            official Uber Eats product or dataset.
+            {tr(
+              "MerchantIQ is an independent historical ecommerce portfolio by Mingyu Wang. No affiliation with Uber, Uber Eats or Olist.",
+            )}
           </span>
           <span>
             <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">
-              Olist source
+              {tr("Olist source")}{" "}
             </a>{" "}
-            · CC BY-NC-SA 4.0 · BRL
+            {tr("· CC BY-NC-SA 4.0 · BRL")}{" "}
           </span>
         </footer>
       </div>

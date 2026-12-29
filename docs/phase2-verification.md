@@ -1,5 +1,8 @@
 # Phase 2 verification and design review
 
+> Historical baseline documentation. The current product is MerchantIQ; see the Phase 2.1 documentation for current branding and interactions.
+
+
 Completed locally on **2026-12-29** in `<local-project-root>`.
 
 - Baseline: `41e2426`.
