@@ -2,6 +2,17 @@
 
 A functional analytics engineering portfolio for the Uber Eats Analytics Engineer, Data Products role. Real Olist marketplace transactions power executive KPIs, merchant rankings and growth, customer retention, fulfilment analysis, explainable risk rules and quality monitoring. This is a historical ecommerce case study, not Uber Eats or restaurant data.
 
+## Phase 2 product design
+
+The local product now includes a floating collapsible glass sidebar, mobile navigation drawer, light/dark/system appearance, interactive real-data charts, searchable merchant performance, dedicated merchant detail, explainable monitoring evidence and an accessible order drawer. Numerical KPI contracts and the original warehouse/ingestion remain unchanged.
+
+- [Design system and reference audit](docs/phase2-design-system.md)
+- [Frontend architecture and additive API notes](docs/frontend-architecture.md)
+- [Phase 2 verification](docs/phase2-verification.md)
+- [Phase 2 screenshots](docs/screenshots/phase2/README.md) · [Original MVP screenshots](docs/screenshots/README.md)
+
+Run `node scripts/capture-phase2.mjs` with the production app running to regenerate only the Phase 2 screenshots. Runtime dependencies are locked; no raw data or credentials enter Git.
+
 ## Local preview
 
 - UI: http://localhost:5173

@@ -1,104 +1,277 @@
+import { useRef, useState } from "react";
 import { useAPI, params, type Filters, type Cohorts } from "../api";
-import { State, KPIs, number, pct } from "../components";
-function monthIndex(s: string) {
-  return Number(s.slice(0, 4)) * 12 + Number(s.slice(5, 7)) - 1;
-}
+import {
+  State,
+  KPIs,
+  number,
+  pct,
+  PageHeading,
+  Section,
+  Empty,
+  monthLabel,
+} from "../components";
+const retentionRate = (value: number) =>
+  value > 0 && value < 0.0001
+    ? "<0.01%"
+    : new Intl.NumberFormat("en-GB", {
+        style: "percent",
+        maximumFractionDigits: 2,
+      }).format(value);
+const monthIndex = (s: string) =>
+  Number(s.slice(0, 4)) * 12 + Number(s.slice(5, 7)) - 1;
 export function CohortsPage({ filters }: { filters: Filters }) {
   const r = useAPI<Cohorts>("cohorts?" + params(filters));
   const d = r.data;
+  const [selected, setSelected] = useState<{
+    cohort: string;
+    month: number;
+    count: number;
+    size: number;
+  } | null>(null);
+  const [focus, setFocus] = useState("");
+  const table = useRef<HTMLTableElement>(null);
   const cohorts = d ? [...new Set(d.rows.map((r) => r.cohort))] : [];
   const max =
     d && cohorts.length ? monthIndex(d.cutoff) - monthIndex(cohorts[0]) : 0;
   return (
-    <State {...r}>
-      <h2>Customer cohorts & repeat purchase</h2>
-      <p>
-        Customer identity uses customer_unique_id. Cohort = first eligible
-        purchase within the selected merchant, state and status scope, over full
-        source history. Date filters select cohort entry dates; subsequent
-        activity continues through the dataset cutoff.
-      </p>
-      {d && (
-        <>
-          <KPIs
-            items={[
-              { label: "Cohort customers", value: number(d.summary.customers) },
-              {
-                label: "Repeat customers",
-                value: number(d.summary.repeat_customers),
-                note: "At least two eligible orders in this scope",
-              },
-              {
-                label: "Repeat purchase rate",
-                value: pct(d.summary.repeat_rate),
-              },
-            ]}
-          />
-          <section className="card">
-            <h3>Monthly customer retention</h3>
-            <p>
-              Cells show distinct active customers / cohort size. Month 0
-              includes the first purchase. Blank cells are unobserved future
-              months; 0% is observed with no purchase. Cutoff: {d.cutoff}; the
-              last month is incomplete. Recent cohorts have less time to repeat.
-            </p>
-            {cohorts.length ? (
-              <div className="table-scroll">
-                <table className="cohort">
-                  <thead>
-                    <tr>
-                      <th>Cohort</th>
-                      <th>Customers</th>
-                      {Array.from({ length: max + 1 }, (_, i) => (
-                        <th key={i}>M{i}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {cohorts.map((c) => {
-                      const cells = d.rows.filter((r) => r.cohort === c);
-                      const size =
-                        cells.find((r) => r.month_number === 0)?.customers ?? 0;
-                      return (
-                        <tr key={c}>
-                          <th>{c.slice(0, 7)}</th>
-                          <td>{number(size)}</td>
-                          {Array.from({ length: max + 1 }, (_, i) => {
-                            const future =
-                              monthIndex(c) + i > monthIndex(d.cutoff);
-                            const n =
-                              cells.find((r) => r.month_number === i)
-                                ?.customers ?? 0;
-                            return (
-                              <td
-                                key={i}
-                                title={
-                                  future
-                                    ? "Unobserved"
-                                    : `${n} / ${size} customers`
-                                }
-                                style={{
-                                  background: future
-                                    ? undefined
-                                    : `rgba(23,107,91,${0.05 + (0.45 * n) / Math.max(size, 1)})`,
-                                }}
-                              >
-                                {future ? "—" : pct(n / size)}
-                              </td>
-                            );
-                          })}
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
+    <>
+      <PageHeading
+        title="Customer cohorts & repeat purchase"
+        description="Follow first observed purchases and subsequent activity within the selected scope."
+      />
+      <State {...r}>
+        {d && (
+          <>
+            <KPIs
+              items={[
+                {
+                  label: "Cohort customers",
+                  value: number(d.summary.customers),
+                  note: "Distinct customer_unique_id",
+                },
+                {
+                  label: "Repeat customers",
+                  value: number(d.summary.repeat_customers),
+                  note: "At least two eligible orders in scope",
+                },
+                {
+                  label: "Repeat purchase rate",
+                  value: pct(d.summary.repeat_rate),
+                  note: "Observed through the dataset cutoff",
+                },
+              ]}
+            />
+            <Section
+              title="Monthly customer retention"
+              description={`Active customers / cohort size · observed through ${d.cutoff}`}
+            >
+              <div className="heatmap-legend">
+                <span>Retention after M0</span>
+                {[
+                  ["0", "0%"],
+                  ["1", "≤0.1%"],
+                  ["2", "≤0.5%"],
+                  ["3", "≤1%"],
+                  ["4", ">1%"],
+                ].map(([c, l]) => (
+                  <span key={c}>
+                    <i className={"heat-" + c} />
+                    {l}
+                  </span>
+                ))}
+                <span>
+                  <i className="unobserved" />
+                  Unobserved
+                </span>
               </div>
-            ) : (
-              <p>No cohort customers match these filters.</p>
-            )}
-          </section>
-        </>
-      )}
-    </State>
+              <div className="chart-inspector" aria-live="polite">
+                {selected ? (
+                  <>
+                    <strong>
+                      {monthLabel(selected.cohort)} · M{selected.month}
+                    </strong>
+                    <span>
+                      {number(selected.count)} / {number(selected.size)}{" "}
+                      customers ({retentionRate(selected.count / selected.size)}
+                      )
+                    </span>
+                  </>
+                ) : (
+                  <span>
+                    Hover or focus a cell for counts. Use arrow keys to explore
+                    the heatmap.
+                  </span>
+                )}
+              </div>
+              {cohorts.length ? (
+                <div
+                  className="table-scroll heatmap-scroll"
+                  role="region"
+                  aria-label="Scrollable customer retention heatmap"
+                  tabIndex={0}
+                >
+                  <table ref={table} className="cohort">
+                    <caption className="sr-only">
+                      Monthly customer retention, including distinct active
+                      counts, cohort sizes and observation status
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" className="sticky-id">
+                          Cohort
+                        </th>
+                        <th scope="col">Customers</th>
+                        <th scope="col" className="baseline">
+                          M0 · baseline
+                        </th>
+                        {Array.from({ length: max }, (_, i) => (
+                          <th scope="col" key={i}>
+                            M{i + 1}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {cohorts.map((c, row) => {
+                        const cells = d.rows.filter((r) => r.cohort === c),
+                          size =
+                            cells.find((r) => r.month_number === 0)
+                              ?.customers ?? 0;
+                        return (
+                          <tr key={c}>
+                            <th scope="row" className="sticky-id">
+                              {monthLabel(c)}
+                            </th>
+                            <td className="numeric">{number(size)}</td>
+                            <td
+                              className="baseline"
+                              title={`${size} initial purchasers`}
+                            >
+                              100%
+                            </td>
+                            {Array.from({ length: max }, (_, j) => {
+                              const i = j + 1,
+                                future =
+                                  monthIndex(c) + i > monthIndex(d.cutoff),
+                                n =
+                                  cells.find((r) => r.month_number === i)
+                                    ?.customers ?? 0,
+                                rate = n / size,
+                                key = `${row}:${i}`;
+                              const level =
+                                rate === 0
+                                  ? 0
+                                  : rate <= 0.001
+                                    ? 1
+                                    : rate <= 0.005
+                                      ? 2
+                                      : rate <= 0.01
+                                        ? 3
+                                        : 4;
+                              const pick = () => {
+                                setSelected({
+                                  cohort: c,
+                                  month: i,
+                                  count: n,
+                                  size,
+                                });
+                                setFocus(key);
+                              };
+                              return (
+                                <td
+                                  key={i}
+                                  className={
+                                    future ? "unobserved" : "heat-" + level
+                                  }
+                                >
+                                  {future ? (
+                                    <span aria-label="Unobserved future month">
+                                      —
+                                    </span>
+                                  ) : (
+                                    <button
+                                      data-cell={key}
+                                      data-count={n}
+                                      data-size={size}
+                                      tabIndex={
+                                        key === (focus || "0:1") ? 0 : -1
+                                      }
+                                      aria-label={`${monthLabel(c)}, month ${i}: ${n} of ${size} customers, ${retentionRate(rate)}`}
+                                      onFocus={pick}
+                                      onMouseEnter={pick}
+                                      onClick={pick}
+                                      onKeyDown={(e) => {
+                                        if (
+                                          ![
+                                            "ArrowRight",
+                                            "ArrowLeft",
+                                            "ArrowUp",
+                                            "ArrowDown",
+                                            "Home",
+                                            "End",
+                                          ].includes(e.key)
+                                        )
+                                          return;
+                                        e.preventDefault();
+                                        let nr = row,
+                                          ni = i;
+                                        if (e.key === "ArrowUp") nr--;
+                                        if (e.key === "ArrowDown") nr++;
+                                        if (e.key === "ArrowRight") ni++;
+                                        if (e.key === "ArrowLeft") ni--;
+                                        if (e.key === "Home") ni = 1;
+                                        if (e.key === "End")
+                                          ni =
+                                            monthIndex(d.cutoff) -
+                                            monthIndex(c);
+                                        table.current
+                                          ?.querySelector<HTMLButtonElement>(
+                                            `[data-cell="${Math.max(0, Math.min(cohorts.length - 1, nr))}:${Math.max(1, ni)}"]`,
+                                          )
+                                          ?.focus();
+                                      }}
+                                    >
+                                      {n === 0 ? "0%" : retentionRate(rate)}
+                                    </button>
+                                  )}
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <Empty>No cohort customers match these filters.</Empty>
+              )}
+              <p className="chart-note">
+                Month 0 is the initial-purchase baseline, shown separately from
+                the retention scale. A printed 0% is observed with no purchase;
+                a hatched dash is a future, unobserved month. The final source
+                month is incomplete. Recent cohorts have less time to repeat.
+              </p>
+            </Section>
+            <details className="method-note">
+              <summary>Cohort definitions & observation window</summary>
+              <p>
+                Customer identity uses customer_unique_id. Cohort is the first
+                eligible purchase within the selected merchant, state and status
+                scope over all source history. Date filters select cohort entry
+                dates; subsequent activity continues through {d.cutoff}.
+                Partial-month entry filters produce partial cohorts.
+              </p>
+              <p>
+                Multiple orders in one month count as a repeat purchase, but the
+                retention cell counts that customer once. These are first
+                observed purchases in this scope, not necessarily first-ever
+                purchases. Rates are not adjusted for right-censoring.
+              </p>
+            </details>
+          </>
+        )}
+      </State>
+    </>
   );
 }

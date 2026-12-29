@@ -4,7 +4,7 @@ from fastapi import FastAPI, Depends, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from psycopg.errors import UndefinedTable, InvalidSchemaName
 from backend.db import connect
-from backend.metrics import risk_reasons
+from backend.metrics import risk_reasons, risk_evidence
 
 app = FastAPI(title='Merchant Intelligence Platform', version='1.0.0', docs_url='/api/docs', openapi_url='/api/openapi.json', redoc_url=None)
 app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173','http://127.0.0.1:5173'], allow_methods=['GET'])
@@ -90,7 +90,9 @@ MERCHANT_STATS='''SELECT m.merchant_id,max(m.city) AS city,max(m.state) AS state
 
 @app.get('/api/merchants')
 def merchants(f: Filters = Depends(), offset: int = Query(0,ge=0), limit: int = Query(50,ge=1,le=100),
-              sort: Literal['gmv','growth','risk'] = 'gmv'):
+              sort: Literal['gmv','growth','risk'] = 'gmv',
+              q: str = Query('',max_length=128),
+              signal: Literal['all','triggered','insufficient'] = 'all'):
     p=f.params
     prev=dict(p,end=p['start'],start=p['start']-(p['end']-p['start']))
     with connect(read_only=True) as conn:
@@ -102,8 +104,20 @@ def merchants(f: Filters = Depends(), offset: int = Query(0,ge=0), limit: int = 
         r['previous_gmv']=before.get('gmv',0)
         r['growth']=(r['gmv']/r['previous_gmv']-1) if r['previous_gmv'] else None
         r['reasons']=risk_reasons(r)
+        r['evidence']=risk_evidence(r)
+    term = q.strip().casefold()
+    if term:
+        current = [r for r in current if term in r['merchant_id'].casefold() or term in r['city'].casefold() or term in r['state'].casefold()]
+    monitoring = dict(assessed=len(current), with_signals=sum(bool(r['reasons']) for r in current),
+                      insufficient_observations=sum(any(not e['available'] for e in r['evidence']) for r in current),
+                      signal_counts={key: sum(any(e['key']==key and e['triggered'] for e in r['evidence']) for r in current)
+                                     for key in ['delivery','cancellation','reviews','growth']})
+    if signal == 'triggered':
+        current = [r for r in current if r['reasons']]
+    elif signal == 'insufficient':
+        current = [r for r in current if any(not e['available'] for e in r['evidence'])]
     current.sort(key=lambda r: (len(r['reasons']) if sort=='risk' else (r[sort] if r[sort] is not None else float('-inf')),r['gmv'],r['merchant_id']),reverse=True)
-    return dict(total=len(current), flagged=sum(bool(r['reasons']) for r in current), rows=current[offset:offset+limit],
+    return dict(monitoring=monitoring, total=len(current), flagged=sum(bool(r['reasons']) for r in current), rows=current[offset:offset+limit],
                 comparison=dict(start=prev['start'],end=prev['end']-timedelta(days=1)))
 
 
@@ -183,3 +197,17 @@ def quality():
     with connect(read_only=True) as conn:
         row=conn.execute('SELECT * FROM ops.runs ORDER BY finished_at DESC LIMIT 1').fetchone()
         return dict(**row, attempts=query(conn,'SELECT * FROM ops.attempts ORDER BY started_at DESC LIMIT 10'))
+
+
+@app.get('/api/reference/{document}')
+def reference(document: str):
+    """Read-only, allowlisted technical documentation; no filesystem paths accepted."""
+    from pathlib import Path
+    from fastapi.responses import PlainTextResponse
+    allowed = {'kpis','architecture','data-dictionary','provenance','phase2-design-system','frontend-architecture'}
+    if document not in allowed:
+        raise HTTPException(404,'Reference not found')
+    path = Path(__file__).resolve().parents[1] / 'docs' / (document + '.md')
+    if not path.is_file():
+        raise HTTPException(404,'Reference not available')
+    return PlainTextResponse(path.read_text())

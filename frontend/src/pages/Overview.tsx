@@ -1,61 +1,60 @@
 import { useAPI, params, type Filters, type Summary, type Trend } from "../api";
-import { State, KPIs, Table, number, money } from "../components";
+import { State, KPIs, number, money, PageHeading } from "../components";
+import { TrendChart } from "../analytics/TrendChart";
 export function Overview({ filters }: { filters: Filters }) {
   const r = useAPI<{ summary: Summary; trends: Trend[] }>(
     "overview?" + params(filters),
   );
   const d = r.data;
   return (
-    <State {...r}>
-      <h2>Executive overview</h2>
-      <p>
-        Booked merchandise value, excluding canceled and unavailable orders.
-        Freight is excluded. Currency: BRL.
-      </p>
-      {d && (
-        <>
-          <KPIs
-            items={[
-              { label: "GMV", value: money(d.summary.gmv) },
-              { label: "Eligible orders", value: number(d.summary.orders) },
-              { label: "Average order value", value: money(d.summary.aov) },
-              {
-                label: "Active merchants",
-                value: number(d.summary.active_merchants),
-              },
-            ]}
-          />
-          <section className="card">
-            <h3>Monthly performance</h3>
-            <p>
-              Based on purchase month. Merchant-scoped AOV uses that merchant’s
-              contribution to each distinct order.
-            </p>
-            <Table
-              rows={d.trends}
-              keyOf={(r) => r.month}
-              columns={[
-                { title: "Month", render: (r) => r.month.slice(0, 7) },
+    <>
+      <PageHeading
+        title="Executive overview"
+        description="Merchandise performance across the selected marketplace scope."
+      />
+      <State {...r}>
+        {d && (
+          <>
+            <KPIs
+              items={[
                 {
-                  title: "GMV (BRL)",
-                  render: (r) => (
-                    <div className="bar-cell">
-                      <span
-                        className="bar"
-                        style={{
-                          width: `${Math.max(0, r.gmv / Math.max(...d.trends.map((t) => t.gmv), 1)) * 100}%`,
-                        }}
-                      />
-                      <span>{money(r.gmv)}</span>
-                    </div>
-                  ),
+                  label: "GMV",
+                  value: money(d.summary.gmv),
+                  note: "Booked merchandise · excludes freight",
                 },
-                { title: "Eligible orders", render: (r) => number(r.orders) },
+                {
+                  label: "Eligible orders",
+                  value: number(d.summary.orders),
+                  note: "Excludes cancelled / unavailable",
+                },
+                {
+                  label: "Average order value",
+                  value: money(d.summary.aov),
+                  note: "GMV / distinct eligible orders",
+                },
+                {
+                  label: "Active merchants",
+                  value: number(d.summary.active_merchants),
+                  note: "With an eligible contribution",
+                },
               ]}
             />
-          </section>
-        </>
-      )}
-    </State>
+            <TrendChart rows={d.trends} filters={filters} />
+            <details className="method-note">
+              <summary>Scope & metric definitions</summary>
+              <p>
+                GMV is booked merchandise value in BRL, not net revenue or
+                collected cash. Eligible orders have items and are neither
+                cancelled nor unavailable. A merchant-state filter selects
+                matching seller contributions while counting each order once.
+                Missing denominators remain unavailable (—). Growth is available
+                at merchant level when a valid prior baseline exists.
+              </p>
+              <a href="?view=methodology">Read the full KPI methodology</a>
+            </details>
+          </>
+        )}
+      </State>
+    </>
   );
 }

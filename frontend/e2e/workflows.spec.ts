@@ -140,6 +140,7 @@ test("responsive layout and service error state", async ({ page }) => {
     path: "../data/overview-mobile.png",
     fullPage: true,
   });
+  await page.getByRole("button", { name: "Filters", exact: true }).click();
   await page.route("**/api/overview?**", (route) =>
     route.fulfill({ status: 503, body: "Service unavailable" }),
   );

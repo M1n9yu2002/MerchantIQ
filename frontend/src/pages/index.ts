@@ -5,3 +5,5 @@ export { FulfilmentPage } from "./FulfilmentPage";
 export { CohortsPage } from "./CohortsPage";
 export { QualityPage } from "./QualityPage";
 export { OrderModal } from "./OrderModal";
+export { RiskPage } from "./RiskPage";
+export { MethodologyPage } from "./MethodologyPage";

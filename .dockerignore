@@ -3,3 +3,6 @@
 !backend/
 !backend/**
 **/__pycache__
+
+!docs/
+!docs/*.md

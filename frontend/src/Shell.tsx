@@ -1,0 +1,252 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  LayoutDashboard,
+  Store,
+  Users,
+  Truck,
+  ShieldAlert,
+  Database,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Menu,
+  X,
+  ArrowUpRight,
+  BookOpen,
+  Code2,
+  ChartNoAxesCombined,
+  SunMoon,
+} from "lucide-react";
+import { Dialog } from "./components";
+import { useAppearance, usePreference } from "./ui";
+const destinations = [
+  { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "merchants", label: "Merchants", icon: Store },
+  { id: "cohorts", label: "Customers", icon: Users },
+  { id: "fulfilment", label: "Fulfilment", icon: Truck },
+  { id: "risk", label: "Risk signals", icon: ShieldAlert },
+  { id: "quality", label: "Data quality", icon: Database },
+];
+export function Shell({
+  view,
+  onNavigate,
+  children,
+  source,
+}: {
+  view: string;
+  onNavigate: (view: string) => void;
+  children: ReactNode;
+  source?: { start: string; end: string };
+}) {
+  const [collapsed, setCollapsed] = usePreference<boolean>(
+    "mip-sidebar-collapsed",
+    false,
+  );
+  const [appearance, setAppearance] = useAppearance();
+  const [mobile, setMobile] = useState(false);
+  const menuRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const media = matchMedia("(min-width: 961px)");
+    const close = () => {
+      if (media.matches) setMobile(false);
+    };
+    media.addEventListener("change", close);
+    return () => media.removeEventListener("change", close);
+  }, []);
+  const navigate = (id: string) => {
+    onNavigate(id);
+    setMobile(false);
+  };
+  const contents = (isMobile = false) => (
+    <>
+      <div className="brand-row">
+        <ChartNoAxesCombined size={25} strokeWidth={1.6} aria-hidden="true" />
+        <span className="brand-text">
+          Merchant Intelligence<span>Platform</span>
+        </span>
+        {isMobile && (
+          <button
+            className="icon-button drawer-close"
+            aria-label="Close navigation"
+            onClick={() => setMobile(false)}
+          >
+            <X size={20} />
+          </button>
+        )}
+      </div>
+      <div className="sidebar-section-label">Workspace</div>
+      <nav
+        aria-label="Main navigation"
+        onKeyDown={(e) => {
+          if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+          const buttons = [...e.currentTarget.querySelectorAll("button")];
+          const i = buttons.indexOf(
+            document.activeElement as HTMLButtonElement,
+          );
+          e.preventDefault();
+          buttons[
+            e.key === "Home"
+              ? 0
+              : e.key === "End"
+                ? buttons.length - 1
+                : (i + (e.key === "ArrowDown" ? 1 : -1) + buttons.length) %
+                  buttons.length
+          ]?.focus();
+        }}
+      >
+        {destinations.map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            aria-label={label}
+            aria-current={
+              view === id || (view === "merchant" && id === "merchants")
+                ? "page"
+                : undefined
+            }
+            onClick={() => navigate(id)}
+            data-tooltip={label}
+          >
+            <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
+            <span className="nav-label">{label}</span>
+            <span className="nav-tooltip" aria-hidden="true">
+              {label}
+            </span>
+          </button>
+        ))}
+      </nav>
+      <div className="sidebar-bottom">
+        <div className="sidebar-section-label">Resources</div>
+        <nav aria-label="Resources">
+          <button
+            aria-label="Methodology"
+            onClick={() => navigate("methodology")}
+            aria-current={view === "methodology" ? "page" : undefined}
+            data-tooltip="Methodology"
+          >
+            <BookOpen size={18} aria-hidden="true" />
+            <span className="nav-label">Methodology</span>
+            <span className="nav-tooltip" aria-hidden="true">
+              Methodology
+            </span>
+          </button>
+          <a
+            href="/api/docs"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="API documentation (opens in new tab)"
+          >
+            <Code2 size={18} aria-hidden="true" />
+            <span className="nav-label">
+              API docs
+              <ArrowUpRight size={13} />
+            </span>
+            <span className="nav-tooltip" aria-hidden="true">
+              API documentation
+            </span>
+          </a>
+          <a
+            href="https://m1n9yu2002.github.io/zh/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Mingyu Wang portfolio (opens in new tab)"
+          >
+            <ArrowUpRight size={18} aria-hidden="true" />
+            <span className="nav-label">Mingyu Wang</span>
+            <span className="nav-tooltip" aria-hidden="true">
+              Personal portfolio
+            </span>
+          </a>
+        </nav>
+        <label className="appearance-control" title="Appearance">
+          <SunMoon size={18} aria-hidden="true" />
+          <span className="sr-only">Appearance</span>
+          <select
+            aria-label="Appearance"
+            value={appearance}
+            onChange={(e) => setAppearance(e.target.value as typeof appearance)}
+          >
+            <option value="system">System appearance</option>
+            <option value="light">Light appearance</option>
+            <option value="dark">Dark appearance</option>
+          </select>
+        </label>
+        {!isMobile && (
+          <button
+            className="collapse-control"
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-expanded={!collapsed}
+            onClick={() => setCollapsed(!collapsed)}
+          >
+            {collapsed ? (
+              <PanelLeftOpen size={18} />
+            ) : (
+              <PanelLeftClose size={18} />
+            )}
+            <span className="nav-label">Collapse sidebar</span>
+            <span className="nav-tooltip" aria-hidden="true">
+              Expand sidebar
+            </span>
+          </button>
+        )}
+      </div>
+    </>
+  );
+  return (
+    <div className={"app-shell " + (collapsed ? "sidebar-collapsed" : "")}>
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
+      <aside className="sidebar" aria-label="Workspace sidebar">
+        {contents()}
+      </aside>
+      <header className="mobile-topbar">
+        <span>
+          <ChartNoAxesCombined size={20} />
+          Merchant Intelligence
+        </span>
+        <button
+          ref={menuRef}
+          className="icon-button"
+          aria-label="Open navigation"
+          aria-expanded={mobile}
+          onClick={() => setMobile(true)}
+        >
+          <Menu size={22} />
+        </button>
+      </header>
+      {mobile && (
+        <Dialog
+          label="Navigation menu"
+          onClose={() => setMobile(false)}
+          className="mobile-nav-drawer"
+        >
+          {contents(true)}
+        </Dialog>
+      )}
+      <div className="workspace">
+        <div className="workspace-bar">
+          <span>Olist / Brazil marketplace</span>
+          <span className="source-period">
+            Source history · {source?.start ?? "2016-09-04"} —{" "}
+            {source?.end ?? "2018-10-17"}
+          </span>
+        </div>
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
+        <footer>
+          <span>
+            Independent historical ecommerce analytics by{" "}
+            <a href="https://m1n9yu2002.github.io/zh/">Mingyu Wang</a>. Not an
+            official Uber Eats product or dataset.
+          </span>
+          <span>
+            <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">
+              Olist source
+            </a>{" "}
+            · CC BY-NC-SA 4.0 · BRL
+          </span>
+        </footer>
+      </div>
+    </div>
+  );
+}

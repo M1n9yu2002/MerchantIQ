@@ -17,33 +17,56 @@ export function params(f: Filters) {
   return new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString();
 }
 export function useAPI<T>(path: string) {
-  const [data, setData] = useState<T>();
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [version, setVersion] = useState(0);
+  const [result, setResult] = useState<{
+    key: string;
+    data?: T;
+    error: string;
+    loading: boolean;
+  }>({ key: "", error: "", loading: true });
+  const key = path + "#" + version;
   useEffect(() => {
     const c = new AbortController();
-    setLoading(true);
-    setData(undefined);
-    setError("");
+    setResult({ key, error: "", loading: true });
     fetch("/api/" + path, { signal: c.signal })
       .then(async (r) => {
-        if (!r.ok) throw new Error(`${r.status}: ${await r.text()}`);
+        if (!r.ok)
+          throw new Error(
+            r.status === 422
+              ? "Check the selected filters."
+              : `Data service returned ${r.status}. Please try again.`,
+          );
         return r.json();
       })
-      .then((d) => {
-        setData(d);
-        setLoading(false);
+      .then((data) => {
+        if (!c.signal.aborted)
+          setResult({ key, data, error: "", loading: false });
       })
       .catch((e) => {
-        if (e.name !== "AbortError") {
-          setError(e.message);
-          setLoading(false);
-        }
+        if (!c.signal.aborted)
+          setResult({ key, error: e.message, loading: false });
       });
     return () => c.abort();
-  }, [path]);
-  return { data, error, loading };
+  }, [key, path]);
+  return {
+    ...(result.key === key
+      ? result
+      : { data: undefined, error: "", loading: true }),
+    retry: () => setVersion((v) => v + 1),
+  };
 }
+export type Evidence = {
+  key: string;
+  label: string;
+  value: number | null;
+  sample: number;
+  minimum: number;
+  threshold: number;
+  direction: "above" | "below";
+  unit: "rate" | "score";
+  available: boolean;
+  triggered: boolean;
+};
 export type Summary = {
   gmv: number;
   orders: number;
@@ -68,8 +91,15 @@ export type Merchant = {
   review_score: number | null;
   cancellation_rate: number;
   reasons: string[];
+  evidence: Evidence[];
 };
 export type MerchantResult = {
+  monitoring: {
+    assessed: number;
+    with_signals: number;
+    insufficient_observations: number;
+    signal_counts: Record<string, number>;
+  };
   total: number;
   flagged: number;
   rows: Merchant[];

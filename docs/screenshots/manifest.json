@@ -1,0 +1,362 @@
+{
+  "capturedAt": "2026-12-29T02:45:59.253Z",
+  "baseURL": "http://127.0.0.1:5173",
+  "browser": "161.0.8219.4",
+  "note": "Real running local application. No source, styling, DOM or data modifications. The existing navigation is a horizontal top bar, not a sidebar.",
+  "captures": [
+    {
+      "file": "desktop/01-executive-overview.png",
+      "label": "Feature 1: executive overview; default filter state",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=overview",
+      "fullPage": true,
+      "width": 1440,
+      "height": 2079,
+      "bytes": 221799,
+      "sha256": "25d364ccf9c13294a33f30da31c6f01a03f0187a793a8287ad0c33ee62d7123f"
+    },
+    {
+      "file": "desktop/11-navigation-start.png",
+      "label": "Existing horizontal navigation, start position",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=overview",
+      "fullPage": false,
+      "width": 1440,
+      "height": 61,
+      "bytes": 8442,
+      "sha256": "4bc94823374ed271bfe0dd7a432ba9ff60c6b456ca49c7ba7b528633930b6c82"
+    },
+    {
+      "file": "desktop/02-merchant-performance.png",
+      "label": "Feature 2: merchant ranking, August 2018, with period growth",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=merchants&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 1440,
+      "height": 4280,
+      "bytes": 671388,
+      "sha256": "f83923405fce9d76a23695221085ecc3918fdfce8b86522ca07837492de0a721"
+    },
+    {
+      "file": "desktop/08-merchant-detail.png",
+      "label": "Merchant detail with trends, period growth and order list",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=merchant&start=2018-08-01&end=2018-08-31&merchant=1025f0e2d44d7041d6cf58b6550e0bfa",
+      "fullPage": true,
+      "width": 1440,
+      "height": 4211,
+      "bytes": 524253,
+      "sha256": "09ff14710de2accd884544bb36d29d0a95c6bc87edf15808d841fdcc74e0d530"
+    },
+    {
+      "file": "desktop/09-order-drilldown.png",
+      "label": "Feature 7 drill-down: full order basket modal over merchant detail",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=merchant&start=2018-08-01&end=2018-08-31&merchant=1025f0e2d44d7041d6cf58b6550e0bfa",
+      "fullPage": true,
+      "width": 1440,
+      "height": 4211,
+      "bytes": 533028,
+      "sha256": "fcf9316bd1cbd7a98e687f55ea260d429103e62464f61a21df3834801a555e19"
+    },
+    {
+      "file": "desktop/13-order-dialog.png",
+      "label": "Order basket dialog detail",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=merchant&start=2018-08-01&end=2018-08-31&merchant=1025f0e2d44d7041d6cf58b6550e0bfa",
+      "fullPage": false,
+      "width": 1000,
+      "height": 496,
+      "bytes": 48150,
+      "sha256": "5b92728d0644101aa704f0e0d1f69b7e187330a8abb6cf3a77dba5809729c646"
+    },
+    {
+      "file": "desktop/03-customer-cohorts.png",
+      "label": "Feature 3: customer cohorts and repeat purchase",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=cohorts",
+      "fullPage": true,
+      "width": 1440,
+      "height": 2053,
+      "bytes": 260183,
+      "sha256": "85a28cbf470afd3b5917eab347b5f9eb5b157539e174f7c134f30edacde3bb3b"
+    },
+    {
+      "file": "desktop/04-fulfilment.png",
+      "label": "Feature 4: delivery delays, cancellations and reviews",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=fulfilment",
+      "fullPage": true,
+      "width": 1440,
+      "height": 1295,
+      "bytes": 151197,
+      "sha256": "6cfa1beef6de1861e53a839bf8279e6c6d313c8e749e7e0c4d5916e8b7a8c0ac"
+    },
+    {
+      "file": "desktop/05-merchant-risk.png",
+      "label": "Feature 5: risk signals with expanded rule definitions, August 2018",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=risk&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 1440,
+      "height": 4458,
+      "bytes": 750841,
+      "sha256": "f7be7ff2af4460ae8497b429a1a36d937729f31c4a2184a7480a17ffde60e563"
+    },
+    {
+      "file": "desktop/06-data-quality.png",
+      "label": "Feature 6: validation, ingestion attempts and expanded source evidence",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=quality",
+      "fullPage": true,
+      "width": 1440,
+      "height": 3186,
+      "bytes": 333949,
+      "sha256": "00e062d645272e06d976c10b545a3774dd8dab339f5d82a5b4a066fdfa59905c"
+    },
+    {
+      "file": "desktop/07-filters-applied.png",
+      "label": "Feature 7 filters: August 2018, SP merchant state, delivered status",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2018-08-01&end=2018-08-31&state=SP&status=delivered",
+      "fullPage": true,
+      "width": 1440,
+      "height": 1000,
+      "bytes": 116847,
+      "capturedAt": "2026-12-29T02:47:09.867Z",
+      "renderVerifiedGMV": 527095.09,
+      "sha256": "64ea41dc21434b937f9ac17b0ec53ca917e84965e4e070bfd3db7c3ffec1240a"
+    },
+    {
+      "file": "desktop/10-filters-empty.png",
+      "label": "Filter empty state: January 2020 with retained SP and delivered scope",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2020-01-01&end=2020-01-31&state=SP&status=delivered",
+      "fullPage": true,
+      "width": 1440,
+      "height": 1000,
+      "bytes": 107496,
+      "sha256": "b22724ceed003efa1523214d861a26570d87c739c7847851ad58384619214216"
+    },
+    {
+      "file": "mobile/01-executive-overview.png",
+      "label": "Feature 1: executive overview; default filter state",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=overview",
+      "fullPage": true,
+      "width": 390,
+      "height": 3154,
+      "bytes": 204649,
+      "sha256": "8b96fdeb8cb2e7c500918fb00ff36f034e5df27842535d7a158b2aafccf60c5e"
+    },
+    {
+      "file": "mobile/11-navigation-start.png",
+      "label": "Existing horizontal navigation, start position",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=overview",
+      "fullPage": false,
+      "width": 390,
+      "height": 59,
+      "bytes": 5363,
+      "sha256": "c326dae848660b7c65f0e72c60b7cb4f07e57840983990b324b68d729f18f9bd"
+    },
+    {
+      "file": "mobile/12-navigation-end.png",
+      "label": "Existing horizontal navigation, end position",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=overview",
+      "fullPage": false,
+      "width": 390,
+      "height": 59,
+      "bytes": 4912,
+      "sha256": "f382f841d54c90cb02ec273216e420d6de6b5863a28e56b58884fcad03f291d4"
+    },
+    {
+      "file": "mobile/02-merchant-performance.png",
+      "label": "Feature 2: merchant ranking, August 2018, with period growth",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=merchants&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 390,
+      "height": 4436,
+      "bytes": 384273,
+      "sha256": "b7ea38dd42f6de40cb1a5ffda943db855931d3f5d54e691311b99b83dc352a4f"
+    },
+    {
+      "file": "mobile/08-merchant-detail.png",
+      "label": "Merchant detail with trends, period growth and order list",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=merchant&start=2018-08-01&end=2018-08-31&merchant=1025f0e2d44d7041d6cf58b6550e0bfa",
+      "fullPage": true,
+      "width": 390,
+      "height": 6605,
+      "bytes": 478494,
+      "sha256": "55be40cc94b1a783059604f527332a61a6e7302a583668619d3364154a86c3f5"
+    },
+    {
+      "file": "mobile/09-order-drilldown.png",
+      "label": "Feature 7 drill-down: full order basket modal over merchant detail",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=merchant&start=2018-08-01&end=2018-08-31&merchant=1025f0e2d44d7041d6cf58b6550e0bfa",
+      "fullPage": true,
+      "width": 390,
+      "height": 6605,
+      "bytes": 468638,
+      "sha256": "0c70a1a8ff081d695c7eaf6ea763636e7a62efc21a4fe7151541127c2238cffa"
+    },
+    {
+      "file": "mobile/13-order-dialog.png",
+      "label": "Order basket dialog detail",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=merchant&start=2018-08-01&end=2018-08-31&merchant=1025f0e2d44d7041d6cf58b6550e0bfa",
+      "fullPage": false,
+      "width": 352,
+      "height": 760,
+      "bytes": 45820,
+      "sha256": "645bd5ada320ce1871da1f158f84474f37c01d3f3b887948610076c79dbf3978"
+    },
+    {
+      "file": "mobile/03-customer-cohorts.png",
+      "label": "Feature 3: customer cohorts and repeat purchase",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=cohorts",
+      "fullPage": true,
+      "width": 390,
+      "height": 2614,
+      "bytes": 213524,
+      "sha256": "8218188cda929aa053b2bfda4808f25b9a29e49261b6d0516bd84d03d625ee0e"
+    },
+    {
+      "file": "mobile/04-fulfilment.png",
+      "label": "Feature 4: delivery delays, cancellations and reviews",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=fulfilment",
+      "fullPage": true,
+      "width": 390,
+      "height": 2450,
+      "bytes": 148811,
+      "sha256": "07f350635de404c942a9c4cdaf52cc27c99b20fcadaad66827b5bcd59e652097"
+    },
+    {
+      "file": "mobile/05-merchant-risk.png",
+      "label": "Feature 5: risk signals with expanded rule definitions, August 2018",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=risk&start=2018-08-01&end=2018-08-31",
+      "fullPage": true,
+      "width": 390,
+      "height": 4700,
+      "bytes": 410953,
+      "sha256": "3f78ba227ca429bdb1ecc7f507e90458d9bee526f55b952c3ae0d7dbc757ef12"
+    },
+    {
+      "file": "mobile/06-data-quality.png",
+      "label": "Feature 6: validation, ingestion attempts and expanded source evidence",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=quality",
+      "fullPage": true,
+      "width": 390,
+      "height": 6076,
+      "bytes": 331394,
+      "sha256": "84c5bb26dd779c7eb726e80e0ac834eb8c5c5616cae974bbbc5ee7c33d8cbed1"
+    },
+    {
+      "file": "mobile/07-filters-applied.png",
+      "label": "Feature 7 filters: August 2018, SP merchant state, delivered status",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2018-08-01&end=2018-08-31&state=SP&status=delivered",
+      "fullPage": true,
+      "width": 390,
+      "height": 1642,
+      "bytes": 108473,
+      "capturedAt": "2026-12-29T02:47:11.574Z",
+      "renderVerifiedGMV": 527095.09,
+      "sha256": "87475bf9d94d24eb71c89e2f941adf4457e350b7c3a068e54f70ef082fc5944f"
+    },
+    {
+      "file": "mobile/10-filters-empty.png",
+      "label": "Filter empty state: January 2020 with retained SP and delivered scope",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:5173/?view=overview&start=2020-01-01&end=2020-01-31&state=SP&status=delivered",
+      "fullPage": true,
+      "width": 390,
+      "height": 1625,
+      "bytes": 100887,
+      "sha256": "140702116e89d602469b16c50dc3a94c9ad38fd0dbba7bd7cb65546a96e86c58"
+    }
+  ]
+}
