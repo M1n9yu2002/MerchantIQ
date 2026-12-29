@@ -8,7 +8,7 @@ The complete tracked MerchantIQ history and candidate tree were checked with Git
 
 The original history contained an institutional author address in four commits and absolute local paths in six historical text files (12 blob versions). Those were personal/local metadata rather than detected credentials. The owner authorised removing them from the intended public branch. A verified local Git bundle preserves the original refs and history before filtering; original local development refs are not pushed. Only the audited public branch is published through an ordinary initial push, with no force-push.
 
-The final publication check must cover the entire intended public branch, including commit authors/committers/messages, historical blobs and the working tree. Local backup, raw data, scanner reports and credentials remain under ignored storage. No original private ref is included in the push.
+The sanitised candidate was checked across 10 commits, 105 trees and 477 blobs (379 current tracked files), including authors/committers/messages and historical content. No institutional address, machine-specific absolute path, actual local password or excluded data/credential file remained. Gitleaks found no credentials. The latest source tree is exactly unchanged by history filtering. Local backup, raw data, scanner reports and credentials remain under ignored storage. No original private ref is included in the push.
 
 ## Assets and licensing
 
