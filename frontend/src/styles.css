@@ -2259,3 +2259,64 @@ dialog.is-closing[open]::backdrop {
     transform: translateY(4px);
   }
 }
+
+/* Motion drives only navigation. Existing CSS remains the source of resting geometry. */
+.motion-navigation .sidebar,
+.motion-navigation .workspace {
+  transition: none;
+}
+.motion-navigation nav :is(button, a) {
+  isolation: isolate;
+}
+.nav-hover,
+.nav-active {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.nav-hover {
+  background: var(--surface-hover);
+  z-index: -2;
+}
+.nav-active {
+  background: var(--accent-wash);
+  z-index: -1;
+}
+.motion-navigation .brand-row {
+  position: relative;
+}
+.motion-navigation .sidebar :is(.nav-label, .brand-text)[data-exiting] {
+  display: flex;
+  position: absolute;
+  left: var(--exit-label-left);
+  max-width: max(0px, calc(var(--sidebar-width) - 80px));
+  overflow: hidden;
+  pointer-events: none;
+}
+.motion-navigation .sidebar .brand-text[data-exiting] {
+  display: block;
+}
+.collapse-icon,
+.collapse-icon > span,
+.preference-check {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.collapse-icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+.preference-check {
+  width: 15px;
+  height: 15px;
+}
+.preference-menu[data-motion-menu],
+.mobile-nav-drawer[data-motion-drawer],
+.mobile-nav-drawer[data-motion-drawer]::backdrop {
+  animation: none !important;
+}
+.mobile-nav-drawer[data-motion-drawer]::backdrop {
+  opacity: var(--nav-overlay-opacity, 1);
+}

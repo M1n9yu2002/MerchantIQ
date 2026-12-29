@@ -1,5 +1,25 @@
+import {
+  motion,
+  LayoutGroup,
+  AnimatePresence,
+  useReducedMotion,
+} from "motion/react";
+import {
+  NavigationLabel,
+  transitionFor,
+  navigationDistance,
+  navigationFeedback,
+  controlFeedback,
+} from "./navigation-motion";
 import { tr } from "./i18n";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useMemo,
+  type ReactNode,
+} from "react";
 import {
   LayoutDashboard,
   Store,
@@ -14,20 +34,19 @@ import {
   ArrowUpRight,
   BookOpen,
   Code2,
-  ChartNoAxesCombined,
 } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { LanguageControl } from "./LanguageControl";
 import { AppearanceControl } from "./AppearanceControl";
 import { Dialog } from "./components";
-import { useAppearance, usePreference, useDismiss } from "./ui";
+import { useAppearance, usePreference } from "./ui";
 const destinations = [
-  { id: "overview", label: "Overview", icon: LayoutDashboard },
-  { id: "merchants", label: "Merchants", icon: Store },
-  { id: "cohorts", label: "Customers", icon: Users },
-  { id: "fulfilment", label: "Fulfilment", icon: Truck },
-  { id: "risk", label: "Risk signals", icon: ShieldAlert },
-  { id: "quality", label: "Data quality", icon: Database },
+  { id: "overview", label: "Overview", icon: motion.create(LayoutDashboard) },
+  { id: "merchants", label: "Merchants", icon: motion.create(Store) },
+  { id: "cohorts", label: "Customers", icon: motion.create(Users) },
+  { id: "fulfilment", label: "Fulfilment", icon: motion.create(Truck) },
+  { id: "risk", label: "Risk signals", icon: motion.create(ShieldAlert) },
+  { id: "quality", label: "Data quality", icon: motion.create(Database) },
 ];
 export function Shell({
   view,
@@ -46,7 +65,57 @@ export function Shell({
   );
   const [appearance, setAppearance] = useAppearance();
   const [mobile, setMobile] = useState(false);
-  const navMotion = useDismiss(() => setMobile(false));
+  const reduced = useReducedMotion();
+  const groupId = useId();
+  const width = useMemo(
+    () =>
+      getComputedStyle(document.documentElement)
+        .getPropertyValue(
+          collapsed ? "--sidebar-collapsed" : "--sidebar-expanded",
+        )
+        .trim(),
+    [collapsed],
+  );
+  const gestures = {
+    initial: "rest",
+    animate: "rest",
+    whileHover: "hover",
+    whileTap: "press",
+  };
+  const iconVariants = {
+    rest: { x: 0 },
+    hover: { x: reduced ? 0 : navigationDistance.icon },
+    press: { x: 0 },
+  };
+  const hoverLayer = (
+    <motion.span
+      aria-hidden="true"
+      className="nav-hover"
+      variants={{
+        rest: { opacity: 0 },
+        hover: { opacity: 1 },
+        press: { opacity: 0.8 },
+      }}
+      transition={transitionFor(reduced, "micro")}
+    />
+  );
+  const indicator = (
+    <motion.span
+      aria-hidden="true"
+      className="nav-active"
+      layoutId="active-navigation"
+      data-active-indicator
+      style={{ borderRadius: 12 }}
+      transition={transitionFor(reduced, "indicator")}
+    />
+  );
+  const text = (children: ReactNode, isMobile: boolean, offset = 43) => (
+    <AnimatePresence initial={false}>
+      {(!collapsed || isMobile) && (
+        <NavigationLabel offset={offset}>{children}</NavigationLabel>
+      )}
+    </AnimatePresence>
+  );
   const menuRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const media = matchMedia("(min-width: 961px)");
@@ -61,24 +130,31 @@ export function Shell({
     setMobile(false);
   };
   const contents = (isMobile = false) => (
-    <>
+    <LayoutGroup id={groupId + (isMobile ? "-mobile" : "-desktop")}>
       <div className="brand-row">
         <BrandMark />
-        <span className="brand-text">
-          {tr("Merchant Intelligence")} <span>{tr("Platform")} </span>
-        </span>
+        <AnimatePresence initial={false}>
+          {(!collapsed || isMobile) && (
+            <NavigationLabel className="brand-text" offset={48}>
+              {tr("Merchant Intelligence")} <span>{tr("Platform")} </span>
+            </NavigationLabel>
+          )}
+        </AnimatePresence>
         {isMobile && (
-          <button
+          <motion.button
+            {...controlFeedback(reduced)}
             className="icon-button drawer-close"
             aria-label={tr("Close navigation")}
-            onClick={navMotion.dismiss}
+            onClick={() => setMobile(false)}
           >
             <X size={20} />
-          </button>
+          </motion.button>
         )}
       </div>
       <div className="sidebar-section-label">{tr("Workspace")} </div>
-      <nav
+      <motion.nav
+        layout="position"
+        transition={transitionFor(reduced, "sidebar")}
         aria-label={tr("Main navigation")}
         onKeyDown={(e) => {
           if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
@@ -98,7 +174,10 @@ export function Shell({
         }}
       >
         {destinations.map(({ id, label, icon: Icon }) => (
-          <button
+          <motion.button
+            {...gestures}
+            transition={transitionFor(reduced, "micro")}
+            style={{ backgroundColor: "transparent" }}
             key={id}
             aria-label={tr(label)}
             aria-current={
@@ -109,60 +188,91 @@ export function Shell({
             onClick={() => navigate(id)}
             data-tooltip={tr(label)}
           >
-            <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
-            <span className="nav-label">{tr(label)}</span>
+            {hoverLayer}
+            {(view === id || (view === "merchant" && id === "merchants")) &&
+              indicator}
+            <Icon
+              size={19}
+              strokeWidth={1.7}
+              aria-hidden="true"
+              variants={iconVariants}
+              transition={transitionFor(reduced, "micro")}
+            />
+            {text(tr(label), isMobile)}
             <span className="nav-tooltip" aria-hidden="true">
               {tr(label)}
             </span>
-          </button>
+          </motion.button>
         ))}
-      </nav>
+      </motion.nav>
       <div className="sidebar-bottom">
         <div className="sidebar-section-label">{tr("Resources")} </div>
-        <nav aria-label={tr("Resources")}>
-          <button
+        <motion.nav
+          layout="position"
+          transition={transitionFor(reduced, "sidebar")}
+          aria-label={tr("Resources")}
+        >
+          <motion.button
+            {...gestures}
+            transition={transitionFor(reduced, "micro")}
+            style={{ backgroundColor: "transparent" }}
             aria-label={tr("Methodology")}
             onClick={() => navigate("methodology")}
             aria-current={view === "methodology" ? "page" : undefined}
             data-tooltip={tr("Methodology")}
           >
+            {hoverLayer}
+            {view === "methodology" && indicator}
             <BookOpen size={18} aria-hidden="true" />
-            <span className="nav-label">{tr("Methodology")} </span>
+            {text(<>{tr("Methodology")} </>, isMobile, 42)}
             <span className="nav-tooltip" aria-hidden="true">
               {tr("Methodology")}{" "}
             </span>
-          </button>
-          <a
+          </motion.button>
+          <motion.a
+            {...gestures}
+            transition={transitionFor(reduced, "micro")}
+            style={{ backgroundColor: "transparent" }}
             href="/api/docs"
             target="_blank"
             rel="noreferrer"
             aria-label={tr("API documentation (opens in new tab)")}
           >
+            {hoverLayer}
             <Code2 size={18} aria-hidden="true" />
-            <span className="nav-label">
-              {tr("API docs")} <ArrowUpRight size={13} />
-            </span>
+            {text(
+              <>
+                {tr("API docs")} <ArrowUpRight size={13} />
+              </>,
+              isMobile,
+              42,
+            )}
             <span className="nav-tooltip" aria-hidden="true">
               {tr("API documentation")}{" "}
             </span>
-          </a>
-          <a
+          </motion.a>
+          <motion.a
+            {...gestures}
+            transition={transitionFor(reduced, "micro")}
+            style={{ backgroundColor: "transparent" }}
             href="https://m1n9yu2002.github.io/zh/"
             target="_blank"
             rel="noreferrer"
             aria-label={tr("Mingyu Wang portfolio (opens in new tab)")}
           >
+            {hoverLayer}
             <ArrowUpRight size={18} aria-hidden="true" />
-            <span className="nav-label">{tr("Mingyu Wang")} </span>
+            {text(<>{tr("Mingyu Wang")} </>, isMobile, 42)}
             <span className="nav-tooltip" aria-hidden="true">
               {tr("Personal portfolio")}{" "}
             </span>
-          </a>
-        </nav>
+          </motion.a>
+        </motion.nav>
         <LanguageControl />
         <AppearanceControl value={appearance} onChange={setAppearance} />
         {!isMobile && (
-          <button
+          <motion.button
+            {...controlFeedback(reduced)}
             className="collapse-control"
             aria-label={
               collapsed ? tr("Expand sidebar") : tr("Collapse sidebar")
@@ -170,57 +280,102 @@ export function Shell({
             aria-expanded={!collapsed}
             onClick={() => setCollapsed(!collapsed)}
           >
-            {collapsed ? (
-              <PanelLeftOpen size={18} />
-            ) : (
-              <PanelLeftClose size={18} />
-            )}
-            <span className="nav-label">{tr("Collapse sidebar")} </span>
+            <span className="collapse-icon">
+              <AnimatePresence initial={false} mode="popLayout">
+                <motion.span
+                  key={collapsed ? "expand" : "collapse"}
+                  initial={{
+                    opacity: 0,
+                    rotate: reduced ? 0 : -navigationDistance.iconRotation,
+                  }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  exit={{
+                    opacity: 0,
+                    rotate: reduced ? 0 : navigationDistance.iconRotation,
+                  }}
+                  transition={transitionFor(reduced, "micro")}
+                >
+                  {collapsed ? (
+                    <PanelLeftOpen size={18} />
+                  ) : (
+                    <PanelLeftClose size={18} />
+                  )}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+            {text(<>{tr("Collapse sidebar")} </>, isMobile, 42)}
             <span className="nav-tooltip" aria-hidden="true">
               {tr("Expand sidebar")}{" "}
             </span>
-          </button>
+          </motion.button>
         )}
       </div>
-    </>
+    </LayoutGroup>
   );
   return (
-    <div className={"app-shell " + (collapsed ? "sidebar-collapsed" : "")}>
+    <motion.div
+      data-motion-navigation
+      className={
+        "app-shell motion-navigation " + (collapsed ? "sidebar-collapsed" : "")
+      }
+      initial={false}
+      animate={{ "--sidebar-width": width }}
+      transition={transitionFor(reduced, "sidebar")}
+    >
       <a className="skip-link" href="#main-content">
         {tr("Skip to main content")}{" "}
       </a>
-      <aside className="sidebar" aria-label={tr("Workspace sidebar")}>
+      <motion.aside
+        layoutRoot
+        className="sidebar"
+        aria-label={tr("Workspace sidebar")}
+      >
         {contents()}
-      </aside>
+      </motion.aside>
       <header className="mobile-topbar">
         <span>
           <BrandMark />
           {tr("Merchant Intelligence")}{" "}
         </span>
-        <button
+        <motion.button
+          {...controlFeedback(reduced)}
           ref={menuRef}
           className="icon-button"
           aria-label={tr("Open navigation")}
           aria-expanded={mobile}
           onClick={() => {
-            navMotion.reset();
             setMobile(true);
           }}
         >
           <Menu size={22} />
-        </button>
+        </motion.button>
       </header>
-      {mobile && (
-        <Dialog
-          label={tr("Navigation menu")}
-          onClose={navMotion.dismiss}
-          className={
-            "mobile-nav-drawer " + (navMotion.closing ? "is-closing" : "")
-          }
-        >
-          {contents(true)}
-        </Dialog>
-      )}
+      <AnimatePresence initial={false}>
+        {mobile && (
+          <Dialog
+            key="mobile-navigation"
+            label={tr("Navigation menu")}
+            onClose={() => setMobile(false)}
+            className="mobile-nav-drawer"
+            motionProps={{
+              initial: {
+                opacity: reduced ? 1 : 0,
+                x: reduced ? 0 : -navigationDistance.drawer,
+                "--nav-overlay-opacity": reduced ? 1 : 0,
+              },
+              animate: { opacity: 1, x: 0, "--nav-overlay-opacity": 1 },
+              exit: {
+                opacity: 0,
+                x: reduced ? 0 : -navigationDistance.drawer,
+                "--nav-overlay-opacity": 0,
+              },
+              transition: transitionFor(reduced, "drawer"),
+            }}
+          >
+            {contents(true)}
+          </Dialog>
+        )}
+      </AnimatePresence>
       <div className="workspace">
         <div className="workspace-bar">
           <span>{tr("Olist / Brazil marketplace")} </span>
@@ -248,6 +403,6 @@ export function Shell({
           </span>
         </footer>
       </div>
-    </div>
+    </motion.div>
   );
 }

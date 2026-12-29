@@ -1,0 +1,5877 @@
+{
+  "stage": "after",
+  "base": "http://127.0.0.1:5173",
+  "capturedAt": "2026-12-29T13:43:45.523Z",
+  "captures": [
+    {
+      "name": "desktop-en-light",
+      "file": "desktop-en-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "locale": "en-GB",
+      "theme": "light",
+      "collapsed": false,
+      "menu": null,
+      "sha256": "162296bc4faa3ccf80c445fa1ccf4b01abd549df0e5a8342dae204f42acc9ed9",
+      "geometry": [
+        {
+          "key": ".sidebar:0",
+          "tag": "ASIDE",
+          "text": "Workspace sidebar",
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "width": 240,
+            "height": 968
+          },
+          "style": {
+            "display": "flex",
+            "position": "fixed",
+            "padding": "12px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(255, 255, 255, 0.66)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(255, 255, 255, 0.9)",
+            "backdropFilter": "none",
+            "boxShadow": "rgba(24, 45, 42, 0.055) 0px 8px 30px 0px, rgba(255, 255, 255, 0.6) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".mobile-topbar:0",
+          "tag": "HEADER",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".workspace:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 272,
+            "y": 0,
+            "width": 1168,
+            "height": 1834.1875
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "#main-content:0",
+          "tag": "MAIN",
+          "text": "",
+          "rect": {
+            "x": 272,
+            "y": 65.59375,
+            "width": 1168,
+            "height": 1694
+          },
+          "style": {
+            "display": "flex",
+            "position": "static",
+            "padding": "20px 40px 36px",
+            "gap": "24px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".kpis:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 312,
+            "y": 353.015625,
+            "width": 1088,
+            "height": 126.640625
+          },
+          "style": {
+            "display": "grid",
+            "position": "static",
+            "padding": "10px 0px 6px",
+            "gap": "0px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 29,
+            "y": 29,
+            "width": 214,
+            "height": 70
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "4px 8px",
+            "gap": "12px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:1",
+          "tag": "svg",
+          "text": "",
+          "rect": {
+            "x": 37,
+            "y": 50,
+            "width": 28,
+            "height": 28
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:2",
+          "tag": "SPAN",
+          "text": "",
+          "rect": {
+            "x": 77,
+            "y": 44.796875,
+            "width": 154.265625,
+            "height": 38.390625
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "17px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.425px",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:3",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 119,
+            "width": 190,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:4",
+          "tag": "BUTTON",
+          "text": "Overview",
+          "rect": {
+            "x": 29,
+            "y": 144.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:5",
+          "tag": "BUTTON",
+          "text": "Merchants",
+          "rect": {
+            "x": 29,
+            "y": 191.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:6",
+          "tag": "BUTTON",
+          "text": "Customers",
+          "rect": {
+            "x": 29,
+            "y": 238.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:7",
+          "tag": "BUTTON",
+          "text": "Fulfilment",
+          "rect": {
+            "x": 29,
+            "y": 285.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:8",
+          "tag": "BUTTON",
+          "text": "Risk signals",
+          "rect": {
+            "x": 29,
+            "y": 332.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:9",
+          "tag": "BUTTON",
+          "text": "Data quality",
+          "rect": {
+            "x": 29,
+            "y": 379.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:10",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 671.171875,
+            "width": 190,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:11",
+          "tag": "BUTTON",
+          "text": "Methodology",
+          "rect": {
+            "x": 29,
+            "y": 696.671875,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:12",
+          "tag": "A",
+          "text": "API documentation (opens in new tab)",
+          "rect": {
+            "x": 29,
+            "y": 743.671875,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:13",
+          "tag": "A",
+          "text": "Mingyu Wang portfolio (opens in new tab)",
+          "rect": {
+            "x": 29,
+            "y": 790.671875,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:14",
+          "tag": "BUTTON",
+          "text": "Language",
+          "rect": {
+            "x": 29,
+            "y": 845.671875,
+            "width": 214,
+            "height": 36.59375
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:15",
+          "tag": "BUTTON",
+          "text": "Appearance",
+          "rect": {
+            "x": 29,
+            "y": 894.265625,
+            "width": 214,
+            "height": 36.59375
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:16",
+          "tag": "BUTTON",
+          "text": "Collapse sidebar",
+          "rect": {
+            "x": 29,
+            "y": 930.859375,
+            "width": 214,
+            "height": 40.140625
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "10px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        }
+      ]
+    },
+    {
+      "name": "collapsed-en-light",
+      "file": "collapsed-en-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "locale": "en-GB",
+      "theme": "light",
+      "collapsed": true,
+      "menu": null,
+      "sha256": "c3b7c2d4456bd663ca91d59c8aac813bd1c0d99aa5ea5186d88136c34c6f9b3c",
+      "geometry": [
+        {
+          "key": ".sidebar:0",
+          "tag": "ASIDE",
+          "text": "Workspace sidebar",
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "width": 68,
+            "height": 968
+          },
+          "style": {
+            "display": "flex",
+            "position": "fixed",
+            "padding": "10px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(255, 255, 255, 0.66)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(255, 255, 255, 0.9)",
+            "backdropFilter": "none",
+            "boxShadow": "rgba(24, 45, 42, 0.055) 0px 8px 30px 0px, rgba(255, 255, 255, 0.6) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".mobile-topbar:0",
+          "tag": "HEADER",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".workspace:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 100,
+            "y": 0,
+            "width": 1340,
+            "height": 1814.390625
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "#main-content:0",
+          "tag": "MAIN",
+          "text": "",
+          "rect": {
+            "x": 100,
+            "y": 65.59375,
+            "width": 1340,
+            "height": 1674.203125
+          },
+          "style": {
+            "display": "flex",
+            "position": "static",
+            "padding": "20px 40px 36px",
+            "gap": "24px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".kpis:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 140,
+            "y": 353.015625,
+            "width": 1260,
+            "height": 126.640625
+          },
+          "style": {
+            "display": "grid",
+            "position": "static",
+            "padding": "10px 0px 6px",
+            "gap": "0px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 27,
+            "y": 27,
+            "width": 46,
+            "height": 70
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "5px 10px",
+            "gap": "12px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:1",
+          "tag": "svg",
+          "text": "",
+          "rect": {
+            "x": 37,
+            "y": 48,
+            "width": 28,
+            "height": 28
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:2",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:3",
+          "tag": "BUTTON",
+          "text": "Overview",
+          "rect": {
+            "x": 27,
+            "y": 115,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:4",
+          "tag": "BUTTON",
+          "text": "Merchants",
+          "rect": {
+            "x": 27,
+            "y": 162,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:5",
+          "tag": "BUTTON",
+          "text": "Customers",
+          "rect": {
+            "x": 27,
+            "y": 209,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:6",
+          "tag": "BUTTON",
+          "text": "Fulfilment",
+          "rect": {
+            "x": 27,
+            "y": 256,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:7",
+          "tag": "BUTTON",
+          "text": "Risk signals",
+          "rect": {
+            "x": 27,
+            "y": 303,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:8",
+          "tag": "BUTTON",
+          "text": "Data quality",
+          "rect": {
+            "x": 27,
+            "y": 350,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:9",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:10",
+          "tag": "BUTTON",
+          "text": "Methodology",
+          "rect": {
+            "x": 27,
+            "y": 686,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:11",
+          "tag": "A",
+          "text": "API documentation (opens in new tab)",
+          "rect": {
+            "x": 27,
+            "y": 733,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:12",
+          "tag": "A",
+          "text": "Mingyu Wang portfolio (opens in new tab)",
+          "rect": {
+            "x": 27,
+            "y": 780,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:13",
+          "tag": "BUTTON",
+          "text": "Language",
+          "rect": {
+            "x": 27,
+            "y": 835,
+            "width": 46,
+            "height": 42
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:14",
+          "tag": "BUTTON",
+          "text": "Appearance",
+          "rect": {
+            "x": 27,
+            "y": 889,
+            "width": 46,
+            "height": 42
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:15",
+          "tag": "BUTTON",
+          "text": "Expand sidebar",
+          "rect": {
+            "x": 27,
+            "y": 931,
+            "width": 46,
+            "height": 42
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        }
+      ]
+    },
+    {
+      "name": "desktop-zh-dark",
+      "file": "desktop-zh-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "locale": "zh-TW",
+      "theme": "dark",
+      "collapsed": false,
+      "menu": null,
+      "sha256": "6ed965e9c9d48c120fd64166e0d9aa204029f4dd9dc17d5bb27b059e4ce9ff1e",
+      "geometry": [
+        {
+          "key": ".sidebar:0",
+          "tag": "ASIDE",
+          "text": "工作區側欄",
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "width": 240,
+            "height": 968
+          },
+          "style": {
+            "display": "flex",
+            "position": "fixed",
+            "padding": "12px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(25, 40, 35, 0.84)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(208, 236, 218, 0.12)",
+            "backdropFilter": "none",
+            "boxShadow": "rgba(0, 0, 0, 0.16) 0px 8px 30px 0px, rgba(255, 255, 255, 0.035) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".mobile-topbar:0",
+          "tag": "HEADER",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".workspace:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 272,
+            "y": 0,
+            "width": 1168,
+            "height": 1814.390625
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "#main-content:0",
+          "tag": "MAIN",
+          "text": "",
+          "rect": {
+            "x": 272,
+            "y": 65.59375,
+            "width": 1168,
+            "height": 1674.203125
+          },
+          "style": {
+            "display": "flex",
+            "position": "static",
+            "padding": "20px 40px 36px",
+            "gap": "24px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".kpis:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 312,
+            "y": 353.015625,
+            "width": 1088,
+            "height": 126.640625
+          },
+          "style": {
+            "display": "grid",
+            "position": "static",
+            "padding": "10px 0px 6px",
+            "gap": "0px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 29,
+            "y": 29,
+            "width": 214,
+            "height": 70
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "4px 8px",
+            "gap": "12px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:1",
+          "tag": "svg",
+          "text": "",
+          "rect": {
+            "x": 37,
+            "y": 50,
+            "width": 28,
+            "height": 28
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:2",
+          "tag": "SPAN",
+          "text": "",
+          "rect": {
+            "x": 77,
+            "y": 44.796875,
+            "width": 93.515625,
+            "height": 38.390625
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "17px",
+            "fontWeight": "600",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:3",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 119,
+            "width": 190,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:4",
+          "tag": "BUTTON",
+          "text": "營運總覽",
+          "rect": {
+            "x": 29,
+            "y": 144.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:5",
+          "tag": "BUTTON",
+          "text": "商家分析",
+          "rect": {
+            "x": 29,
+            "y": 191.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:6",
+          "tag": "BUTTON",
+          "text": "顧客分析",
+          "rect": {
+            "x": 29,
+            "y": 238.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:7",
+          "tag": "BUTTON",
+          "text": "履約與顧客體驗",
+          "rect": {
+            "x": 29,
+            "y": 285.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:8",
+          "tag": "BUTTON",
+          "text": "風險訊號",
+          "rect": {
+            "x": 29,
+            "y": 332.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:9",
+          "tag": "BUTTON",
+          "text": "資料品質",
+          "rect": {
+            "x": 29,
+            "y": 379.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:10",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 671.171875,
+            "width": 190,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:11",
+          "tag": "BUTTON",
+          "text": "分析方法",
+          "rect": {
+            "x": 29,
+            "y": 696.671875,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:12",
+          "tag": "A",
+          "text": "API 技術文件（另開分頁）",
+          "rect": {
+            "x": 29,
+            "y": 743.671875,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:13",
+          "tag": "A",
+          "text": "Mingyu Wang 個人作品集（另開分頁）",
+          "rect": {
+            "x": 29,
+            "y": 790.671875,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:14",
+          "tag": "BUTTON",
+          "text": "語言",
+          "rect": {
+            "x": 29,
+            "y": 845.671875,
+            "width": 214,
+            "height": 36.59375
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:15",
+          "tag": "BUTTON",
+          "text": "外觀",
+          "rect": {
+            "x": 29,
+            "y": 894.265625,
+            "width": 214,
+            "height": 36.59375
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:16",
+          "tag": "BUTTON",
+          "text": "收合側欄",
+          "rect": {
+            "x": 29,
+            "y": 930.859375,
+            "width": 214,
+            "height": 40.140625
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "10px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        }
+      ]
+    },
+    {
+      "name": "collapsed-zh-dark",
+      "file": "collapsed-zh-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "locale": "zh-TW",
+      "theme": "dark",
+      "collapsed": true,
+      "menu": null,
+      "sha256": "9b8bbf99388088b92dfed0aba8725d60cbe28a413f988f97b289800467c18aed",
+      "geometry": [
+        {
+          "key": ".sidebar:0",
+          "tag": "ASIDE",
+          "text": "工作區側欄",
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "width": 68,
+            "height": 968
+          },
+          "style": {
+            "display": "flex",
+            "position": "fixed",
+            "padding": "10px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(25, 40, 35, 0.84)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(208, 236, 218, 0.12)",
+            "backdropFilter": "none",
+            "boxShadow": "rgba(0, 0, 0, 0.16) 0px 8px 30px 0px, rgba(255, 255, 255, 0.035) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".mobile-topbar:0",
+          "tag": "HEADER",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".workspace:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 100,
+            "y": 0,
+            "width": 1340,
+            "height": 1814.390625
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "#main-content:0",
+          "tag": "MAIN",
+          "text": "",
+          "rect": {
+            "x": 100,
+            "y": 65.59375,
+            "width": 1340,
+            "height": 1674.203125
+          },
+          "style": {
+            "display": "flex",
+            "position": "static",
+            "padding": "20px 40px 36px",
+            "gap": "24px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".kpis:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 140,
+            "y": 353.015625,
+            "width": 1260,
+            "height": 126.640625
+          },
+          "style": {
+            "display": "grid",
+            "position": "static",
+            "padding": "10px 0px 6px",
+            "gap": "0px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 27,
+            "y": 27,
+            "width": 46,
+            "height": 70
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "5px 10px",
+            "gap": "12px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:1",
+          "tag": "svg",
+          "text": "",
+          "rect": {
+            "x": 37,
+            "y": 48,
+            "width": 28,
+            "height": 28
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:2",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:3",
+          "tag": "BUTTON",
+          "text": "營運總覽",
+          "rect": {
+            "x": 27,
+            "y": 115,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:4",
+          "tag": "BUTTON",
+          "text": "商家分析",
+          "rect": {
+            "x": 27,
+            "y": 162,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:5",
+          "tag": "BUTTON",
+          "text": "顧客分析",
+          "rect": {
+            "x": 27,
+            "y": 209,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:6",
+          "tag": "BUTTON",
+          "text": "履約與顧客體驗",
+          "rect": {
+            "x": 27,
+            "y": 256,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:7",
+          "tag": "BUTTON",
+          "text": "風險訊號",
+          "rect": {
+            "x": 27,
+            "y": 303,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:8",
+          "tag": "BUTTON",
+          "text": "資料品質",
+          "rect": {
+            "x": 27,
+            "y": 350,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:9",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:10",
+          "tag": "BUTTON",
+          "text": "分析方法",
+          "rect": {
+            "x": 27,
+            "y": 686,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:11",
+          "tag": "A",
+          "text": "API 技術文件（另開分頁）",
+          "rect": {
+            "x": 27,
+            "y": 733,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:12",
+          "tag": "A",
+          "text": "Mingyu Wang 個人作品集（另開分頁）",
+          "rect": {
+            "x": 27,
+            "y": 780,
+            "width": 46,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:13",
+          "tag": "BUTTON",
+          "text": "語言",
+          "rect": {
+            "x": 27,
+            "y": 835,
+            "width": 46,
+            "height": 42
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:14",
+          "tag": "BUTTON",
+          "text": "外觀",
+          "rect": {
+            "x": 27,
+            "y": 889,
+            "width": 46,
+            "height": 42
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:15",
+          "tag": "BUTTON",
+          "text": "展開側欄",
+          "rect": {
+            "x": 27,
+            "y": 931,
+            "width": 46,
+            "height": 42
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "12px 0px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        }
+      ]
+    },
+    {
+      "name": "laptop-en-light",
+      "file": "laptop-en-light.png",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "locale": "en-GB",
+      "theme": "light",
+      "collapsed": false,
+      "menu": null,
+      "sha256": "19d457476ec78d99a32da57afcceb6c58edbb49fd77fe343b45670ea1636e5e4",
+      "geometry": [
+        {
+          "key": ".sidebar:0",
+          "tag": "ASIDE",
+          "text": "Workspace sidebar",
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "width": 240,
+            "height": 768
+          },
+          "style": {
+            "display": "flex",
+            "position": "fixed",
+            "padding": "12px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(255, 255, 255, 0.66)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(255, 255, 255, 0.9)",
+            "backdropFilter": "none",
+            "boxShadow": "rgba(24, 45, 42, 0.055) 0px 8px 30px 0px, rgba(255, 255, 255, 0.6) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".mobile-topbar:0",
+          "tag": "HEADER",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".workspace:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 272,
+            "y": 0,
+            "width": 1008,
+            "height": 1823.0625
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "#main-content:0",
+          "tag": "MAIN",
+          "text": "",
+          "rect": {
+            "x": 272,
+            "y": 65.59375,
+            "width": 1008,
+            "height": 1682.875
+          },
+          "style": {
+            "display": "flex",
+            "position": "static",
+            "padding": "20px 28px 36px",
+            "gap": "24px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".kpis:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 300,
+            "y": 353.015625,
+            "width": 952,
+            "height": 123.515625
+          },
+          "style": {
+            "display": "grid",
+            "position": "static",
+            "padding": "10px 0px 6px",
+            "gap": "0px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 29,
+            "y": 29,
+            "width": 214,
+            "height": 56
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "4px 8px",
+            "gap": "12px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:1",
+          "tag": "svg",
+          "text": "",
+          "rect": {
+            "x": 37,
+            "y": 43,
+            "width": 28,
+            "height": 28
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:2",
+          "tag": "SPAN",
+          "text": "",
+          "rect": {
+            "x": 77,
+            "y": 37.796875,
+            "width": 154.265625,
+            "height": 38.390625
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "17px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.425px",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:3",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 95,
+            "width": 190,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:4",
+          "tag": "BUTTON",
+          "text": "Overview",
+          "rect": {
+            "x": 29,
+            "y": 118.5,
+            "width": 214,
+            "height": 38
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "8px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:5",
+          "tag": "BUTTON",
+          "text": "Merchants",
+          "rect": {
+            "x": 29,
+            "y": 160.5,
+            "width": 214,
+            "height": 38
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "8px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:6",
+          "tag": "BUTTON",
+          "text": "Customers",
+          "rect": {
+            "x": 29,
+            "y": 202.5,
+            "width": 214,
+            "height": 38
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "8px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:7",
+          "tag": "BUTTON",
+          "text": "Fulfilment",
+          "rect": {
+            "x": 29,
+            "y": 244.5,
+            "width": 214,
+            "height": 38
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "8px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:8",
+          "tag": "BUTTON",
+          "text": "Risk signals",
+          "rect": {
+            "x": 29,
+            "y": 286.5,
+            "width": 214,
+            "height": 38
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "8px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:9",
+          "tag": "BUTTON",
+          "text": "Data quality",
+          "rect": {
+            "x": 29,
+            "y": 328.5,
+            "width": 214,
+            "height": 38
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "8px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:10",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 530.9375,
+            "width": 190,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:11",
+          "tag": "BUTTON",
+          "text": "Methodology",
+          "rect": {
+            "x": 29,
+            "y": 554.4375,
+            "width": 214,
+            "height": 32.140625
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "6px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:12",
+          "tag": "A",
+          "text": "API documentation (opens in new tab)",
+          "rect": {
+            "x": 29,
+            "y": 590.578125,
+            "width": 214,
+            "height": 32.140625
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "6px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:13",
+          "tag": "A",
+          "text": "Mingyu Wang portfolio (opens in new tab)",
+          "rect": {
+            "x": 29,
+            "y": 626.71875,
+            "width": 214,
+            "height": 32.140625
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "6px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:14",
+          "tag": "BUTTON",
+          "text": "Language",
+          "rect": {
+            "x": 29,
+            "y": 664.859375,
+            "width": 214,
+            "height": 34
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "6px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:15",
+          "tag": "BUTTON",
+          "text": "Appearance",
+          "rect": {
+            "x": 29,
+            "y": 704.859375,
+            "width": 214,
+            "height": 34
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "6px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:16",
+          "tag": "BUTTON",
+          "text": "Collapse sidebar",
+          "rect": {
+            "x": 29,
+            "y": 738.859375,
+            "width": 214,
+            "height": 32.140625
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "6px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tablet-zh-dark",
+      "file": "tablet-zh-dark.png",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "locale": "zh-TW",
+      "theme": "dark",
+      "collapsed": false,
+      "menu": null,
+      "sha256": "4255543ba6ce07b31e6881f0f5982070fde54994b0da8a72015d2f44d4d7eefc",
+      "geometry": [
+        {
+          "key": ".sidebar:0",
+          "tag": "ASIDE",
+          "text": "工作區側欄",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "fixed",
+            "padding": "12px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(25, 40, 35, 0.84)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(208, 236, 218, 0.12)",
+            "backdropFilter": "none",
+            "boxShadow": "rgba(0, 0, 0, 0.16) 0px 8px 30px 0px, rgba(255, 255, 255, 0.035) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".mobile-topbar:0",
+          "tag": "HEADER",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 768,
+            "height": 61
+          },
+          "style": {
+            "display": "flex",
+            "position": "sticky",
+            "padding": "12px 24px",
+            "gap": "16px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(25, 40, 35, 0.84)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239) rgb(236, 243, 239) rgb(52, 72, 62)",
+            "backdropFilter": "blur(20px) saturate(1.4)",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".mobile-nav-drawer:0",
+          "tag": "DIALOG",
+          "text": "導覽選單",
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "width": 320,
+            "height": 992
+          },
+          "style": {
+            "display": "flex",
+            "position": "fixed",
+            "padding": "16px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(25, 40, 35, 0.84)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(208, 236, 218, 0.12)",
+            "backdropFilter": "blur(20px) saturate(1.4)",
+            "boxShadow": "rgba(0, 0, 0, 0.16) 0px 8px 30px 0px, rgba(255, 255, 255, 0.035) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".workspace:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 61,
+            "width": 768,
+            "height": 1875.8125
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "#main-content:0",
+          "tag": "MAIN",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 111.59375,
+            "width": 768,
+            "height": 1754.625
+          },
+          "style": {
+            "display": "flex",
+            "position": "static",
+            "padding": "20px 28px 36px",
+            "gap": "24px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".kpis:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 28,
+            "y": 461.609375,
+            "width": 712,
+            "height": 132.671875
+          },
+          "style": {
+            "display": "grid",
+            "position": "static",
+            "padding": "10px 0px 6px",
+            "gap": "24px 0px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 33,
+            "y": 33,
+            "width": 286,
+            "height": 70
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "4px",
+            "gap": "12px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:1",
+          "tag": "svg",
+          "text": "",
+          "rect": {
+            "x": 37,
+            "y": 54,
+            "width": 28,
+            "height": 28
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:2",
+          "tag": "SPAN",
+          "text": "",
+          "rect": {
+            "x": 77,
+            "y": 48.796875,
+            "width": 93.515625,
+            "height": 38.390625
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "17px",
+            "fontWeight": "600",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:3",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 45,
+            "y": 123,
+            "width": 262,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:4",
+          "tag": "BUTTON",
+          "text": "營運總覽",
+          "rect": {
+            "x": 33,
+            "y": 148.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:5",
+          "tag": "BUTTON",
+          "text": "商家分析",
+          "rect": {
+            "x": 33,
+            "y": 195.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:6",
+          "tag": "BUTTON",
+          "text": "顧客分析",
+          "rect": {
+            "x": 33,
+            "y": 242.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:7",
+          "tag": "BUTTON",
+          "text": "履約與顧客體驗",
+          "rect": {
+            "x": 33,
+            "y": 289.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:8",
+          "tag": "BUTTON",
+          "text": "風險訊號",
+          "rect": {
+            "x": 33,
+            "y": 336.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:9",
+          "tag": "BUTTON",
+          "text": "資料品質",
+          "rect": {
+            "x": 33,
+            "y": 383.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:10",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 45,
+            "y": 731.3125,
+            "width": 262,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:11",
+          "tag": "BUTTON",
+          "text": "分析方法",
+          "rect": {
+            "x": 33,
+            "y": 756.8125,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:12",
+          "tag": "A",
+          "text": "API 技術文件（另開分頁）",
+          "rect": {
+            "x": 33,
+            "y": 803.8125,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:13",
+          "tag": "A",
+          "text": "Mingyu Wang 個人作品集（另開分頁）",
+          "rect": {
+            "x": 33,
+            "y": 850.8125,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:14",
+          "tag": "BUTTON",
+          "text": "語言",
+          "rect": {
+            "x": 33,
+            "y": 905.8125,
+            "width": 286,
+            "height": 36.59375
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:15",
+          "tag": "BUTTON",
+          "text": "外觀",
+          "rect": {
+            "x": 33,
+            "y": 954.40625,
+            "width": 286,
+            "height": 36.59375
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        }
+      ]
+    },
+    {
+      "name": "mobile-en-light",
+      "file": "mobile-en-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "locale": "en-GB",
+      "theme": "light",
+      "collapsed": false,
+      "menu": null,
+      "sha256": "e905bf3783d14500ecea74faf4e5fc81221115de2616ea5eef88356e9ed7db12",
+      "geometry": [
+        {
+          "key": ".sidebar:0",
+          "tag": "ASIDE",
+          "text": "Workspace sidebar",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "fixed",
+            "padding": "12px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(255, 255, 255, 0.66)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(255, 255, 255, 0.9)",
+            "backdropFilter": "none",
+            "boxShadow": "rgba(24, 45, 42, 0.055) 0px 8px 30px 0px, rgba(255, 255, 255, 0.6) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".mobile-topbar:0",
+          "tag": "HEADER",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 65
+          },
+          "style": {
+            "display": "flex",
+            "position": "sticky",
+            "padding": "10px 18px",
+            "gap": "16px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(255, 255, 255, 0.66)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42) rgb(24, 45, 42) rgb(220, 227, 224)",
+            "backdropFilter": "blur(20px) saturate(1.4)",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".mobile-nav-drawer:0",
+          "tag": "DIALOG",
+          "text": "Navigation menu",
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "width": 320,
+            "height": 812
+          },
+          "style": {
+            "display": "flex",
+            "position": "fixed",
+            "padding": "16px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(255, 255, 255, 0.66)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(255, 255, 255, 0.9)",
+            "backdropFilter": "blur(20px) saturate(1.4)",
+            "boxShadow": "rgba(24, 45, 42, 0.055) 0px 8px 30px 0px, rgba(255, 255, 255, 0.6) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".workspace:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 65,
+            "width": 390,
+            "height": 2192.578125
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "#main-content:0",
+          "tag": "MAIN",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 108.046875,
+            "width": 390,
+            "height": 2088.53125
+          },
+          "style": {
+            "display": "flex",
+            "position": "static",
+            "padding": "16px 20px 28px",
+            "gap": "22px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".kpis:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 20,
+            "y": 317.328125,
+            "width": 350,
+            "height": 368.9375
+          },
+          "style": {
+            "display": "grid",
+            "position": "static",
+            "padding": "0px",
+            "gap": "12px 0px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 33,
+            "y": 33,
+            "width": 286,
+            "height": 70
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "4px",
+            "gap": "12px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:1",
+          "tag": "svg",
+          "text": "",
+          "rect": {
+            "x": 37,
+            "y": 54,
+            "width": 28,
+            "height": 28
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:2",
+          "tag": "SPAN",
+          "text": "",
+          "rect": {
+            "x": 77,
+            "y": 49.453125,
+            "width": 154.265625,
+            "height": 37.09375
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "16px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.4px",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:3",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 45,
+            "y": 123,
+            "width": 262,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:4",
+          "tag": "BUTTON",
+          "text": "Overview",
+          "rect": {
+            "x": 33,
+            "y": 148.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:5",
+          "tag": "BUTTON",
+          "text": "Merchants",
+          "rect": {
+            "x": 33,
+            "y": 195.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:6",
+          "tag": "BUTTON",
+          "text": "Customers",
+          "rect": {
+            "x": 33,
+            "y": 242.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:7",
+          "tag": "BUTTON",
+          "text": "Fulfilment",
+          "rect": {
+            "x": 33,
+            "y": 289.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:8",
+          "tag": "BUTTON",
+          "text": "Risk signals",
+          "rect": {
+            "x": 33,
+            "y": 336.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:9",
+          "tag": "BUTTON",
+          "text": "Data quality",
+          "rect": {
+            "x": 33,
+            "y": 383.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:10",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 45,
+            "y": 536.5,
+            "width": 262,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:11",
+          "tag": "BUTTON",
+          "text": "Methodology",
+          "rect": {
+            "x": 33,
+            "y": 562,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:12",
+          "tag": "A",
+          "text": "API documentation (opens in new tab)",
+          "rect": {
+            "x": 33,
+            "y": 609,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:13",
+          "tag": "A",
+          "text": "Mingyu Wang portfolio (opens in new tab)",
+          "rect": {
+            "x": 33,
+            "y": 656,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:14",
+          "tag": "BUTTON",
+          "text": "Language",
+          "rect": {
+            "x": 33,
+            "y": 711,
+            "width": 286,
+            "height": 44
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:15",
+          "tag": "BUTTON",
+          "text": "Appearance",
+          "rect": {
+            "x": 33,
+            "y": 767,
+            "width": 286,
+            "height": 44
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        }
+      ]
+    },
+    {
+      "name": "mobile-zh-dark",
+      "file": "mobile-zh-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "locale": "zh-TW",
+      "theme": "dark",
+      "collapsed": false,
+      "menu": null,
+      "sha256": "1183ba3e6781a715ef97ec525c20083a0afc399f29bedfb8c9cb0f539b3e93ac",
+      "geometry": [
+        {
+          "key": ".sidebar:0",
+          "tag": "ASIDE",
+          "text": "工作區側欄",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "fixed",
+            "padding": "12px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(25, 40, 35, 0.84)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(208, 236, 218, 0.12)",
+            "backdropFilter": "none",
+            "boxShadow": "rgba(0, 0, 0, 0.16) 0px 8px 30px 0px, rgba(255, 255, 255, 0.035) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".mobile-topbar:0",
+          "tag": "HEADER",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 65
+          },
+          "style": {
+            "display": "flex",
+            "position": "sticky",
+            "padding": "10px 18px",
+            "gap": "16px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(25, 40, 35, 0.84)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239) rgb(236, 243, 239) rgb(52, 72, 62)",
+            "backdropFilter": "blur(20px) saturate(1.4)",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".mobile-nav-drawer:0",
+          "tag": "DIALOG",
+          "text": "導覽選單",
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "width": 320,
+            "height": 812
+          },
+          "style": {
+            "display": "flex",
+            "position": "fixed",
+            "padding": "16px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(25, 40, 35, 0.84)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(208, 236, 218, 0.12)",
+            "backdropFilter": "blur(20px) saturate(1.4)",
+            "boxShadow": "rgba(0, 0, 0, 0.16) 0px 8px 30px 0px, rgba(255, 255, 255, 0.035) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".workspace:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 65,
+            "width": 390,
+            "height": 2154.296875
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "#main-content:0",
+          "tag": "MAIN",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 108.046875,
+            "width": 390,
+            "height": 2050.25
+          },
+          "style": {
+            "display": "flex",
+            "position": "static",
+            "padding": "16px 20px 28px",
+            "gap": "22px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".kpis:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 20,
+            "y": 297.1875,
+            "width": 350,
+            "height": 368.9375
+          },
+          "style": {
+            "display": "grid",
+            "position": "static",
+            "padding": "0px",
+            "gap": "12px 0px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 33,
+            "y": 33,
+            "width": 286,
+            "height": 70
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "4px",
+            "gap": "12px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:1",
+          "tag": "svg",
+          "text": "",
+          "rect": {
+            "x": 37,
+            "y": 54,
+            "width": 28,
+            "height": 28
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:2",
+          "tag": "SPAN",
+          "text": "",
+          "rect": {
+            "x": 77,
+            "y": 49.453125,
+            "width": 88.953125,
+            "height": 37.09375
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "16px",
+            "fontWeight": "600",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:3",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 45,
+            "y": 123,
+            "width": 262,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:4",
+          "tag": "BUTTON",
+          "text": "營運總覽",
+          "rect": {
+            "x": 33,
+            "y": 148.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:5",
+          "tag": "BUTTON",
+          "text": "商家分析",
+          "rect": {
+            "x": 33,
+            "y": 195.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:6",
+          "tag": "BUTTON",
+          "text": "顧客分析",
+          "rect": {
+            "x": 33,
+            "y": 242.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:7",
+          "tag": "BUTTON",
+          "text": "履約與顧客體驗",
+          "rect": {
+            "x": 33,
+            "y": 289.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:8",
+          "tag": "BUTTON",
+          "text": "風險訊號",
+          "rect": {
+            "x": 33,
+            "y": 336.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:9",
+          "tag": "BUTTON",
+          "text": "資料品質",
+          "rect": {
+            "x": 33,
+            "y": 383.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:10",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 45,
+            "y": 536.5,
+            "width": 262,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:11",
+          "tag": "BUTTON",
+          "text": "分析方法",
+          "rect": {
+            "x": 33,
+            "y": 562,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:12",
+          "tag": "A",
+          "text": "API 技術文件（另開分頁）",
+          "rect": {
+            "x": 33,
+            "y": 609,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:13",
+          "tag": "A",
+          "text": "Mingyu Wang 個人作品集（另開分頁）",
+          "rect": {
+            "x": 33,
+            "y": 656,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:14",
+          "tag": "BUTTON",
+          "text": "語言",
+          "rect": {
+            "x": 33,
+            "y": 711,
+            "width": 286,
+            "height": 44
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:15",
+          "tag": "BUTTON",
+          "text": "外觀",
+          "rect": {
+            "x": 33,
+            "y": 767,
+            "width": 286,
+            "height": 44
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        }
+      ]
+    },
+    {
+      "name": "language-en-light",
+      "file": "language-en-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "locale": "en-GB",
+      "theme": "light",
+      "collapsed": false,
+      "menu": "language",
+      "sha256": "6f244c68103f964431c83fb40b7d5c475b23f48b97dede5fc213a82550f09e5b",
+      "geometry": [
+        {
+          "key": ".sidebar:0",
+          "tag": "ASIDE",
+          "text": "Workspace sidebar",
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "width": 240,
+            "height": 968
+          },
+          "style": {
+            "display": "flex",
+            "position": "fixed",
+            "padding": "12px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(255, 255, 255, 0.66)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(255, 255, 255, 0.9)",
+            "backdropFilter": "none",
+            "boxShadow": "rgba(24, 45, 42, 0.055) 0px 8px 30px 0px, rgba(255, 255, 255, 0.6) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".mobile-topbar:0",
+          "tag": "HEADER",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".workspace:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 272,
+            "y": 0,
+            "width": 1168,
+            "height": 1834.1875
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "#main-content:0",
+          "tag": "MAIN",
+          "text": "",
+          "rect": {
+            "x": 272,
+            "y": 65.59375,
+            "width": 1168,
+            "height": 1694
+          },
+          "style": {
+            "display": "flex",
+            "position": "static",
+            "padding": "20px 40px 36px",
+            "gap": "24px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".kpis:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 312,
+            "y": 353.015625,
+            "width": 1088,
+            "height": 126.640625
+          },
+          "style": {
+            "display": "grid",
+            "position": "static",
+            "padding": "10px 0px 6px",
+            "gap": "0px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 29,
+            "y": 29,
+            "width": 214,
+            "height": 70
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "4px 8px",
+            "gap": "12px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:1",
+          "tag": "svg",
+          "text": "",
+          "rect": {
+            "x": 37,
+            "y": 50,
+            "width": 28,
+            "height": 28
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:2",
+          "tag": "SPAN",
+          "text": "",
+          "rect": {
+            "x": 77,
+            "y": 44.796875,
+            "width": 154.265625,
+            "height": 38.390625
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "17px",
+            "fontWeight": "600",
+            "letterSpacing": "-0.425px",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(24, 45, 42)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:3",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 119,
+            "width": 190,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:4",
+          "tag": "BUTTON",
+          "text": "Overview",
+          "rect": {
+            "x": 29,
+            "y": 144.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(6, 99, 79)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(6, 99, 79)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:5",
+          "tag": "BUTTON",
+          "text": "Merchants",
+          "rect": {
+            "x": 29,
+            "y": 191.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:6",
+          "tag": "BUTTON",
+          "text": "Customers",
+          "rect": {
+            "x": 29,
+            "y": 238.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:7",
+          "tag": "BUTTON",
+          "text": "Fulfilment",
+          "rect": {
+            "x": 29,
+            "y": 285.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:8",
+          "tag": "BUTTON",
+          "text": "Risk signals",
+          "rect": {
+            "x": 29,
+            "y": 332.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:9",
+          "tag": "BUTTON",
+          "text": "Data quality",
+          "rect": {
+            "x": 29,
+            "y": 379.5,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:10",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 671.171875,
+            "width": 190,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:11",
+          "tag": "BUTTON",
+          "text": "Methodology",
+          "rect": {
+            "x": 29,
+            "y": 696.671875,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:12",
+          "tag": "A",
+          "text": "API documentation (opens in new tab)",
+          "rect": {
+            "x": 29,
+            "y": 743.671875,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:13",
+          "tag": "A",
+          "text": "Mingyu Wang portfolio (opens in new tab)",
+          "rect": {
+            "x": 29,
+            "y": 790.671875,
+            "width": 214,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:14",
+          "tag": "BUTTON",
+          "text": "Language",
+          "rect": {
+            "x": 29,
+            "y": 845.671875,
+            "width": 214,
+            "height": 36.59375
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:15",
+          "tag": "DIV",
+          "text": "Choose language",
+          "rect": {
+            "x": 29,
+            "y": 739.671875,
+            "width": 200,
+            "height": 98
+          },
+          "style": {
+            "display": "block",
+            "position": "absolute",
+            "padding": "6px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(24, 45, 42)",
+            "backgroundColor": "rgba(255, 255, 255, 0.66)",
+            "borderRadius": "14px",
+            "borderColor": "rgb(220, 227, 224)",
+            "backdropFilter": "blur(20px) saturate(1.4)",
+            "boxShadow": "rgba(24, 45, 42, 0.13) 0px 8px 30px 0px"
+          }
+        },
+        {
+          "key": "navigation:16",
+          "tag": "BUTTON",
+          "text": "Appearance",
+          "rect": {
+            "x": 29,
+            "y": 894.265625,
+            "width": 214,
+            "height": 36.59375
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:17",
+          "tag": "BUTTON",
+          "text": "Collapse sidebar",
+          "rect": {
+            "x": 29,
+            "y": 930.859375,
+            "width": 214,
+            "height": 40.140625
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "10px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(89, 108, 101)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(89, 108, 101)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        }
+      ]
+    },
+    {
+      "name": "appearance-zh-dark",
+      "file": "appearance-zh-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "locale": "zh-TW",
+      "theme": "dark",
+      "collapsed": false,
+      "menu": "appearance",
+      "sha256": "36f54fbc69f5d458746073f7ca0add4fdc2b2dd75f7718b9dd98d89451551744",
+      "geometry": [
+        {
+          "key": ".sidebar:0",
+          "tag": "ASIDE",
+          "text": "工作區側欄",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": {
+            "display": "none",
+            "position": "fixed",
+            "padding": "12px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(25, 40, 35, 0.84)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(208, 236, 218, 0.12)",
+            "backdropFilter": "none",
+            "boxShadow": "rgba(0, 0, 0, 0.16) 0px 8px 30px 0px, rgba(255, 255, 255, 0.035) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".mobile-topbar:0",
+          "tag": "HEADER",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 65
+          },
+          "style": {
+            "display": "flex",
+            "position": "sticky",
+            "padding": "10px 18px",
+            "gap": "16px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(25, 40, 35, 0.84)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239) rgb(236, 243, 239) rgb(52, 72, 62)",
+            "backdropFilter": "blur(20px) saturate(1.4)",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".mobile-nav-drawer:0",
+          "tag": "DIALOG",
+          "text": "導覽選單",
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "width": 320,
+            "height": 812
+          },
+          "style": {
+            "display": "flex",
+            "position": "fixed",
+            "padding": "16px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(25, 40, 35, 0.84)",
+            "borderRadius": "24px",
+            "borderColor": "rgba(208, 236, 218, 0.12)",
+            "backdropFilter": "blur(20px) saturate(1.4)",
+            "boxShadow": "rgba(0, 0, 0, 0.16) 0px 8px 30px 0px, rgba(255, 255, 255, 0.035) 0px 1px 0px 0px inset"
+          }
+        },
+        {
+          "key": ".workspace:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 65,
+            "width": 390,
+            "height": 2154.296875
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "#main-content:0",
+          "tag": "MAIN",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 108.046875,
+            "width": 390,
+            "height": 2050.25
+          },
+          "style": {
+            "display": "flex",
+            "position": "static",
+            "padding": "16px 20px 28px",
+            "gap": "22px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": ".kpis:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 20,
+            "y": 297.1875,
+            "width": 350,
+            "height": 368.9375
+          },
+          "style": {
+            "display": "grid",
+            "position": "static",
+            "padding": "0px",
+            "gap": "12px 0px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:0",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 33,
+            "y": 33,
+            "width": 286,
+            "height": 70
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "4px",
+            "gap": "12px",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:1",
+          "tag": "svg",
+          "text": "",
+          "rect": {
+            "x": 37,
+            "y": 54,
+            "width": 28,
+            "height": 28
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:2",
+          "tag": "SPAN",
+          "text": "",
+          "rect": {
+            "x": 77,
+            "y": 49.453125,
+            "width": 88.953125,
+            "height": 37.09375
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "16px",
+            "fontWeight": "600",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(236, 243, 239)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:3",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 45,
+            "y": 123,
+            "width": 262,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:4",
+          "tag": "BUTTON",
+          "text": "營運總覽",
+          "rect": {
+            "x": 33,
+            "y": 148.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(156, 229, 200)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(156, 229, 200)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:5",
+          "tag": "BUTTON",
+          "text": "商家分析",
+          "rect": {
+            "x": 33,
+            "y": 195.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:6",
+          "tag": "BUTTON",
+          "text": "顧客分析",
+          "rect": {
+            "x": 33,
+            "y": 242.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:7",
+          "tag": "BUTTON",
+          "text": "履約與顧客體驗",
+          "rect": {
+            "x": 33,
+            "y": 289.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:8",
+          "tag": "BUTTON",
+          "text": "風險訊號",
+          "rect": {
+            "x": 33,
+            "y": 336.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:9",
+          "tag": "BUTTON",
+          "text": "資料品質",
+          "rect": {
+            "x": 33,
+            "y": 383.5,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:10",
+          "tag": "DIV",
+          "text": "",
+          "rect": {
+            "x": 45,
+            "y": 536.5,
+            "width": 262,
+            "height": 15.5
+          },
+          "style": {
+            "display": "block",
+            "position": "static",
+            "padding": "0px",
+            "gap": "normal",
+            "fontSize": "10px",
+            "fontWeight": "400",
+            "letterSpacing": "0.9px",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:11",
+          "tag": "BUTTON",
+          "text": "分析方法",
+          "rect": {
+            "x": 33,
+            "y": 562,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:12",
+          "tag": "A",
+          "text": "API 技術文件（另開分頁）",
+          "rect": {
+            "x": 33,
+            "y": 609,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:13",
+          "tag": "A",
+          "text": "Mingyu Wang 個人作品集（另開分頁）",
+          "rect": {
+            "x": 33,
+            "y": 656,
+            "width": 286,
+            "height": 43
+          },
+          "style": {
+            "display": "flex",
+            "position": "relative",
+            "padding": "11px 12px",
+            "gap": "12px",
+            "fontSize": "13px",
+            "fontWeight": "500",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "12px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:14",
+          "tag": "BUTTON",
+          "text": "語言",
+          "rect": {
+            "x": 33,
+            "y": 711,
+            "width": 286,
+            "height": 44
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:15",
+          "tag": "BUTTON",
+          "text": "外觀",
+          "rect": {
+            "x": 33,
+            "y": 767,
+            "width": 286,
+            "height": 44
+          },
+          "style": {
+            "display": "inline-flex",
+            "position": "static",
+            "padding": "9px 12px",
+            "gap": "10px",
+            "fontSize": "13px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(175, 193, 183)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "10px",
+            "borderColor": "rgb(175, 193, 183)",
+            "backdropFilter": "none",
+            "boxShadow": "none"
+          }
+        },
+        {
+          "key": "navigation:16",
+          "tag": "DIV",
+          "text": "外觀",
+          "rect": {
+            "x": 33,
+            "y": 613,
+            "width": 286,
+            "height": 146
+          },
+          "style": {
+            "display": "block",
+            "position": "absolute",
+            "padding": "6px",
+            "gap": "normal",
+            "fontSize": "15px",
+            "fontWeight": "400",
+            "letterSpacing": "normal",
+            "color": "rgb(236, 243, 239)",
+            "backgroundColor": "rgba(25, 40, 35, 0.84)",
+            "borderRadius": "14px",
+            "borderColor": "rgb(52, 72, 62)",
+            "backdropFilter": "blur(20px) saturate(1.4)",
+            "boxShadow": "rgba(0, 0, 0, 0.28) 0px 8px 30px 0px"
+          }
+        }
+      ]
+    }
+  ]
+}

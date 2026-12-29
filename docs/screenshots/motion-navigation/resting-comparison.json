@@ -1,0 +1,56 @@
+{
+  "baseline": "1da66ce",
+  "scope": "Motion-only refinement before the subsequently authorised navigation groups and editorial pass",
+  "comparisons": [
+    {
+      "file": "appearance-zh-dark.png",
+      "pixel_identical": true,
+      "difference_bbox": null
+    },
+    {
+      "file": "collapsed-en-light.png",
+      "pixel_identical": true,
+      "difference_bbox": null
+    },
+    {
+      "file": "collapsed-zh-dark.png",
+      "pixel_identical": true,
+      "difference_bbox": null
+    },
+    {
+      "file": "desktop-en-light.png",
+      "pixel_identical": true,
+      "difference_bbox": null
+    },
+    {
+      "file": "desktop-zh-dark.png",
+      "pixel_identical": true,
+      "difference_bbox": null
+    },
+    {
+      "file": "language-en-light.png",
+      "pixel_identical": true,
+      "difference_bbox": null
+    },
+    {
+      "file": "laptop-en-light.png",
+      "pixel_identical": true,
+      "difference_bbox": null
+    },
+    {
+      "file": "mobile-en-light.png",
+      "pixel_identical": true,
+      "difference_bbox": null
+    },
+    {
+      "file": "mobile-zh-dark.png",
+      "pixel_identical": true,
+      "difference_bbox": null
+    },
+    {
+      "file": "tablet-zh-dark.png",
+      "pixel_identical": true,
+      "difference_bbox": null
+    }
+  ]
+}

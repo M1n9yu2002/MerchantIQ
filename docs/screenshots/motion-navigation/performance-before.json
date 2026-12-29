@@ -1,0 +1,123 @@
+{
+  "stage": "before",
+  "base": "http://127.0.0.1:5173",
+  "browser": "161.0.8219.4",
+  "samples": [
+    {
+      "view": "overview",
+      "reducedMotion": false,
+      "frames": 119,
+      "medianMs": 16.699999999999818,
+      "p95Ms": 16.799999999999727,
+      "over50ms": 0,
+      "handlersMs": [
+        0.20000028610229492,
+        0.2999997138977051,
+        0.10000038146972656,
+        0.20000028610229492
+      ],
+      "responseFrameMs": [
+        14.5,
+        17,
+        17.100000381469727,
+        17.09999990463257
+      ],
+      "resizeNotifications": 61,
+      "maximumOverflow": 0,
+      "analyticalTransforms": 0,
+      "widthBounds": {
+        "minimum": 68,
+        "maximum": 240
+      },
+      "maximumWorkspaceOffsetError": 0,
+      "analyticalRequestsDuringToggle": 0
+    },
+    {
+      "view": "overview",
+      "reducedMotion": true,
+      "frames": 119,
+      "medianMs": 16.699999999999818,
+      "p95Ms": 16.700000000000273,
+      "over50ms": 0,
+      "handlersMs": [
+        0.39999961853027344,
+        0.10000038146972656,
+        0,
+        0.3000001907348633
+      ],
+      "responseFrameMs": [
+        7.399999618530273,
+        16.90000009536743,
+        16.90000009536743,
+        16
+      ],
+      "resizeNotifications": 8,
+      "maximumOverflow": 0,
+      "analyticalTransforms": 0,
+      "widthBounds": {
+        "minimum": 68,
+        "maximum": 240
+      },
+      "maximumWorkspaceOffsetError": 0,
+      "analyticalRequestsDuringToggle": 0
+    },
+    {
+      "view": "merchants",
+      "reducedMotion": false,
+      "frames": 119,
+      "medianMs": 16.699999999999818,
+      "p95Ms": 16.700000000000273,
+      "over50ms": 0,
+      "handlersMs": [
+        0.3000001907348633,
+        0.09999990463256836,
+        0.20000028610229492,
+        0.09999990463256836
+      ],
+      "responseFrameMs": [
+        1.3000001907348633,
+        17,
+        17.100000381469727,
+        18.199999809265137
+      ],
+      "resizeNotifications": 61,
+      "maximumOverflow": 0,
+      "analyticalTransforms": 0,
+      "widthBounds": {
+        "minimum": 68,
+        "maximum": 240
+      },
+      "maximumWorkspaceOffsetError": 0,
+      "analyticalRequestsDuringToggle": 0
+    },
+    {
+      "view": "merchants",
+      "reducedMotion": true,
+      "frames": 119,
+      "medianMs": 16.699999999999818,
+      "p95Ms": 16.799999999999955,
+      "over50ms": 0,
+      "handlersMs": [
+        0.5999999046325684,
+        0.40000009536743164,
+        0.20000028610229492,
+        0
+      ],
+      "responseFrameMs": [
+        13.199999809265137,
+        15.700000286102295,
+        16.90000009536743,
+        17
+      ],
+      "resizeNotifications": 4,
+      "maximumOverflow": 0,
+      "analyticalTransforms": 0,
+      "widthBounds": {
+        "minimum": 68,
+        "maximum": 240
+      },
+      "maximumWorkspaceOffsetError": 0,
+      "analyticalRequestsDuringToggle": 0
+    }
+  ]
+}

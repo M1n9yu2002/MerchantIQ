@@ -1,3 +1,4 @@
+import { motion, useIsPresent, type HTMLMotionProps } from "motion/react";
 import { tr, getLocale, sourceStatus } from "./i18n";
 import {
   useEffect,
@@ -375,12 +376,19 @@ export function Dialog({
   onClose,
   children,
   className = "",
+  motionProps,
 }: {
   label: string;
   onClose: () => void;
   children: ReactNode;
   className?: string;
+  motionProps?: Pick<
+    HTMLMotionProps<"dialog">,
+    "initial" | "animate" | "exit" | "transition"
+  >;
 }) {
+  const DialogElement = motionProps ? motion.dialog : "dialog";
+  const present = useIsPresent();
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
     const el = ref.current!;
@@ -394,18 +402,41 @@ export function Dialog({
       if (origin?.isConnected) origin.focus({ preventScroll: true });
     };
   }, []);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!present || !motionProps || !el) return;
+    if (!el.open) el.showModal();
+    if (!el.contains(document.activeElement))
+      el.querySelector<HTMLElement>("button:not([disabled])")?.focus();
+  }, [present, !!motionProps]);
   return (
-    <dialog
+    <DialogElement
+      {...motionProps}
+      data-motion-drawer={!!motionProps || undefined}
       ref={ref}
       aria-label={label}
       className={className}
+      onClose={() => {
+        if (!ref.current?.open) onClose();
+      }}
       onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          onClose();
+          return;
+        }
         if (e.key !== "Tab") return;
         const items = [
           ...e.currentTarget.querySelectorAll<HTMLElement>(
             'button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])',
           ),
-        ].filter((el) => el.getClientRects().length);
+        ].filter(
+          (el) =>
+            el.getClientRects().length &&
+            !el.closest("[inert]") &&
+            el.tabIndex >= 0,
+        );
         if (!items.length) {
           e.preventDefault();
           return;
@@ -438,7 +469,7 @@ export function Dialog({
       }}
     >
       {children}
-    </dialog>
+    </DialogElement>
   );
 }
 export function FilterBar({
