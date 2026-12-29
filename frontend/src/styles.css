@@ -1799,6 +1799,16 @@ body {
   color: var(--muted);
   padding: 9px 12px;
 }
+/* Keep the three lower sidebar controls on the same row rhythm. */
+.sidebar-bottom > .preference-control,
+.sidebar-bottom > .collapse-control {
+  margin-top: var(--sidebar-control-gap);
+}
+.sidebar-bottom > .preference-control > button,
+.sidebar-bottom > .collapse-control {
+  height: var(--sidebar-control-height);
+  min-height: var(--sidebar-control-height);
+}
 .preference-label {
   font-size: 12px;
 }
@@ -1990,8 +2000,8 @@ dialog.is-closing[open]::backdrop {
     width: 30px;
     min-height: 30px;
   }
-  .preference-control > button {
-    min-height: 44px;
+  .mobile-nav-drawer {
+    --sidebar-control-height: 44px;
   }
   .preference-menu button {
     min-height: 44px;
@@ -2194,6 +2204,10 @@ dialog.is-closing[open]::backdrop {
   max-width: 180px;
 }
 @media (max-height: 850px) and (min-width: 961px) {
+  .sidebar {
+    --sidebar-control-height: 34px;
+    --sidebar-control-gap: 6px;
+  }
   .sidebar .brand-row {
     min-height: 56px;
   }
@@ -2213,15 +2227,11 @@ dialog.is-closing[open]::backdrop {
     min-height: 32px;
     padding-block: 6px;
   }
-  .sidebar .preference-control {
-    margin-top: 6px;
-  }
+
   .sidebar .preference-control > button {
-    min-height: 34px;
     padding-block: 6px;
   }
   .sidebar .collapse-control {
-    min-height: 32px;
     padding-block: 6px;
   }
 }

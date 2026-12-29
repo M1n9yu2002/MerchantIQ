@@ -30,6 +30,8 @@
   --sidebar-expanded: 240px;
   --sidebar-collapsed: 68px;
   --sidebar-gap: 16px;
+  --sidebar-control-height: 42px;
+  --sidebar-control-gap: 12px;
   --duration-micro: 120ms;
   --duration-standard: 200ms;
   --duration-drawer: 300ms;
