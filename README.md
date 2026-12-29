@@ -23,6 +23,7 @@ Users can move from overall performance to merchant contributions and complete o
 - Data quality monitoring, reconciliation and ingestion history.
 - Interactive daily, weekly and monthly aggregation with exact data tables.
 - English and Traditional Chinese, responsive desktop/mobile layouts, and light/dark/system appearance.
+- Motion-powered navigation, persisted sidebar groups and reduced-motion support.
 
 ## Architecture
 
@@ -51,7 +52,7 @@ Facts have explicit order, item and merchant-order grains. Payments and reviews 
 
 Purchase records span **4 September 2016–17 October 2018**, with limited coverage in September–October 2018. Eligible orders contain items and are neither cancelled nor unavailable. GMV excludes freight; it is booked merchandise value rather than net revenue.
 
-The [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Download it from the original source; raw transactions and database files are excluded from this repository. [Provenance](docs/provenance.md) records exact counts, hashes, missing values and limitations. The dataset licence is separate from the source-code licence; see [licensing](docs/licensing.md).
+The [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Download it from the original source; raw transactions and database files are excluded from this repository. [Provenance](docs/provenance.md) records exact counts, hashes, missing values and limitations. The original code is rights reserved and published for portfolio inspection. The dataset and dependency licences remain separate; see [licensing](docs/licensing.md).
 
 ## Getting started
 
@@ -122,7 +123,7 @@ Next: **Phase 3 — Business Intelligence & Decision Support**.
 
 Areas I am exploring include merchant segmentation, GMV movement decomposition, geographic and category-level analytics, richer drill-down workflows, AI-assisted analytical exploration and public application deployment. These are planned directions, not current capabilities.
 
-[Verification](docs/phase2.2-verification.md) · [Release notes](docs/releases/v0.2.1.md) · [Design system](docs/phase2.1-design-system.md) · [Frontend architecture](docs/frontend-architecture.md).
+[Editorial audit](docs/editorial-audit.md) · [Motion and refinement evidence](docs/screenshots/refinement/README.md) · [Verification](docs/phase2.2-verification.md) · [Release notes](docs/releases/v0.2.1.md) · [Design system](docs/phase2.1-design-system.md) · [Frontend architecture](docs/frontend-architecture.md).
 
 ## Author
 

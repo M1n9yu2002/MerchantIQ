@@ -1,0 +1,102 @@
+[
+  {
+    "state": "1440-en-GB-light",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "1440-en-GB-dark",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "1440-zh-TW-light",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "1440-zh-TW-dark",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "1280-en-GB-light",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "1280-en-GB-dark",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "1280-zh-TW-light",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "1280-zh-TW-dark",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "768-en-GB-light",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "768-en-GB-dark",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "768-zh-TW-light",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "768-zh-TW-dark",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "390-en-GB-light",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "390-en-GB-dark",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "390-zh-TW-light",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "390-zh-TW-dark",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "320-en-GB-light",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "320-en-GB-dark",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "320-zh-TW-light",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  },
+  {
+    "state": "320-zh-TW-dark",
+    "shellGeometryAndGlassPreserved": true,
+    "documentOverflow": false
+  }
+]

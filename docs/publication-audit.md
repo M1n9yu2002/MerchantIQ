@@ -1,39 +1,27 @@
-# Publication audit — v0.2.1 candidate
+# Publication audit — v0.2.1
 
-Publication is held pending the author's licence and historical-metadata decisions. No repository, remote push, public release, tag or portfolio deployment has been created by this phase yet.
+The author selected **rights-reserved portfolio inspection** for the original implementation and authorised sanitising the intended public history while retaining the original history locally. The Olist dataset and third-party components retain their separate licences. No private repository is being converted to public.
 
-## Scope and findings
+## Credential and data review
 
-The original four reachable MerchantIQ commits were inventoried across all local refs: 264 unique blobs, 56 trees and four commits. Gitleaks 8.30.1 scanned the complete reachable commit history and found no credentials. A separate scan of tracked working-tree text also found no credentials; the staged candidate was also scanned without credential findings, and the committed candidate is rescanned before any publication. Exact local database-password matching found no password in historical blobs.
+The complete tracked MerchantIQ history and candidate tree were checked with Gitleaks 8.30.1 and additional filename/content/metadata checks. No API key or actual local database password was found. Source CSVs, archives, database dumps, generated warehouse files, `.env`, virtual environments, dependency directories and frontend builds are excluded. `.env.example` contains a descriptive placeholder; CI creates a masked random ephemeral password.
 
-No environment file, source CSV, dataset archive, database dump, generated warehouse, virtual environment, dependency directory or frontend build is tracked in the original history. The local ignored `.env` contains a password and remains local. `.env.example` contains a descriptive placeholder only. Ignore rules cover environment variants, private-key formats, data formats and database exports.
+The original history contained an institutional author address in four commits and absolute local paths in six historical text files (12 blob versions). Those were personal/local metadata rather than detected credentials. The owner authorised removing them from the intended public branch. A verified local Git bundle preserves the original refs and history before filtering; original local development refs are not pushed. Only the audited public branch is published through an ordinary initial push, with no force-push.
 
-Two privacy findings require explicit approval before publication:
+The final publication check must cover the entire intended public branch, including commit authors/committers/messages, historical blobs and the working tree. Local backup, raw data, scanner reports and credentials remain under ignored storage. No original private ref is included in the push.
 
-1. All four original commits contain the author's institutional email in Git metadata. New commits use the verified GitHub noreply address.
-2. Six historical text files contain machine-specific absolute paths (12 historical blob versions). The current files are made portable, but earlier commits retain the original paths.
+## Assets and licensing
 
-These are historical personal/local metadata, rather than leaked API or database credentials. They have not been rewritten, removed from refs or pushed. Preserving the history would expose them. A sanitised public history requires the owner's approval before any rewrite; the original local history must remain recoverable. No force-push is authorised or planned.
+Official Olist Kaggle metadata identifies dataset version 2 and CC BY-NC-SA 4.0. Original transactions are acquired from that source and are not redistributed in Git. Data-bearing screenshots and aggregates retain Olist attribution and applicable noncommercial/share-alike terms; [licensing](licensing.md) distinguishes these from reserved original code and dependency licences.
 
-## Repository and portfolio identity
+Seven selected Phase 2.1 images were losslessly encoded as WebP (1,628,399 → 549,284 bytes), with decoded RGBA equality. Six portfolio copies are byte-identical. The final editorial evidence adds 110 lossless WebP captures, reduced from approximately 31.8 MB of PNGs to 12.9 MB, plus four short silent UI recordings. These are requested verification artefacts rather than application build output. The original geometric mark is project artwork; Lucide and software dependencies retain their licences. No stock imagery, external fonts or copied reference-site CSS were added.
 
-The authenticated account is `M1n9yu2002`. The connected GitHub repository list and direct repository lookup were checked: `M1n9yu2002/MerchantIQ` does not exist. MerchantIQ has no configured Git remote. The intended new public repository URL is reserved in local documentation/content only; it is not represented as an existing repository. Proposed description: “An end-to-end merchant intelligence and marketplace analytics platform built with Python, SQL, PostgreSQL, FastAPI and React.”
+## Repository and deployment identity
 
-The existing website repository is `M1n9yu2002/M1n9yu2002.github.io`, already public, with default/deployment branch `main`. Its Pages build type is `workflow`. The existing deploy workflow builds the static site using Node/npm and deploys `dist/` through GitHub Pages. Local changes are isolated on `feat/merchantiq-portfolio`; unrelated remote changes are not overwritten. Publication of the new portfolio links is held until the MerchantIQ repository exists and the publication gates are resolved.
+Authenticated owner: `M1n9yu2002`. Enumeration and direct lookup confirmed the intended `MerchantIQ` repository was absent before creation; it is a new public portfolio repository. The intended URL is https://github.com/M1n9yu2002/MerchantIQ. The source licence is deliberately not an open-source licence.
 
-## Data, screenshots and third-party assets
+The existing public portfolio repository is `M1n9yu2002/M1n9yu2002.github.io`, default/deployment branch `main`. Changes were developed on a separate feature branch and integrate through an ordinary fast-forward after fetching remote changes. The existing Pages workflow builds the static site and publishes `dist/`; it is not replaced.
 
-Official Kaggle metadata confirms Olist dataset version 2 and CC BY-NC-SA 4.0. The code has no selected licence. [Licensing](licensing.md) distinguishes original code, Olist data-bearing screenshots and third-party software; MIT is proposed but not applied.
+MerchantIQ CI runs the real Olist ingestion, backend tests, TypeScript/build and browser workflows against ephemeral Compose services. It does not publish data artefacts or deploy an application backend. The release tag is created only after validating its commit. `v0.2.1` is a prerelease milestone, not version 1.0 or a stable production claim.
 
-The source files remain under ignored `data/raw/`. Product imagery comes from documented Phase 2.1 production screenshots. Seven selected images are encoded losslessly as WebP: 1,628,399 original bytes become 549,284 bytes (about 66% smaller), with identical decoded RGBA pixels. Their manifest records source paths, dimensions and SHA-256. Six copies used by the portfolio are checked against these same files.
-
-Earlier screenshot/recording directories are intentionally retained as the user's requested verification history. They are not all embedded in the README. Temporary screenshots, logs, local tools, caches and QA output remain under ignored `data/`. No stock imagery, copied portfolio CSS, external font files or unapproved vendor artwork is added. The geometric mark is original; Lucide and other dependencies retain their own licences.
-
-## Publication sequence after approval
-
-1. Apply the selected code licence and the approved treatment of historical email/paths.
-2. Rescan the complete intended public history and candidate tree, then validate the final release commit.
-3. Recheck for an existing MerchantIQ repository. Create the intended public repository only if still absent; never change another repository's visibility implicitly.
-4. Push the approved history through ordinary Git operations, create the `v0.2.1` tag on the validated commit and publish a prerelease with the prepared notes.
-5. Re-fetch portfolio `origin/main`, integrate without overwriting remote changes, and publish through the existing Pages workflow.
-6. Check the anonymous public repository, release, both project cards and both detail pages. No MerchantIQ backend deployment or paid infrastructure is included.
+A public application demo remains separate and requires further owner approval. [Free deployment assessment](free-demo-assessment.md) describes the proposed resources and quotas; none has been provisioned. No localhost link is used as a public Live demo.

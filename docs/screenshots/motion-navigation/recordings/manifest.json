@@ -1,0 +1,38 @@
+[
+  {
+    "name": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "reducedMotion": false,
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "reducedMotion": false,
+    "errors": []
+  },
+  {
+    "name": "desktop-reduced",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "reducedMotion": true,
+    "errors": []
+  },
+  {
+    "name": "mobile-reduced",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "reducedMotion": true,
+    "errors": []
+  }
+]

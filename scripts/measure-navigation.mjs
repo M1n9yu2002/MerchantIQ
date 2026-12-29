@@ -27,5 +27,5 @@ try{for(const view of ['overview','merchants'])for(const reduced of [false,true]
  });
  results.push({view,reducedMotion:reduced,...sample,analyticalRequestsDuringToggle:requests});await c.close();
 }
- await fs.writeFile(`docs/screenshots/motion-navigation/performance-${stage}.json`,JSON.stringify({stage,base,browser:browser.version(),samples:results},null,2)+'\n');console.log(JSON.stringify(results,null,2));
+ await fs.writeFile(`${process.env.PERFORMANCE_ROOT || "docs/screenshots/motion-navigation"}/performance-${stage}.json`,JSON.stringify({stage,base,browser:browser.version(),samples:results},null,2)+'\n');console.log(JSON.stringify(results,null,2));
 }finally{await browser.close()}
