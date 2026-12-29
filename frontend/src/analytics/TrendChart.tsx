@@ -115,8 +115,15 @@ export function TrendChart({
   const flag = (r: Trend) =>
     [
       r.orders < 30 ? tr("Sparse: fewer than 30 eligible orders") : null,
-      r.month.slice(0, 7) === defaults.end.slice(0, 7)
-        ? tr("Incomplete source month")
+      grain === "week"
+        ? tr(
+            partial(r)
+              ? "Partial selected week"
+              : r.month < defaults.start ||
+                  dayIndex(r.month) + 6 > dayIndex(defaults.end)
+                ? "Partial source week"
+                : "Full selected week",
+          )
         : partial(r)
           ? tr(
               grain === "month"
@@ -124,6 +131,15 @@ export function TrendChart({
                 : "Partial selected period",
             )
           : null,
+      r.month.slice(0, 7) === defaults.end.slice(0, 7)
+        ? tr("Incomplete source month")
+        : null,
+      Math.min(
+        dayIndex(r.month) + (grain === "week" ? 6 : 0),
+        dayIndex(filters.end),
+      ) >= dayIndex("2018-09-01")
+        ? tr("Limited source coverage")
+        : null,
     ]
       .filter(Boolean)
       .join(" · ");
@@ -138,7 +154,9 @@ export function TrendChart({
       description={tr(
         grain === "month"
           ? "Purchase month · nominal BRL · eligible orders"
-          : "Purchase period · nominal BRL · eligible orders",
+          : grain === "week"
+            ? "Purchase week (Monday–Sunday) · nominal BRL · eligible orders"
+            : "Purchase day · nominal BRL · eligible orders",
       )}
       action={
         <div className="chart-controls">
@@ -188,6 +206,7 @@ export function TrendChart({
             </span>
             <strong>{format(rows[0][metric])}</strong>
             <p>{tr("A single observation is a summary, not a trend.")}</p>
+            {flag(rows[0]) && <p className="chart-note">{flag(rows[0])}</p>}
             <Table
               caption={tr("Trend data table")}
               rows={rows}

@@ -94,7 +94,8 @@ export function CohortsPage({ filters }: { filters: Filters }) {
                 {selected ? (
                   <>
                     <strong>
-                      {monthLabel(selected.cohort)} {tr("· M")} {selected.month}
+                      {monthLabel(selected.cohort)} ·{" "}
+                      {tr("Retention month {v0}", { v0: selected.month })}
                     </strong>
                     <span>
                       {number(selected.count)} / {number(selected.size)}{" "}
@@ -128,13 +129,13 @@ export function CohortsPage({ filters }: { filters: Filters }) {
                         <th scope="col" className="sticky-id">
                           {tr("Cohort")}{" "}
                         </th>
-                        <th scope="col">{tr("Customers")} </th>
+                        <th scope="col">{tr("Customer count")} </th>
                         <th scope="col" className="baseline">
                           {tr("M0 · baseline")}{" "}
                         </th>
                         {Array.from({ length: max }, (_, i) => (
                           <th scope="col" key={i}>
-                            {tr("M")} {i + 1}
+                            {tr("Retention month {v0}", { v0: i + 1 })}
                           </th>
                         ))}
                       </tr>

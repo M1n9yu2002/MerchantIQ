@@ -36,6 +36,20 @@ export function MethodologyPage() {
           "Auditable definitions, source limitations and technical documentation.",
         )}
       />
+      <details className="method-note">
+        <summary>{tr("About MerchantIQ")}</summary>
+        <p>{tr("MerchantIQ is an independent project by Mingyu Wang.")}</p>
+        <p>
+          {tr(
+            "Purchase history ends on 17 October 2018. September–October 2018 has limited coverage.",
+          )}
+        </p>
+        <p>
+          {tr(
+            "Illustrative rules support monitoring; they do not predict merchant outcomes. Missing observations reduce assessment coverage.",
+          )}
+        </p>
+      </details>
       <label className="document-select">
         {tr("Reference document")}{" "}
         <select value={document} onChange={(e) => setDocument(e.target.value)}>

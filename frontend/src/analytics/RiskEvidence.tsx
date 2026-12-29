@@ -28,7 +28,7 @@ export function RiskEvidence({ merchant }: { merchant: Merchant }) {
           rows={merchant.evidence}
           keyOf={(e) => e.key}
           columns={[
-            { title: tr("Rule"), render: (e) => e.label },
+            { title: tr("Rule"), render: (e) => tr(e.label) },
             {
               title: tr("Observed"),
               numeric: true,
@@ -82,7 +82,7 @@ export function RuleDefinitions() {
           },
           {
             title: tr("Review average"),
-            rule: "Below 3.5 / 5",
+            rule: tr("Below 3.5 / 5"),
             sample: tr("At least 20 reviewed orders"),
           },
           {

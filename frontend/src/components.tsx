@@ -81,7 +81,10 @@ export function State({
         <Info size={20} />
         <div>
           <strong>{tr("Unable to load data.")} </strong>
-          <p>{tr(error)}</p>
+          <details>
+            <summary>{tr("Technical evidence")}</summary>
+            <p>{tr(error)}</p>
+          </details>
           {retry && <button onClick={retry}>{tr("Try again")} </button>}
         </div>
       </div>

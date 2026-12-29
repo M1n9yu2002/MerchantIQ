@@ -12,3 +12,22 @@ frontend/test-results/
 frontend/playwright-report/
 
 .DS_Store
+
+# Local configuration, credentials and warehouse exports
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.backup
+*.sqlite*
+*.db
+*.csv
+*.csv.gz
+*.parquet
+*.arrow
+*.zip
+coverage/
+htmlcov/

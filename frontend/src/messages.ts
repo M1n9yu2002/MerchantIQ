@@ -1,5 +1,6 @@
 export const enGB = {
-  " · incomplete evidence": " · incomplete evidence",
+  "Partial source week": "Partial source week",
+  " · incomplete evidence": " · incomplete coverage",
   "(equal day span, not seasonally adjusted). A dash means no positive prior GMV baseline.":
     "(equal day span, not seasonally adjusted). A dash means no positive prior GMV baseline.",
   "A delivery is late only if its calendar delivery date is after its estimated delivery date. Observed deliveries have status delivered and both timestamps. Missing outcomes are excluded from this denominator, not counted as on time. Mean delay includes every observed delivery, with early or on-time values set to zero.":
@@ -118,32 +119,31 @@ export const enGB = {
     "GMV is booked merchandise value in BRL, not net revenue or collected cash. Eligible orders have items and are neither cancelled nor unavailable. A merchant-state filter selects matching seller contributions while counting each order once. Missing denominators remain unavailable (—). Growth is available at merchant level when a valid prior baseline exists.",
   "Gates evaluated before publication": "Gates evaluated before publication",
   "Global source snapshot. Dashboard filters do not apply to this view.":
-    "Global source snapshot. Dashboard filters do not apply to this view.",
+    "Quality checks for the full dataset, independent of dashboard filters.",
   "Hash & missing values": "Hash & missing values",
   "Historical period": "Historical period",
   "Historical period preset": "Historical period preset",
   "Hollow markers flag sparse or partial periods. Sparse points are not connected to the trend line. Missing source months are gaps, not zeros. September–October 2018 is a sparse source tail; do not interpret it as a business decline.":
-    "Hollow markers flag sparse or partial periods. Sparse points are not connected to the trend line. Missing source months are gaps, not zeros. September–October 2018 is a sparse source tail; do not interpret it as a business decline.",
+    "Hollow markers indicate sparse or partial periods. Missing periods remain gaps. Source coverage is limited in September–October 2018, so that tail is unsuitable for business-growth comparisons.",
   "Hover a point or use Tab and arrow keys to inspect values.":
     "Hover a point or use Tab and arrow keys to inspect values.",
   "Hover or focus a cell for counts. Use arrow keys to explore the heatmap.":
     "Hover or focus a cell for counts. Use arrow keys to explore the heatmap.",
   "Illustrative historical monitoring rules, not predictive probabilities. Delivery and review outcomes describe the full order, shared by its participating merchants. Small samples may trigger no rules; this does not establish low risk.":
-    "Illustrative historical monitoring rules, not predictive probabilities. Delivery and review outcomes describe the full order, shared by its participating merchants. Small samples may trigger no rules; this does not establish low risk.",
-  "Illustrative rules, not predictions.":
-    "Illustrative rules, not predictions.",
-  "Incomplete evidence": "Incomplete evidence",
+    "These monitoring rules use the thresholds and minimum samples above. Delivery and review outcomes describe whole orders and are associated with each participating merchant. See Methodology for how to interpret shared outcomes and limited samples.",
+  "Illustrative rules, not predictions.": "Rules, thresholds and sample sizes.",
+  "Incomplete evidence": "Incomplete coverage",
   "Incomplete source month": "Incomplete source month",
   "Independent historical ecommerce analytics by":
     "Independent historical ecommerce analytics by",
   "Ingestion attempt history": "Ingestion attempt history",
   "Inspect chart month": "Inspect chart month",
-  "Inspect evidence": "Inspect evidence",
+  "Inspect evidence": "View rule details",
   "Inspect month": "Inspect month",
   "Inspect the observed rate, sample and threshold behind each rule.":
     "Inspect the observed rate, sample and threshold behind each rule.",
   "Insufficient observations": "Insufficient observations",
-  "Interpret the evidence": "Interpret the evidence",
+  "Interpret the evidence": "How risk indicators work",
   Item: "Item",
   "KPI contracts": "KPI contracts",
   "Last successful ingestion": "Last successful ingestion",
@@ -194,7 +194,7 @@ export const enGB = {
   "Monitoring signals": "Monitoring signals",
   Month: "Month",
   "Month 0 is the initial-purchase baseline, shown separately from the retention scale. A printed 0% is observed with no purchase; a hatched dash is a future, unobserved month. The final source month is incomplete. Recent cohorts have less time to repeat.":
-    "Month 0 is the initial-purchase baseline, shown separately from the retention scale. A printed 0% is observed with no purchase; a hatched dash is a future, unobserved month. The final source month is incomplete. Recent cohorts have less time to repeat.",
+    "Month 0 is the first-purchase baseline. 0% means no repeat purchase in an observed month; a hatched dash means the month is unobserved. The final source month is incomplete, and recent cohorts have shorter follow-up.",
   "Monthly GMV in BRL": "Monthly GMV in BRL",
   "Monthly chart": "Monthly chart",
   "Monthly customer retention": "Monthly customer retention",
@@ -214,11 +214,10 @@ export const enGB = {
   No: "No",
   "No affected rows": "No affected rows",
   "No cohort customers match these filters.":
-    "No cohort customers match these filters.",
+    "No customers for this selection.",
   "No comparison baseline": "No comparison baseline",
-  "No positive prior-period GMV baseline":
-    "No positive prior-period GMV baseline",
-  "No records match these filters.": "No records match these filters.",
+  "No positive prior-period GMV baseline": "No positive prior-period GMV",
+  "No records match these filters.": "No results for this selection.",
   "No results": "No results",
   "No rule triggered": "No rule triggered",
   "Not finished": "Not finished",
@@ -248,7 +247,7 @@ export const enGB = {
   "Partial selected month": "Partial selected month",
   Passed: "Passed",
   "Payment totals reconcile from raw to the order fact. Payment-versus-basket discrepancies are a separate source observation, not a failed aggregation check.":
-    "Payment totals reconcile from raw to the order fact. Payment-versus-basket discrepancies are a separate source observation, not a failed aggregation check.",
+    "Payment totals reconcile from source to order fact. Differences between payments and basket totals are listed separately as source observations.",
   "Payment-to-basket differences are retained from the source. No refund or adjustment ledger is available to explain them.":
     "Payment-to-basket differences are retained from the source. No refund or adjustment ledger is available to explain them.",
   Payments: "Payments",
@@ -318,7 +317,7 @@ export const enGB = {
   "System appearance": "System appearance",
   "Technical evidence": "Technical evidence",
   "These observations are retained, reported and never silently repaired.":
-    "These observations are retained, reported and never silently repaired.",
+    "Source observations retained in the warehouse.",
   "Thresholds, observed evidence and sample coverage.":
     "Thresholds, observed evidence and sample coverage.",
   Trigger: "Trigger",
@@ -327,7 +326,7 @@ export const enGB = {
   "Try a wider historical period or reset the filters.":
     "Try a wider historical period or reset the filters.",
   "Try again": "Try again",
-  "Unable to load data.": "Unable to load data.",
+  "Unable to load data.": "Couldn’t load the data.",
   Unavailable: "Unavailable",
   "Unknown page. Select a view in the navigation.":
     "Unknown page. Select a view in the navigation.",
@@ -355,7 +354,7 @@ export const enGB = {
   "matching merchants · Growth compares with":
     "matching merchants · Growth compares with",
   "means at least one rule cannot be evaluated. Neither establishes low risk.":
-    "means at least one rule cannot be evaluated. Neither establishes low risk.",
+    "means there is too little data to assess at least one rule.",
   "means the observed thresholds were not crossed.":
     "means the observed thresholds were not crossed.",
   "merchant identifier": "merchant identifier",
@@ -436,28 +435,27 @@ export const enGB = {
   "Inspect observation": "Inspect observation",
   "Select an observation": "Select an observation",
   "One observed period": "One observed period",
-  "A single observation is a summary, not a trend.":
-    "A single observation is a summary, not a trend.",
+  "A single observation is a summary, not a trend.": "One period selected.",
   "No interpolation; missing periods remain gaps.":
-    "No interpolation; missing periods remain gaps.",
+    "Missing periods remain gaps.",
   "Partial selected period": "Partial selected period",
   "Observed periods": "Observed periods",
   "Time-series data is temporarily unavailable.":
     "Time-series data is temporarily unavailable.",
   "Key insights": "Key insights",
   "Historical observations, not causal or predictive claims.":
-    "Historical observations, not causal or predictive claims.",
+    "Key findings from the selected period.",
   "Period comparison": "Period comparison",
   "GMV movement": "GMV movement",
   "Order volume movement": "Order volume movement",
   "Current period": "Current period",
   "Comparison period": "Comparison period",
-  "Calculation evidence": "Calculation evidence",
+  "Calculation evidence": "View calculation",
   "Compared with {v0} – {v1}": "Compared with {v0} – {v1}",
   "Comparison unavailable": "Comparison unavailable",
   "Outside source coverage": "Outside source coverage",
   "Sparse source tail": "Sparse source tail",
-  "No positive comparison baseline": "No positive comparison baseline",
+  "No positive comparison baseline": "No positive comparison-period GMV",
   "Merchant concentration": "Merchant concentration",
   "Top {v0} merchants": "Top {v0} merchants",
   "{v0} of scoped GMV": "{v0} of scoped GMV",
@@ -523,10 +521,29 @@ export const enGB = {
   ")": ")",
   "Purchase period · nominal BRL · eligible orders":
     "Purchase period · nominal BRL · eligible orders",
+  "Customer count": "Customer count",
+  "Retention month {v0}": "Month {v0}",
+  "Purchase day · nominal BRL · eligible orders":
+    "Purchase day · BRL · eligible orders",
+  "Purchase week (Monday–Sunday) · nominal BRL · eligible orders":
+    "Purchase week (Monday–Sunday) · BRL · eligible orders",
+  "Partial selected week": "Partial selected week",
+  "Full selected week": "Full selected week",
+  "Limited source coverage": "Limited source coverage",
+  "Built by Mingyu Wang": "Built by Mingyu Wang",
+  "Olist ecommerce dataset": "Olist ecommerce dataset",
+  "About MerchantIQ": "About MerchantIQ",
+  "MerchantIQ is an independent project by Mingyu Wang.":
+    "MerchantIQ is an independent project by Mingyu Wang.",
+  "Illustrative rules support monitoring; they do not predict merchant outcomes. Missing observations reduce assessment coverage.":
+    "Illustrative rules support monitoring; they do not predict merchant outcomes. Missing observations reduce assessment coverage.",
+  "Purchase history ends on 17 October 2018. September–October 2018 has limited coverage.":
+    "Purchase history ends on 17 October 2018. September–October 2018 has limited coverage.",
 } as const;
 export type MessageKey = keyof typeof enGB;
 export const zhTW: Record<MessageKey, string> = {
-  " · incomplete evidence": " · 證據不完整",
+  "Partial source week": "來源資料僅涵蓋部分週期",
+  " · incomplete evidence": " · 資料涵蓋不足",
   "(equal day span, not seasonally adjusted). A dash means no positive prior GMV baseline.":
     "（相同天數，未經季節性調整）。破折號表示前期交易總額沒有正值基準。",
   "A delivery is late only if its calendar delivery date is after its estimated delivery date. Observed deliveries have status delivered and both timestamps. Missing outcomes are excluded from this denominator, not counted as on time. Mean delay includes every observed delivery, with early or on-time values set to zero.":
@@ -637,30 +654,30 @@ export const zhTW: Record<MessageKey, string> = {
     "商品交易總額為已成立的商品金額，以 BRL 計價，不代表淨營收或收款。有效訂單須有商品明細，且非已取消或無法供貨。商家州別篩選只加總符合條件的商品貢獻，每張訂單仍僅計一次。分母缺失顯示為破折號。有有效前期基準時，商家頁會提供成長比較。",
   "Gates evaluated before publication": "發布前執行的必要檢查",
   "Global source snapshot. Dashboard filters do not apply to this view.":
-    "全域來源快照。此頁不受分析篩選條件影響。",
+    "完整資料集的品質檢查，不受儀表板篩選影響。",
   "Hash & missing values": "雜湊與缺失值",
   "Historical period": "歷史期間",
   "Historical period preset": "歷史期間預設值",
   "Hollow markers flag sparse or partial periods. Sparse points are not connected to the trend line. Missing source months are gaps, not zeros. September–October 2018 is a sparse source tail; do not interpret it as a business decline.":
-    "空心標記表示稀疏或不完整期間；稀疏資料點不連接趨勢線。缺少月份代表資料缺口，不補為零。2018 年 9–10 月為來源稀疏尾端，不應解讀為營運衰退。",
+    "空心標記表示資料稀疏或期間不完整；缺少的期間保留空缺。2018 年 9–10 月來源資料涵蓋有限，不適合用來比較業務成長。",
   "Hover a point or use Tab and arrow keys to inspect values.":
     "移至資料點上方，或使用 Tab 與方向鍵查看數值。",
   "Hover or focus a cell for counts. Use arrow keys to explore the heatmap.":
     "聚焦或移至儲存格上方查看人數，使用方向鍵探索熱圖。",
   "Illustrative historical monitoring rules, not predictive probabilities. Delivery and review outcomes describe the full order, shared by its participating merchants. Small samples may trigger no rules; this does not establish low risk.":
-    "這些是示範性的歷史監控規則，不是預測機率。配送與評論屬於整張訂單，由參與商家共同關聯。樣本不足時可能沒有規則觸發，不能據此判定低風險。",
-  "Illustrative rules, not predictions.": "示範規則，並非預測。",
-  "Incomplete evidence": "證據不完整",
+    "監控規則採用上方門檻與最低樣本數。配送與評價結果以整張訂單為單位，並關聯至各參與商家。共用結果與樣本不足的解讀方式，請參閱分析方法。",
+  "Illustrative rules, not predictions.": "規則、門檻與樣本數。",
+  "Incomplete evidence": "資料涵蓋不足",
   "Incomplete source month": "來源月份不完整",
   "Independent historical ecommerce analytics by": "獨立歷史電商分析作品，作者",
   "Ingestion attempt history": "匯入作業歷史",
   "Inspect chart month": "查看圖表月份",
-  "Inspect evidence": "檢視證據",
+  "Inspect evidence": "查看規則明細",
   "Inspect month": "查看月份",
   "Inspect the observed rate, sample and threshold behind each rule.":
     "檢視每條規則的觀測值、樣本數與門檻。",
   "Insufficient observations": "觀測資料不足",
-  "Interpret the evidence": "如何解讀證據",
+  "Interpret the evidence": "風險指標如何運作",
   Item: "商品明細",
   "KPI contracts": "指標定義",
   "Last successful ingestion": "最近成功匯入",
@@ -710,7 +727,7 @@ export const zhTW: Record<MessageKey, string> = {
   "Monitoring signals": "監控訊號",
   Month: "每月",
   "Month 0 is the initial-purchase baseline, shown separately from the retention scale. A printed 0% is observed with no purchase; a hatched dash is a future, unobserved month. The final source month is incomplete. Recent cohorts have less time to repeat.":
-    "第 0 月為首次購買基準，與後續留存色階分開呈現。0% 表示已觀測且無購買；斜線破折號表示未來尚未觀測的月份。最後一個來源月份不完整，新近同群的回購觀測時間較短。",
+    "第 0 月為首次購買基準。0% 表示已觀測月份內沒有再次購買；斜線底紋的破折號表示尚未觀測。來源資料的最後一個月不完整，近期群組的追蹤期間也較短。",
   "Monthly GMV in BRL": "每月商品交易總額（BRL）",
   "Monthly chart": "月度圖表",
   "Monthly customer retention": "每月顧客留存率",
@@ -729,10 +746,10 @@ export const zhTW: Record<MessageKey, string> = {
   Next: "下一頁",
   No: "否",
   "No affected rows": "無受影響資料",
-  "No cohort customers match these filters.": "沒有符合篩選條件的顧客同群。",
+  "No cohort customers match these filters.": "此篩選條件沒有顧客。",
   "No comparison baseline": "無比較基準",
-  "No positive prior-period GMV baseline": "前期商品交易總額沒有正值基準",
-  "No records match these filters.": "沒有符合篩選條件的資料。",
+  "No positive prior-period GMV baseline": "前期商品交易總額沒有正值",
+  "No records match these filters.": "此篩選條件沒有結果。",
   "No results": "無搜尋結果",
   "No rule triggered": "未觸發規則",
   "Not finished": "尚未完成",
@@ -762,7 +779,7 @@ export const zhTW: Record<MessageKey, string> = {
   "Partial selected month": "所選月份僅涵蓋部分日期",
   Passed: "通過",
   "Payment totals reconcile from raw to the order fact. Payment-versus-basket discrepancies are a separate source observation, not a failed aggregation check.":
-    "付款金額由原始資料核對至訂單事實表。付款與購物籃差額是獨立的來源觀測，不代表彙總檢查失敗。",
+    "付款總額已由來源資料對帳至訂單事實表；付款與購物籃金額的差異另列為來源資料狀況。",
   "Payment-to-basket differences are retained from the source. No refund or adjustment ledger is available to explain them.":
     "保留原始付款與購物籃差額；來源缺少退款與調整明細，無法解釋差異。",
   Payments: "付款金額",
@@ -829,7 +846,7 @@ export const zhTW: Record<MessageKey, string> = {
   "System appearance": "跟隨系統外觀",
   "Technical evidence": "技術證據",
   "These observations are retained, reported and never silently repaired.":
-    "這些觀測會保留與揭露，不會默默修補來源。",
+    "資料倉儲保留這些來源資料狀況。",
   "Thresholds, observed evidence and sample coverage.":
     "門檻、觀測證據與樣本覆蓋程度。",
   Trigger: "觸發門檻",
@@ -863,7 +880,7 @@ export const zhTW: Record<MessageKey, string> = {
   "data table": "資料表",
   "matching merchants · Growth compares with": "筆符合的商家 · 成長比較期間為",
   "means at least one rule cannot be evaluated. Neither establishes low risk.":
-    "表示至少有一條規則無法評估，兩者皆不能證明低風險。",
+    "表示至少一項規則的資料不足，無法評估。",
   "means the observed thresholds were not crossed.":
     "表示已觀測的數值未超過門檻。",
   "merchant identifier": "商家識別碼",
@@ -917,7 +934,7 @@ export const zhTW: Record<MessageKey, string> = {
   "Architecture & lineage": "架構與資料血緣",
   "Provenance & licence": "來源與授權",
   "Original English technical source": "原始英文技術文件",
-  "Below 3.5 / 5": "低於 3.5 分／滿分 5 分",
+  "Below 3.5 / 5": "低於 3.5／5 分",
   Identifier: "識別碼",
   "Copy {v0}": "複製{v0}",
   "Remove filter: {v0}": "移除篩選：{v0}",
@@ -944,27 +961,25 @@ export const zhTW: Record<MessageKey, string> = {
   "Inspect observation": "查看觀測值",
   "Select an observation": "選擇觀測值",
   "One observed period": "單一觀測期間",
-  "A single observation is a summary, not a trend.":
-    "只有一筆觀測時，以摘要呈現，不推估趨勢。",
-  "No interpolation; missing periods remain gaps.":
-    "不插補資料，缺少期間保留為缺口。",
+  "A single observation is a summary, not a trend.": "已選取一個期間。",
+  "No interpolation; missing periods remain gaps.": "缺少的期間保留空缺。",
   "Partial selected period": "所選期間僅涵蓋部分日期",
   "Observed periods": "已觀測期間",
   "Time-series data is temporarily unavailable.": "時間序列資料暫時無法取得。",
   "Key insights": "重點洞察",
   "Historical observations, not causal or predictive claims.":
-    "歷史觀測，不代表因果或預測。",
+    "所選期間的重點發現。",
   "Period comparison": "期間比較",
   "GMV movement": "交易總額變化",
   "Order volume movement": "訂單量變化",
   "Current period": "本期",
   "Comparison period": "比較期間",
-  "Calculation evidence": "計算證據",
+  "Calculation evidence": "查看計算方式",
   "Compared with {v0} – {v1}": "相較於 {v0} 至 {v1}",
   "Comparison unavailable": "無法提供期間比較",
   "Outside source coverage": "比較期間超出來源覆蓋範圍。",
   "Sparse source tail": "所選期間涉及來源稀疏尾端，不呈現為營運成長或衰退。",
-  "No positive comparison baseline": "前期沒有正值的交易總額基準。",
+  "No positive comparison baseline": "比較期間商品交易總額沒有正值",
   "Merchant concentration": "商家交易集中度",
   "Top {v0} merchants": "前 {v0} 位商家",
   "{v0} of scoped GMV": "占範圍內商品交易總額的 {v0}",
@@ -1028,4 +1043,21 @@ export const zhTW: Record<MessageKey, string> = {
   ")": "）",
   "Purchase period · nominal BRL · eligible orders":
     "購買期間 · 名目 BRL · 有效訂單",
+  "Customer count": "顧客數",
+  "Retention month {v0}": "第 {v0} 月",
+  "Purchase day · nominal BRL · eligible orders": "購買日期 · BRL · 有效訂單",
+  "Purchase week (Monday–Sunday) · nominal BRL · eligible orders":
+    "購買週（週一至週日）· BRL · 有效訂單",
+  "Partial selected week": "所選週僅涵蓋部分日期",
+  "Full selected week": "完整選取週",
+  "Limited source coverage": "來源資料涵蓋有限",
+  "Built by Mingyu Wang": "Mingyu Wang 製作",
+  "Olist ecommerce dataset": "Olist 電商資料集",
+  "About MerchantIQ": "關於 MerchantIQ",
+  "MerchantIQ is an independent project by Mingyu Wang.":
+    "MerchantIQ 是 Mingyu Wang 獨立開發的專案。",
+  "Illustrative rules support monitoring; they do not predict merchant outcomes. Missing observations reduce assessment coverage.":
+    "這些示範規則用於監控，並非商家結果預測；觀測資料不足會限制可評估的範圍。",
+  "Purchase history ends on 17 October 2018. September–October 2018 has limited coverage.":
+    "交易紀錄截至 2018 年 10 月 17 日；2018 年 9–10 月資料涵蓋有限。",
 };

@@ -2,7 +2,10 @@ import { useSyncExternalStore } from "react";
 import { enGB, zhTW, type MessageKey } from "./messages";
 export type Locale = "en-GB" | "zh-TW";
 const reverseMessages = new Map<string, MessageKey>(
-  Object.entries(zhTW).map(([key, value]) => [value, key as MessageKey]),
+  [...Object.entries(enGB), ...Object.entries(zhTW)].map(([key, value]) => [
+    value,
+    key as MessageKey,
+  ]),
 );
 const listeners = new Set<() => void>();
 let locale: Locale = "en-GB";

@@ -234,15 +234,17 @@ export function Shell({
         </main>
         <footer>
           <span>
-            {tr(
-              "MerchantIQ is an independent historical ecommerce portfolio by Mingyu Wang. No affiliation with Uber, Uber Eats or Olist.",
-            )}
-          </span>
-          <span>
+            <a href="https://m1n9yu2002.github.io/">
+              {tr("Built by Mingyu Wang")}
+            </a>
+            {" · "}
             <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">
-              {tr("Olist source")}{" "}
-            </a>{" "}
-            {tr("· CC BY-NC-SA 4.0 · BRL")}{" "}
+              {tr("Olist ecommerce dataset")}
+            </a>
+            {" · "}
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+              CC BY-NC-SA 4.0
+            </a>
           </span>
         </footer>
       </div>

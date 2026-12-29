@@ -121,7 +121,7 @@ test("adaptive aggregation, single observation and insights match real API value
       );
     } else
       await expect(
-        page.getByText("A single observation is a summary, not a trend.", {
+        page.getByText("One period selected.", {
           exact: true,
         }),
       ).toBeVisible();
@@ -258,7 +258,7 @@ test("Chinese empty, error, recovery and reduced-motion drawer", async ({
   await page.goto("/?start=2020-01-01&end=2020-01-31");
   await ready(page);
   await expect(
-    page.getByText("沒有符合篩選條件的資料。", { exact: true }),
+    page.getByText("此篩選條件沒有結果。", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "開啟導覽" }).click();
   const nav = page.getByRole("dialog", { name: "導覽選單" });

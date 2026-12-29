@@ -1,119 +1,129 @@
 # MerchantIQ
 
-**Merchant Intelligence & Analytics · 商家智慧分析平台**
+**Merchant Intelligence & Analytics**
 
-Phase 2.1 adds a distinct MerchantIQ identity, English/Traditional Chinese, adaptive real-data temporal aggregation, evidence-backed Key Insights and refined interactions. The physical project path and infrastructure identifiers remain unchanged.
+MerchantIQ is an end-to-end analytics platform I am building to explore how ecommerce marketplaces perform across merchants, customers and operational outcomes.
 
-- [Phase 2.1 design system](docs/phase2.1-design-system.md)
-- [Interaction system](docs/phase2.1-interaction-system.md)
-- [Internationalisation](docs/phase2.1-internationalisation.md)
-- [Phase 2.1 verification](docs/phase2.1-verification.md)
-- [MerchantIQ screenshots and recordings](docs/screenshots/phase2.1/README.md)
+It combines a PostgreSQL analytical warehouse with a Python API and an interactive React workspace, using the Olist Brazilian ecommerce dataset. **Phase 2.1 is complete; the project remains in active development.** The current milestone is prepared as **v0.2.1**.
 
-With the production app running, use `node scripts/capture-phase21.mjs` to regenerate the representative Phase 2.1 PNGs, silent WebM recordings, capture manifest and local frame-timing sample. This script preserves earlier screenshot directories.
+![MerchantIQ executive overview](docs/images/overview.webp)
 
+## Project overview
 
-A functional analytics engineering portfolio for the Uber Eats Analytics Engineer, Data Products role. Real Olist marketplace transactions power executive KPIs, merchant rankings and growth, customer retention, fulfilment analysis, explainable risk rules and quality monitoring. This is a historical ecommerce case study, not Uber Eats or restaurant data.
+Marketplace performance spans several connected questions: which merchants drive GMV, whether customers return, where deliveries fall behind and whether the underlying data is reliable. I built MerchantIQ to explore these questions through the full analytical workflow, from source ingestion and warehouse modelling to metric definitions and an interactive product.
 
-## Phase 2 product design
+Users can move from overall performance to merchant contributions and complete order baskets, inspect retention cohorts and operational outcomes, and check the evidence behind quality checks and monitoring rules. The application runs locally; a public application deployment is planned separately.
 
-The local product now includes a floating collapsible glass sidebar, mobile navigation drawer, light/dark/system appearance, interactive real-data charts, searchable merchant performance, dedicated merchant detail, explainable monitoring evidence and an accessible order drawer. Numerical KPI contracts and the original warehouse/ingestion remain unchanged.
+## Current capabilities
 
-- [Design system and reference audit](docs/phase2-design-system.md)
-- [Frontend architecture and additive API notes](docs/frontend-architecture.md)
-- [Phase 2 verification](docs/phase2-verification.md)
-- [Phase 2 screenshots](docs/screenshots/phase2/README.md) · [Original MVP screenshots](docs/screenshots/README.md)
+- Executive performance monitoring and merchant rankings, growth and drill-downs.
+- Customer cohorts, retention and repeat purchases.
+- Fulfilment, cancellations, delivery delays and customer reviews.
+- Explainable merchant risk indicators with thresholds and sample sizes.
+- Data quality monitoring, reconciliation and ingestion history.
+- Interactive daily, weekly and monthly aggregation with exact data tables.
+- English and Traditional Chinese, responsive desktop/mobile layouts, and light/dark/system appearance.
 
-Run `node scripts/capture-phase2.mjs` with the production app running to regenerate only the Phase 2 screenshots. Runtime dependencies are locked; no raw data or credentials enter Git.
+## Architecture
 
-## Local preview
+```mermaid
+flowchart LR
+    O[Olist source CSVs] --> P[Python / Polars ingestion]
+    P --> R[PostgreSQL raw schema]
+    R --> W[SQL analytical warehouse]
+    W --> A[FastAPI read-only API]
+    A --> U[React / TypeScript workspace]
+    P --> Q[Publication gates and run history]
+```
 
-- UI: http://localhost:5173
-- API and interactive contracts: http://localhost:8000/api/docs
-- Health: http://localhost:8000/api/health
+Facts have explicit order, item and merchant-order grains. Payments and reviews are reduced to order grain before joining, preventing one-to-many aggregation inflation. Ingestion publishes atomically after validation; failed rebuilds retain the last successful warehouse. [Architecture and ERD](docs/architecture.md) · [Data dictionary](docs/data-dictionary.md) · [KPI definitions](docs/kpis.md).
 
-## Reproduce with Docker Compose
+## Dataset
 
-Prerequisites: Git, Python 3.12+, Node 24+ for browser tests, Docker Desktop with Compose v2. Run commands from the project root. On this Mac the safe root is `<local-project-root>`. All data and build output stay local. No external publication is needed.
+| Measure | Verified value |
+|---|---:|
+| Original source CSV files | 9 |
+| Historical source orders | 99,441 |
+| Source order items | 112,650 |
+| Eligible orders | 98,199 |
+| Active merchants with eligible contributions | 3,053 |
+| Eligible merchandise GMV | BRL 13,494,400.74 |
+
+Purchase records span **4 September 2016–17 October 2018**, with limited coverage in September–October 2018. Eligible orders contain items and are neither cancelled nor unavailable. GMV excludes freight; it is booked merchandise value rather than net revenue.
+
+The [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Download it from the original source; raw transactions and database files are excluded from this repository. [Provenance](docs/provenance.md) records exact counts, hashes, missing values and limitations. The dataset licence is separate from the source-code licence; see [licensing](docs/licensing.md).
+
+## Getting started
+
+Requirements: Docker with Compose v2, Python 3.12+ for download/tests, Node.js 24+ for frontend development/browser tests, and Git. Run these commands from the repository root with Docker running.
 
 ```sh
-# On this Mac, before writing:
-~/.local/bin/codex-local check "$PWD"
-
-# Generate a local credential once. Do not overwrite an existing .env.
-python3 -c 'import pathlib,secrets; p=pathlib.Path(".env"); p.exists() or p.write_text("POSTGRES_PASSWORD="+secrets.token_hex(20)+"\n")'
-
-# Official Olist public download; credentials are not needed for the tested endpoint.
+# Fetch the original nine CSVs into data/raw/.
 python3 scripts/download.py
 
+# Create a random local password. This preserves any existing .env.
+python3 -c 'import pathlib,secrets; p=pathlib.Path(".env"); p.exists() or p.write_text("POSTGRES_PASSWORD="+secrets.token_hex(20)+"\n")'
+
+# Build images, load the real source and start the application.
+docker compose build api web
 docker compose up -d db
 docker compose --profile tools run --rm pipeline
-docker compose up -d --build --force-recreate api web
+docker compose up -d --force-recreate api web
 ```
 
-If the default Docker context cannot reach the engine on this Mac, prefix each command with `docker --context desktop-linux` instead of `docker`. Docker Desktop must be running. Wait for the DB to be healthy; the one-off pipeline depends on that check. If the official endpoint ever requires authentication, sign in to [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), download the original archive, and extract its nine CSVs directly into `data/raw/`. Keep any Kaggle credentials outside this repository. There is no substitute dataset or generated-data mode.
+If Kaggle requires authentication, download the archive from the linked dataset page and extract its nine CSVs directly into `data/raw/`. Keep Kaggle credentials outside the repository. `.env.example` documents the required local variable; do not use its placeholder as a password.
 
-Refresh after replacing the source CSVs:
+Open the local workspace at **http://localhost:5173** and API documentation at **http://localhost:8000/api/docs**. PostgreSQL binds to loopback on port 55432. These are local development addresses, not public demo links.
 
-```sh
-docker compose --profile tools run --rm pipeline
-```
+To refresh the warehouse, rerun the pipeline command. `docker compose stop` stops services while retaining data. Avoid `docker compose down -v` unless you intend to delete the database volume. Docker Desktop users may need to select their running Docker context first.
 
-Refresh acquires a PostgreSQL advisory lock and atomically replaces `raw` and `warehouse`. A failed rebuild rolls back, preserving the previous models. `ops.runs` retains successful manifests and quality results; `ops.attempts` retains attempt status. API queries may wait briefly for the rebuild lock. A terminated process can leave an attempt marked running. The latest successful data remains visible. `data/manifest.json` is a convenient local evidence export; the database manifest is authoritative.
+### Tests and development
 
-Stop with `docker compose stop`. `docker compose down` retains the named database volume. Do not use `down -v` unless you intend to delete the local database. The archive and source CSVs remain under ignored `data/`.
-
-## Native Python / React development
-
-Keep only the database service in Docker. Stop container `api` and `web` before using the same ports for development.
+Tests require the original CSVs and an ingested database; they do not substitute generated transactions.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.lock.txt
 . scripts/env.sh
-.venv/bin/python -m backend.ingest
-.venv/bin/uvicorn backend.app:app --host 127.0.0.1 --port 8000
-# Separate terminal:
-cd frontend
-npm ci
-npm run dev
-```
-
-The UI dev proxy and production nginx both forward `/api/` to FastAPI. `scripts/local.sh` starts the native API with the Mac-local path check. There is no need to modify system environment files. The Docker PostgreSQL volume is stored in Docker Desktop's local VM; it does not depend on an external disk.
-
-## Verify
-
-Integration tests intentionally require the real source CSVs and an ingested PostgreSQL database. They do not silently skip if data is missing and do not fabricate transactions.
-
-```sh
-. scripts/env.sh
 .venv/bin/python -m pytest -q
+
 cd frontend
 npm ci
-npm run build
+npm run build                  # TypeScript checking and Vite production build
 npx playwright install chromium
-npx playwright test
+npx playwright test            # Expects the running app on port 5173
+cd ..
+
+# The rollback test deliberately records a failed attempt; publish again afterwards.
+docker compose --profile tools run --rm pipeline
 ```
 
-Pytest independently recomputes KPIs from CSVs with Polars and exact decimal money, checks all-order totals, merchant scopes, multi-way join inflation, cohorts and repeat purchases, reviews, late deliveries, growth, input validation and failed-load rollback. Browser tests cover filters, reloadable URL state, pagination, merchant/order drill-downs, cohorts, fulfilment, risk explanations, quality evidence, mobile overflow and service errors. Browser tests expect the app at `127.0.0.1:5173`; set `PREVIEW_URL` to use another local port. The rollback test deliberately records a failed attempt; rerun ingestion afterward to leave the latest attempt successful.
+For native development, keep PostgreSQL running, stop the API/web containers to free their ports, then run `.venv/bin/uvicorn backend.app:app --host 127.0.0.1 --port 8000` and `npm run dev` in `frontend/`. Both Vite and production nginx proxy `/api/` to FastAPI.
 
-## Layout and documentation
+## Screenshots
 
-- `backend/ingest.py`: Polars profiling, CSV-to-PostgreSQL COPY, quality gates and publication.
-- `backend/model.sql`: typed dimensions and item, order and merchant-order facts.
-- `backend/app.py`: parameterised, read-only analytical APIs with validated filters.
-- `backend/metrics.py`: explainable risk policy, independent of presentation.
-- `frontend/src/api.ts`: typed API contracts and cancellable requests.
-- `frontend/src/components.tsx`: shared presentation components; `pages/`: modular feature views.
-- `frontend/src/styles.css`: central styling tokens and responsive layout.
-- [Architecture and ERD](docs/architecture.md)
-- [Data dictionary](docs/data-dictionary.md)
-- [KPI contracts and filter semantics](docs/kpis.md)
-- [Provenance, licensing and actual source counts](docs/provenance.md)
-- [Verification report and limitations](docs/verification.md)
+Selected views from the real Phase 2.1 production build; only lossless image compression has been applied.
 
-## Operating scope
+| Merchant detail | Customer retention |
+|---|---|
+| ![Merchant detail](docs/images/merchant-detail.webp) | ![Customer retention heatmap](docs/images/retention.webp) |
 
-The project is a production-oriented local MVP: decimal measures, enforced model grains, bounded pagination, parameterised queries, transactional publication, durable quality evidence, pinned application dependencies and a production frontend build. It is not configured for public internet exposure: authentication, tenant authorisation, TLS, a least-privilege API database role, remote backup, orchestration, alert delivery, incremental processing and CI deployment are future work. Services bind to loopback; no remote service or GitHub publication is performed. Do not expose the ports publicly without those controls.
+[Data quality](docs/images/data-quality.webp) · [Dark appearance](docs/images/dark.webp) · [Traditional Chinese tablet view](docs/images/bilingual.webp) · [Mobile interface](docs/images/mobile.webp) · [Full screenshot documentation](docs/screenshots/phase2.1/README.md).
 
-Data and derived dataset material are governed by Olist's CC BY-NC-SA 4.0 licence. Use this portfolio noncommercially, attribute Olist and preserve the licence for shared data derivatives. No raw dataset or credentials are committed. There is no refund ledger, merchant name, restaurant identity, margin, commission, campaign exposure or causal attribution in this dataset. See the KPI and provenance documents before interpreting results.
+## Development progress
+
+Completed:
+
+- Phase 1 — Data Engineering & Analytical Foundations.
+- Phase 2 — Product Design & Interactive Workspace.
+- Phase 2.1 — MerchantIQ Branding, Internationalisation & Interactive Analytics.
+
+Next: **Phase 3 — Business Intelligence & Decision Support**.
+
+Areas I am exploring include merchant segmentation, GMV movement decomposition, geographic and category-level analytics, richer drill-down workflows, AI-assisted analytical exploration and public application deployment. These are planned directions, not current capabilities.
+
+[Verification](docs/phase2.2-verification.md) · [Release notes](docs/releases/v0.2.1.md) · [Design system](docs/phase2.1-design-system.md) · [Frontend architecture](docs/frontend-architecture.md).
+
+## Author
+
+**Mingyu Wang** · [Personal website](https://m1n9yu2002.github.io/) · [GitHub](https://github.com/M1n9yu2002).

@@ -1,6 +1,6 @@
 # MerchantIQ
 
-Work only from `<local-project-root>` on this Mac. Run `~/.local/bin/codex-local check "$PWD"` before writing. Keep projects, datasets, caches, virtual environments and build output outside synced directories. Do not publish, push, or send material externally without explicit approval. Never commit data/raw, the dataset archive, .env or credentials. Do not replace real transactions with generated examples.
+Work from the verified local checkout of this repository. Run `~/.local/bin/codex-local check "$PWD"` before writing. Keep projects, datasets, caches, virtual environments and build output outside synced directories. Do not publish, push, or send material externally without explicit approval. Never commit data/raw, the dataset archive, .env or credentials. Do not replace real transactions with generated examples.
 
 Data contracts live in `docs/kpis.md` and `docs/data-dictionary.md`. Preserve order, item and merchant-order grains. Aggregate payments and reviews before joins. Keep monetary reconciliation exact and missing outcomes explicit. Keep KPI and risk logic in the backend; the UI renders typed API results. Document any metric-contract change.
 

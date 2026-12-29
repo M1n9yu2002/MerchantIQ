@@ -46,7 +46,7 @@ test("real overview, filters, URL state, and empty results", async ({
   await page.getByLabel("End (inclusive)").fill("2020-01-31");
   await page.getByLabel("Purchase / cohort start").fill("2020-01-01");
   await page.getByRole("button", { name: "Apply filters" }).click();
-  await expect(page.getByText("No records match these filters.")).toBeVisible();
+  await expect(page.getByText("No results for this selection.")).toBeVisible();
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await expect(page.getByLabel("Merchant state", { exact: true })).toHaveValue(
     "",
@@ -109,7 +109,7 @@ test("cohorts, fulfilment, explainable risk and quality evidence", async ({
   await expect(page.locator(".signals").first()).toBeVisible();
   await page.getByText("Rule definitions", { exact: true }).click();
   await expect(
-    page.getByText(/Small samples may trigger no rules/),
+    page.getByText(/minimum samples above/),
   ).toBeVisible();
   await page.getByRole("button", { name: "Data quality", exact: true }).click();
   await expect(
@@ -152,5 +152,5 @@ test("responsive layout and service error state", async ({ page }) => {
   // Change URL parameters to trigger a fresh request.
   await page.getByLabel("Order status").selectOption("delivered");
   await page.getByRole("button", { name: "Apply filters" }).click();
-  await expect(page.getByRole("alert")).toContainText("Unable to load data");
+  await expect(page.getByRole("alert")).toContainText("Couldn’t load the data");
 });

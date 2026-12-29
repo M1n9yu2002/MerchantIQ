@@ -272,7 +272,7 @@ test("risk aggregation, evidence, cohort interaction and global quality scope", 
       })
       .locator("strong"),
   ).toHaveText(new Intl.NumberFormat("en-GB").format(api.monitoring.assessed));
-  await page.getByText("Inspect evidence", { exact: true }).first().click();
+  await page.getByText("View rule details", { exact: true }).first().click();
   await expect(
     page.getByRole("table", { name: "Merchant rule evidence" }).first(),
   ).toBeVisible();
@@ -329,7 +329,7 @@ test("pending filters never show stale metrics and API errors support retry", as
   await page
     .getByRole("button", { name: "Apply filters", exact: true })
     .click();
-  await expect(page.getByRole("alert")).toContainText("Unable to load data");
+  await expect(page.getByRole("alert")).toContainText("Couldn’t load the data");
   await page.unroute("**/api/overview?**");
   await page.getByRole("button", { name: "Try again", exact: true }).click();
   await ready(page);
