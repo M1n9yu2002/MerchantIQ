@@ -11,6 +11,7 @@ import {
   navigationFeedback,
   controlFeedback,
 } from "./navigation-motion";
+import { NavigationGroup } from "./NavigationGroup";
 import { tr } from "./i18n";
 import {
   useEffect,
@@ -63,6 +64,39 @@ export function Shell({
     "mip-sidebar-collapsed",
     false,
   );
+  const [closedGroups, setClosedGroups] = usePreference<string>(
+    "mqi-closed-nav-groups",
+    "",
+  );
+  const closed =
+    typeof closedGroups === "string" ? closedGroups.split(",") : [];
+  const activeId = view === "merchant" ? "merchants" : view;
+  const activeGroup =
+    activeId === "overview"
+      ? "Workspace"
+      : ["merchants", "cohorts", "fulfilment"].includes(activeId)
+        ? "Analytics"
+        : ["risk", "quality"].includes(activeId)
+          ? "Monitoring"
+          : "Resources";
+  useEffect(() => {
+    setClosedGroups((previous) =>
+      typeof previous === "string"
+        ? previous
+            .split(",")
+            .filter((x) => x !== activeGroup)
+            .join(",")
+        : "",
+    );
+  }, [activeGroup, view, setClosedGroups]);
+  const toggleGroup = (label: string) =>
+    setClosedGroups((previous) => {
+      const values =
+        typeof previous === "string" ? previous.split(",").filter(Boolean) : [];
+      return values.includes(label)
+        ? values.filter((x) => x !== label).join(",")
+        : [...values, label].join(",");
+    });
   const [appearance, setAppearance] = useAppearance();
   const [mobile, setMobile] = useState(false);
   const reduced = useReducedMotion();
@@ -151,14 +185,19 @@ export function Shell({
           </motion.button>
         )}
       </div>
-      <div className="sidebar-section-label">{tr("Workspace")} </div>
       <motion.nav
         layout="position"
         transition={transitionFor(reduced, "sidebar")}
         aria-label={tr("Main navigation")}
         onKeyDown={(e) => {
           if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
-          const buttons = [...e.currentTarget.querySelectorAll("button")];
+          const buttons = [
+            ...e.currentTarget.querySelectorAll<HTMLButtonElement>(
+              "button[data-tooltip]",
+            ),
+          ].filter(
+            (b) => !b.closest("[inert]") && b.getClientRects().length > 0,
+          );
           const i = buttons.indexOf(
             document.activeElement as HTMLButtonElement,
           );
@@ -173,100 +212,128 @@ export function Shell({
           ]?.focus();
         }}
       >
-        {destinations.map(({ id, label, icon: Icon }) => (
-          <motion.button
-            {...gestures}
-            transition={transitionFor(reduced, "micro")}
-            style={{ backgroundColor: "transparent" }}
-            key={id}
-            aria-label={tr(label)}
-            aria-current={
-              view === id || (view === "merchant" && id === "merchants")
-                ? "page"
+        {["Workspace", "Analytics", "Monitoring"].map((label, index) => (
+          <NavigationGroup
+            key={label}
+            label={label}
+            compact={collapsed && !isMobile}
+            open={!closed.includes(label)}
+            onToggle={() => toggleGroup(label)}
+            activeLabel={
+              activeGroup === label
+                ? destinations.find((d) => d.id === activeId)?.label
                 : undefined
             }
-            onClick={() => navigate(id)}
-            data-tooltip={tr(label)}
           >
-            {hoverLayer}
-            {(view === id || (view === "merchant" && id === "merchants")) &&
-              indicator}
-            <Icon
-              size={19}
-              strokeWidth={1.7}
-              aria-hidden="true"
-              variants={iconVariants}
-              transition={transitionFor(reduced, "micro")}
-            />
-            {text(tr(label), isMobile)}
-            <span className="nav-tooltip" aria-hidden="true">
-              {tr(label)}
-            </span>
-          </motion.button>
+            {destinations
+              .slice(
+                index === 0 ? 0 : index === 1 ? 1 : 4,
+                index === 0 ? 1 : index === 1 ? 4 : 6,
+              )
+              .map(({ id, label, icon: Icon }) => (
+                <motion.button
+                  {...gestures}
+                  transition={transitionFor(reduced, "micro")}
+                  style={{ backgroundColor: "transparent" }}
+                  key={id}
+                  aria-label={tr(label)}
+                  aria-current={
+                    view === id || (view === "merchant" && id === "merchants")
+                      ? "page"
+                      : undefined
+                  }
+                  onClick={() => navigate(id)}
+                  data-tooltip={tr(label)}
+                >
+                  {hoverLayer}
+                  {(view === id ||
+                    (view === "merchant" && id === "merchants")) &&
+                    indicator}
+                  <Icon
+                    size={19}
+                    strokeWidth={1.7}
+                    aria-hidden="true"
+                    variants={iconVariants}
+                    transition={transitionFor(reduced, "micro")}
+                  />
+                  {text(tr(label), isMobile)}
+                  <span className="nav-tooltip" aria-hidden="true">
+                    {tr(label)}
+                  </span>
+                </motion.button>
+              ))}
+          </NavigationGroup>
         ))}
       </motion.nav>
       <div className="sidebar-bottom">
-        <div className="sidebar-section-label">{tr("Resources")} </div>
         <motion.nav
           layout="position"
           transition={transitionFor(reduced, "sidebar")}
           aria-label={tr("Resources")}
         >
-          <motion.button
-            {...gestures}
-            transition={transitionFor(reduced, "micro")}
-            style={{ backgroundColor: "transparent" }}
-            aria-label={tr("Methodology")}
-            onClick={() => navigate("methodology")}
-            aria-current={view === "methodology" ? "page" : undefined}
-            data-tooltip={tr("Methodology")}
+          <NavigationGroup
+            label="Resources"
+            compact={collapsed && !isMobile}
+            open={!closed.includes("Resources")}
+            onToggle={() => toggleGroup("Resources")}
+            activeLabel={view === "methodology" ? "Methodology" : undefined}
           >
-            {hoverLayer}
-            {view === "methodology" && indicator}
-            <BookOpen size={18} aria-hidden="true" />
-            {text(<>{tr("Methodology")} </>, isMobile, 42)}
-            <span className="nav-tooltip" aria-hidden="true">
-              {tr("Methodology")}{" "}
-            </span>
-          </motion.button>
-          <motion.a
-            {...gestures}
-            transition={transitionFor(reduced, "micro")}
-            style={{ backgroundColor: "transparent" }}
-            href="/api/docs"
-            target="_blank"
-            rel="noreferrer"
-            aria-label={tr("API documentation (opens in new tab)")}
-          >
-            {hoverLayer}
-            <Code2 size={18} aria-hidden="true" />
-            {text(
-              <>
-                {tr("API docs")} <ArrowUpRight size={13} />
-              </>,
-              isMobile,
-              42,
-            )}
-            <span className="nav-tooltip" aria-hidden="true">
-              {tr("API documentation")}{" "}
-            </span>
-          </motion.a>
-          <motion.a
-            {...gestures}
-            transition={transitionFor(reduced, "micro")}
-            style={{ backgroundColor: "transparent" }}
-            href="https://m1n9yu2002.github.io/zh/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label={tr("Mingyu Wang portfolio (opens in new tab)")}
-          >
-            {hoverLayer}
-            <ArrowUpRight size={18} aria-hidden="true" />
-            {text(<>{tr("Mingyu Wang")} </>, isMobile, 42)}
-            <span className="nav-tooltip" aria-hidden="true">
-              {tr("Personal portfolio")}{" "}
-            </span>
-          </motion.a>
+            <motion.button
+              {...gestures}
+              transition={transitionFor(reduced, "micro")}
+              style={{ backgroundColor: "transparent" }}
+              aria-label={tr("Methodology")}
+              onClick={() => navigate("methodology")}
+              aria-current={view === "methodology" ? "page" : undefined}
+              data-tooltip={tr("Methodology")}
+            >
+              {hoverLayer}
+              {view === "methodology" && indicator}
+              <BookOpen size={18} aria-hidden="true" />
+              {text(<>{tr("Methodology")} </>, isMobile, 42)}
+              <span className="nav-tooltip" aria-hidden="true">
+                {tr("Methodology")}{" "}
+              </span>
+            </motion.button>
+            <motion.a
+              {...gestures}
+              transition={transitionFor(reduced, "micro")}
+              style={{ backgroundColor: "transparent" }}
+              href="/api/docs"
+              target="_blank"
+              rel="noreferrer"
+              aria-label={tr("API documentation (opens in new tab)")}
+            >
+              {hoverLayer}
+              <Code2 size={18} aria-hidden="true" />
+              {text(
+                <>
+                  {tr("API docs")} <ArrowUpRight size={13} />
+                </>,
+                isMobile,
+                42,
+              )}
+              <span className="nav-tooltip" aria-hidden="true">
+                {tr("API documentation")}{" "}
+              </span>
+            </motion.a>
+            <motion.a
+              {...gestures}
+              transition={transitionFor(reduced, "micro")}
+              style={{ backgroundColor: "transparent" }}
+              href="https://m1n9yu2002.github.io/zh/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label={tr("Mingyu Wang portfolio (opens in new tab)")}
+            >
+              {hoverLayer}
+              <ArrowUpRight size={18} aria-hidden="true" />
+              {text(<>{tr("Mingyu Wang")} </>, isMobile, 42)}
+              <span className="nav-tooltip" aria-hidden="true">
+                {tr("Personal portfolio")}{" "}
+              </span>
+            </motion.a>
+          </NavigationGroup>
         </motion.nav>
         <LanguageControl />
         <AppearanceControl value={appearance} onChange={setAppearance} />

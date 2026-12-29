@@ -28,6 +28,7 @@ export const navigationMotion = {
     mass: 0.8,
   } satisfies Transition,
   sidebar: { type: "tween", duration: 0.26, ease } satisfies Transition,
+  group: { type: "tween", duration: 0.2, ease } satisfies Transition,
   menu: { type: "tween", duration: 0.16, ease } satisfies Transition,
   drawer: { type: "tween", duration: 0.3, ease } satisfies Transition,
   micro: { type: "tween", duration: 0.12, ease } satisfies Transition,

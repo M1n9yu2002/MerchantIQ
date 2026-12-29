@@ -2320,3 +2320,71 @@ dialog.is-closing[open]::backdrop {
 .mobile-nav-drawer[data-motion-drawer]::backdrop {
   opacity: var(--nav-overlay-opacity, 1);
 }
+
+/* Navigation disclosures retain the original shell widths and leaf geometry. */
+.sidebar > nav {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: clip;
+}
+.nav-group {
+  flex: none;
+}
+.nav-group + .nav-group {
+  margin-top: 8px;
+}
+.nav-group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nav-group-panel {
+  overflow: hidden;
+}
+.nav-group-panel[inert] [data-active-indicator] {
+  visibility: hidden;
+}
+.sidebar nav .nav-group-toggle,
+.mobile-nav-drawer nav .nav-group-toggle {
+  min-height: 28px;
+  padding: 5px 12px;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  border-radius: 8px;
+}
+.nav-group-toggle > span:last-child {
+  margin-left: auto;
+  display: flex;
+}
+.nav-group-current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+[data-active-group] > .nav-group-toggle {
+  color: var(--accent-strong);
+}
+.sidebar-collapsed .sidebar .nav-group,
+.sidebar-collapsed .sidebar .nav-group-items {
+  display: contents;
+}
+@media (min-width: 961px) and (max-height: 850px) {
+  .sidebar nav .nav-group-toggle {
+    min-height: 24px;
+    padding-block: 3px;
+  }
+  .sidebar .nav-group + .nav-group {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 960px) {
+  .mobile-nav-drawer nav .nav-group-toggle {
+    min-height: 44px;
+  }
+}
+
+
+.sidebar-collapsed .sidebar > nav { overflow: visible; }

@@ -1,4 +1,6 @@
 export const enGB = {
+  Analytics: "Analytics",
+  Monitoring: "Monitoring",
   "Partial source week": "Partial source week",
   " · incomplete evidence": " · incomplete coverage",
   "(equal day span, not seasonally adjusted). A dash means no positive prior GMV baseline.":
@@ -542,6 +544,8 @@ export const enGB = {
 } as const;
 export type MessageKey = keyof typeof enGB;
 export const zhTW: Record<MessageKey, string> = {
+  Analytics: "分析",
+  Monitoring: "監控",
   "Partial source week": "來源資料僅涵蓋部分週期",
   " · incomplete evidence": " · 資料涵蓋不足",
   "(equal day span, not seasonally adjusted). A dash means no positive prior GMV baseline.":
