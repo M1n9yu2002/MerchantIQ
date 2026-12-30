@@ -2,7 +2,7 @@
 import {chromium,expect} from '../frontend/node_modules/@playwright/test/index.mjs';
 import fs from 'node:fs/promises';
 const base=process.env.PORTFOLIO_URL||'http://127.0.0.1:4173';
-const output='data/phase2.2';await fs.mkdir(output,{recursive:true});
+const output=process.env.PORTFOLIO_EVIDENCE_DIR||'data/phase2.2';await fs.mkdir(output,{recursive:true});
 const browser=await chromium.launch();const errors=[];const results=[];
 try{
  for(const width of [1440,390,320]) for(const zh of [false,true]){
@@ -11,6 +11,7 @@ try{
   const home=zh?'/zh/':'/';await page.goto(base+home);await page.waitForLoadState('networkidle');
   const card=page.locator('#merchantiq');await card.scrollIntoViewIfNeeded();await expect(card).toContainText('Merchant Intelligence & Analytics');
   await expect(card).toContainText(zh?'獨立專案':'Independent project');await expect(card).toContainText(zh?'持續開發中':'In active development');
+  await expect(card.locator('a[href="https://merchantiq-two.vercel.app"]')).toHaveCount(1);
   await expect(card.locator('img')).toHaveJSProperty('naturalWidth',1440);
   await expect(card.locator('a[href="https://github.com/M1n9yu2002/MerchantIQ"]')).toBeVisible();
   await expect(card.locator('a[href*="localhost"],a[href*="127.0.0.1"]')).toHaveCount(0);
@@ -18,7 +19,10 @@ try{
   await card.getByRole('link',{name:zh?'查看專案: MerchantIQ':'View project: MerchantIQ',exact:true}).click();
   await page.waitForLoadState('networkidle');await expect(page.getByRole('heading',{name:'MerchantIQ',exact:true})).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang',zh?'zh-Hant':'en');
-  await expect(page.locator('#development')).toContainText(zh?'Phase 2.1 已完成':'Phase 2.1 completed');
+  await expect(page.locator('#development')).toContainText('Phase 2.1');
+  await expect(page.locator('#development')).toContainText('Phase 2.2');
+  await expect(page.locator('#development')).toContainText(zh?'進行中':'In progress');
+  await expect(page.locator('main a[href="https://merchantiq-two.vercel.app"]')).toHaveCount(2);
   await expect(page.locator('#development')).toContainText(zh?'Phase 3 — 商業智慧與決策支援':'Phase 3 — Business Intelligence & Decision Support');
   await expect(page.locator('#engineering')).toContainText('BRL 13,494,400.74');
   await expect(page.locator('main a[href*="localhost"],main a[href*="127.0.0.1"]')).toHaveCount(0);

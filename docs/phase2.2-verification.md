@@ -53,11 +53,11 @@ Local review: http://localhost:5173 and http://127.0.0.1:4173/merchantiq.html. T
 
 ## Public demonstration candidate
 
-The independently tested public demo is https://merchantiq-two.vercel.app. The deployed application code is `359633f402da0ce529ec9467b0143a6474b0b9c3`; deployment `dpl_7PrzBRydHTXf2Kn8oFkZd7m7zuxS`. The latest published release remains v0.2.1. **v0.2.2 is not published while automatic release deployment remains blocked by the Vercel GitHub Login Connection prerequisite.**
+The independently tested public demo is https://merchantiq-two.vercel.app. The current deployment is `04eefcf07165167d0c79f178b3131b8eaf5ca387`, deployment `dpl_DWEFq2EgAWsP61AS9ueXQ6nTpL4T`. It contains the same application code as the first verified `359633f` candidate, with subsequent documentation updates. The latest published release remains v0.2.1. **v0.2.2 is not published while automatic release deployment remains blocked by the Vercel GitHub Login Connection prerequisite.**
 
 - Local Pytest: **58 passed**, 19.50 seconds; the upstream Starlette/AnyIO warning remains.
 - Full local Playwright: **50 passed**, 2.5 minutes; TypeScript and production build passed.
-- Exact-commit GitHub CI: [successful run](https://github.com/M1n9yu2002/MerchantIQ/actions/runs/52684646455), including real ingestion, backend/browser tests, Vercel configuration and restricted-role Docker checks.
+- Exact-commit GitHub CI: [successful run](https://github.com/M1n9yu2002/MerchantIQ/actions/runs/52684646455), including real ingestion, backend/browser tests, Vercel configuration and restricted-role Docker checks. The subsequent documentation commit also passed [exact-commit CI](https://github.com/M1n9yu2002/MerchantIQ/actions/runs/52688217074).
 - Docker API/web rebuilt and force-recreated successfully; all five local snapshots match the original Phase 2.1 JSON.
 - Public candidate: **11 existing browser tests passed** in a fresh unauthenticated session, covering real data, filters, merchant/order detail, cohorts, operations, quality, bilingual preferences, keyboard control, Motion and reduced motion. One earlier run had two navigation failures caused by `ERR_NETWORK_CHANGED` / `ERR_INTERNET_DISCONNECTED`; the complete rerun passed in 1.2 minutes. No application change was made to suppress those failures.
 - All five public candidate snapshots exactly match the original Phase 2.1 files, including GMV 13,494,400.74, 98,199 eligible orders, 3,053 active merchants and 99,441 source orders.
@@ -82,3 +82,16 @@ Platform samples reported **200–208 MB peak function memory** and **19–89 ms
 ### Remaining release gate
 
 The public demo works independently of the pending Git provider connection. Vercel rejected repository linking because the signed-in account has no GitHub Login Connection. No main-branch auto-deployment has been enabled. The gated release workflow and dedicated production branch are prepared, but end-to-end automatic deployment is not represented as verified. The owner must connect the intended GitHub account/repository before that final verification and v0.2.2 publication.
+
+
+### Final publication and recovery checks
+
+The final fixed public URL was checked in fourteen fresh-browser page/viewport scenarios: seven analytical/reference workspaces at 1440px in English/light and 390px in Traditional Chinese/dark. They had no unexpected API/browser errors or horizontal document overflow. The existing sidebar, 240/68px geometry, typography, glass treatment and workspace structure remain unchanged.
+
+The bilingual portfolio integration was published at commit `ae27a030c35bbec96d2fbc0d873ea269a9f2a6e1` through its existing [successful Pages workflow](https://github.com/M1n9yu2002/M1n9yu2002.github.io/actions/runs/52688648880). Six public integration scenarios passed; all seventeen public pages at five widths passed **85 checks**, including images, internal links, anchors and document containment. Live demo links appear in both cards and detail pages. The development timeline accurately keeps Phase 2.2 in progress pending automatic release integration; Phase 3 remains planned.
+
+A staged production build was deliberately failed with exit 42. The live alias still resolved to the previous verified deployment. A later verified candidate was promoted, rolled back with the actual Vercel rollback command, and restored. All five original snapshots matched after rollback and after restoration. The database was not migrated, reimported or rolled back.
+
+Billing inspection reports active **Hobby**, balance due **US$0.00**, no overdue balance, and **overage blocked** on each reported allowance. At that checkpoint, usage was 0.00894 active CPU hours / 4, 0.08230 GB-hours / 360, 263 function invocations / 1,000,000, 634 CDN requests / 1,000,000 and 0.00909 GB transfer / 100. These are provider checkpoint values, not final monthly totals. The latest 100 successful function samples ran in sin1 and peaked at **227 MB**; available active CPU samples reached 120 ms, median 20 ms. The provider's delayed Neon counters reported 1,127 CU-seconds (0.3131 CU-hours) and 461,699 egress bytes. Actual database size remained 367,804,416 bytes.
+
+The updated public history scan covered eighteen commits with no Gitleaks finding. A separate check confirmed that known owner, production-reader and preview-reader credentials are absent from the intended public history and tracked working tree. Local verification logs, source CSVs, provider state and credentials remain ignored. v0.2.1 is retained; [v0.2.2 notes](releases/v0.2.2.md) are explicitly a draft until the remaining provider authorisation is completed.
