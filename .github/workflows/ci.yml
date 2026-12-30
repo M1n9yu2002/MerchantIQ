@@ -18,15 +18,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: '3.12'
+          python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements.lock.txt
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version: "24"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Install test tools
@@ -64,6 +64,34 @@ jobs:
           npm run build --prefix frontend
           cd frontend
           npx playwright test
+      - name: Build and verify the same-origin public image with restricted credentials
+        run: |
+          . scripts/env.sh
+          mkdir -p data/deployment
+          .venv/bin/python - <<'PYCODE'
+          import json,os,pathlib
+          p=pathlib.Path('data/deployment/ci-secrets.json')
+          p.write_text(json.dumps({'owner_url':os.environ['DATABASE_URL']}))
+          p.chmod(0o600)
+          PYCODE
+          .venv/bin/python scripts/provision_reader.py --secrets-file data/deployment/ci-secrets.json
+          .venv/bin/python - <<'PYCODE'
+          import json,pathlib
+          credentials=json.loads(pathlib.Path('data/deployment/ci-secrets.json').read_text())
+          p=pathlib.Path('data/deployment/public.env')
+          p.write_text('DATABASE_URL='+credentials['reader_url']+'\nPUBLIC_ALLOW_LOCAL_DB=1\nPORT=9000\n')
+          p.chmod(0o600)
+          PYCODE
+          docker build -f deploy/Dockerfile -t merchantiq-public:ci .
+          docker run --rm --entrypoint python merchantiq-public:ci -c "import os,pathlib; assert os.getuid()!=0; assert not pathlib.Path('/app/backend/ingest.py').exists()"
+          docker run -d --name merchantiq-public --network host --env-file data/deployment/public.env merchantiq-public:ci
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:9000/healthz; then break; fi
+            sleep 2
+          done
+          .venv/bin/python scripts/verify_public_service.py --base http://127.0.0.1:9000 --reference http://127.0.0.1:8000
       - name: Stop ephemeral CI services
         if: always()
-        run: docker compose down -v
+        run: |
+          docker rm -f merchantiq-public || true
+          docker compose down -v
