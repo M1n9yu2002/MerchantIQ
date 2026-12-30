@@ -1,4 +1,4 @@
-"""Advance the dedicated Render branch only to a published, CI-verified release.
+"""Advance the dedicated Vercel branch only to a published, CI-verified release.
 
 No provider secrets, ETL operations, database migrations or force pushes are used.
 """
@@ -22,4 +22,4 @@ runs = json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/wor
 if not any(r['head_sha']==commit and r['conclusion']=='success' for r in runs['workflow_runs']):
     raise SystemExit('Successful verification CI for the exact release commit is required')
 subprocess.run(['git','push','origin',commit+':refs/heads/production'],check=True)
-print('Approved release promoted to the Render production branch: '+tag)
+print('Approved release promoted to the Vercel production branch: '+tag)

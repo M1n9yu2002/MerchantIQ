@@ -64,6 +64,20 @@ jobs:
           npm run build --prefix frontend
           cd frontend
           npx playwright test
+      - name: Validate the Vercel adapter and static build contract
+        run: |
+          .venv/bin/python - <<'PYCODE'
+          import json, pathlib, tomllib
+          config = json.loads(pathlib.Path('vercel.json').read_text())
+          project = tomllib.loads(pathlib.Path('pyproject.toml').read_text())
+          assert config['regions'] == ['sin1']
+          assert config['git']['deploymentEnabled'] == {'*': False, 'production': True}
+          assert project['tool']['vercel']['entrypoint'] == 'backend.vercel:app'
+          assert project['tool']['vercel']['fastapi']['static'] == {'cdn': True, 'exclude': True}
+          assert pathlib.Path('frontend/dist/index.html').is_file()
+          ignored = pathlib.Path('.vercelignore').read_text().splitlines()
+          assert all(p in ignored for p in ['data/', '.env.*', 'backend/ingest.py', 'backend/model.sql'])
+          PYCODE
       - name: Build and verify the same-origin public image with restricted credentials
         run: |
           . scripts/env.sh
