@@ -7,7 +7,7 @@ Data provider: **Olist**. Dataset: **Brazilian E-Commerce Public Dataset by Olis
 - Retrieval: 2026-12-29 on the local Mac, directly from Kaggle's public endpoint; no authentication or mirror was needed.
 - Licence stated on the source page: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Attribute Olist, use noncommercially, and preserve the required licence for shared data derivatives. Check the original terms before any commercial use. A portfolio does not grant rights to repurpose the data commercially.
 - The endpoint was not version-pinned; the file hashes below identify the exact source used. A future download can differ and should be revalidated.
-- Raw archives, CSVs, operational exports, credentials and build caches are ignored by Git. No dataset was generated. No source transactions were substituted. No external publication occurred.
+- Raw archives, CSVs, operational exports, credentials and build caches are ignored by Git. No dataset was generated. No source transactions were substituted. Source CSVs and archives are not redistributed in Git. The public demonstration uses derived analytical views with Olist attribution.
 
 ## Measured source files
 

@@ -4,7 +4,9 @@
 
 MerchantIQ is an end-to-end analytics platform I am building to explore how ecommerce marketplaces perform across merchants, customers and operational outcomes.
 
-It combines a PostgreSQL analytical warehouse with a Python API and an interactive React workspace, using the Olist Brazilian ecommerce dataset. **Phase 2.1 is complete; the project remains in active development.** The current milestone is prepared as **v0.2.1**.
+It combines a PostgreSQL analytical warehouse with a Python API and an interactive React workspace, using the Olist Brazilian ecommerce dataset. **Phase 2.1 is complete; the project remains in active development.** The latest published milestone is **v0.2.1**; Phase 2.2 public deployment and release integration are being finalised.
+
+[Live demo](https://merchantiq-two.vercel.app) · [Deployment and security](docs/public-deployment.md)
 
 ![MerchantIQ executive overview](docs/images/overview.webp)
 
@@ -12,7 +14,7 @@ It combines a PostgreSQL analytical warehouse with a Python API and an interacti
 
 Marketplace performance spans several connected questions: which merchants drive GMV, whether customers return, where deliveries fall behind and whether the underlying data is reliable. I built MerchantIQ to explore these questions through the full analytical workflow, from source ingestion and warehouse modelling to metric definitions and an interactive product.
 
-Users can move from overall performance to merchant contributions and complete order baskets, inspect retention cohorts and operational outcomes, and check the evidence behind quality checks and monitoring rules. The application runs locally; a public application deployment is planned separately.
+Users can move from overall performance to merchant contributions and complete order baskets, inspect retention cohorts and operational outcomes, and check the evidence behind quality checks and monitoring rules. The workspace is available as a free public demo and through Docker Compose locally.
 
 ## Current capabilities
 
@@ -119,9 +121,11 @@ Completed:
 - Phase 2 — Product Design & Interactive Workspace.
 - Phase 2.1 — MerchantIQ Branding, Internationalisation & Interactive Analytics.
 
+In progress: Phase 2.2 — Public Demonstration & Release Integration. The demo is independently verified; Vercel GitHub authorisation is still required to complete automatic release deployment.
+
 Next: **Phase 3 — Business Intelligence & Decision Support**.
 
-Areas I am exploring include merchant segmentation, GMV movement decomposition, geographic and category-level analytics, richer drill-down workflows, AI-assisted analytical exploration and public application deployment. These are planned directions, not current capabilities.
+Areas I am exploring include merchant segmentation, GMV movement decomposition, geographic and category-level analytics, richer drill-down workflows and AI-assisted analytical exploration. These are planned directions, not current capabilities.
 
 [Editorial audit](docs/editorial-audit.md) · [Motion and refinement evidence](docs/screenshots/refinement/README.md) · [Verification](docs/phase2.2-verification.md) · [Release notes](docs/releases/v0.2.1.md) · [Design system](docs/phase2.1-design-system.md) · [Frontend architecture](docs/frontend-architecture.md).
 

@@ -1,4 +1,6 @@
-# Phase 2.2 verification — v0.2.1
+# Phase 2.2 verification
+
+## Initial portfolio milestone — v0.2.1
 
 Phase 2.1 remains the completed product milestone. Phase 2.2 prepares its public portfolio release with editorial refinement, Motion navigation, persistent disclosures, documentation and CI. No Phase 3 features or public backend deployment are included.
 
@@ -46,4 +48,37 @@ README startup, environment creation/preservation, official dataset placement, C
 
 [Before/after captures](screenshots/refinement/README.md) · [Motion recordings](screenshots/motion-navigation/README.md) · [Portfolio captures](screenshots/portfolio/README.md). Selected Phase 2.1 portfolio/README images are losslessly compressed and byte-checked against their sources. Local scanner logs, test output and baseline JSON remain ignored under `data/`.
 
-Local review: http://localhost:5173 and http://127.0.0.1:4173/merchantiq.html. These are not public demo URLs. A [free-demo proposal](free-demo-assessment.md) is assessed separately and awaits owner approval before any hosting/database creation.
+Local review: http://localhost:5173 and http://127.0.0.1:4173/merchantiq.html. These are not public demo URLs. The initial proposal was subsequently approved; the public-demo checks below supersede that earlier deployment status.
+
+
+## Public demonstration candidate
+
+The independently tested public demo is https://merchantiq-two.vercel.app. The deployed application code is `359633f402da0ce529ec9467b0143a6474b0b9c3`; deployment `dpl_7PrzBRydHTXf2Kn8oFkZd7m7zuxS`. The latest published release remains v0.2.1. **v0.2.2 is not published while automatic release deployment remains blocked by the Vercel GitHub Login Connection prerequisite.**
+
+- Local Pytest: **58 passed**, 19.50 seconds; the upstream Starlette/AnyIO warning remains.
+- Full local Playwright: **50 passed**, 2.5 minutes; TypeScript and production build passed.
+- Exact-commit GitHub CI: [successful run](https://github.com/M1n9yu2002/MerchantIQ/actions/runs/52684646455), including real ingestion, backend/browser tests, Vercel configuration and restricted-role Docker checks.
+- Docker API/web rebuilt and force-recreated successfully; all five local snapshots match the original Phase 2.1 JSON.
+- Public candidate: **11 existing browser tests passed** in a fresh unauthenticated session, covering real data, filters, merchant/order detail, cohorts, operations, quality, bilingual preferences, keyboard control, Motion and reduced motion. One earlier run had two navigation failures caused by `ERR_NETWORK_CHANGED` / `ERR_INTERNET_DISCONNECTED`; the complete rerun passed in 1.2 minutes. No application change was made to suppress those failures.
+- All five public candidate snapshots exactly match the original Phase 2.1 files, including GMV 13,494,400.74, 98,199 eligible orders, 3,053 active merchants and 99,441 source orders.
+- Production and preview reader roles both read 99,441 orders and were denied actual INSERT/DELETE attempts, raw-schema reads, password-catalog reads and schema creation, including after disabling the role's default read-only setting. Public source/dataset paths return 404; HTTP writes return 405.
+- Vercel's included WAF limit was tested with a temporary threshold: the first request succeeded and subsequent requests received provider HTTP 429. The final live configuration was restored and inspected at **180 requests/minute/IP**, with no unpublished draft. The separate process budget is not claimed as globally shared.
+- Frontend source and styles remain identical to the starting `895c04a` commit. Sidebar geometry, visual treatment, Motion, bilingual behaviour and workspace layout are retained.
+
+### Observed performance
+
+Measured requests enter through `sfo1` in this test network; function telemetry and response headers confirm execution in **sin1** beside Neon Singapore. Results are samples, not a global latency guarantee.
+
+A fresh unauthenticated browser measured five warm full-history overview fetches at **2.145, 1.583, 1.556, 1.523 and 1.616 seconds** (median **1.583 seconds**). Fulfilment measured **0.600 seconds**, cohorts **1.899 seconds**. Successful responses were uncached; no KPI/data cache or database pool was added.
+
+On those warm overview requests, TLS database connection establishment was 29–44 ms, transaction setup 4–10 ms, query round trips 994–1,121 ms and total application time 1,055–1,163 ms. The remaining application time covers routing, row conversion, response serialisation and connection closure; it is not presented as an independently isolated serialisation measurement. Separate read-only EXPLAIN ANALYZE measured approximately **842 ms** and **311 ms** for the two overview SQL statements. Existing date, merchant and customer-identity indexes were retained; complete-history aggregation still reads the selected population.
+
+The earlier 9–13-second samples were from the Mac to remote Neon, rather than a colocated deployed API. A later local sample took 6.908 seconds, including 3.026 seconds connecting, 1.095 seconds in setup and 2.014 seconds in query round trips. This differs from the deployed Singapore measurements and does not justify adding a pool whose connections would compete with the five-connection role cap.
+
+Natural idle observation had not yet confirmed suspension, so a separately labelled **controlled Neon suspension** was used. The following overview request returned HTTP 200 in **4.095 seconds**: DNS 0.374 seconds, TCP established by 0.568 seconds, TLS by 0.829 seconds, first byte 4.095 seconds. Its database connection phase, including wake-up, was **625 ms**, query round trips 1,912 ms and total application time 2,574 ms. These components are cumulative where indicated; the 625 ms is not claimed as pure Neon wake-up alone. A separate platform-classified cold function invocation took **1,659 ms**; other observations were hot or prewarmed. Startup privilege audits logged **103–124 ms**. Cold application initialisation and database wake-up are distinct observations.
+
+Platform samples reported **200–208 MB peak function memory** and **19–89 ms active CPU** per invocation. Neon remains 0.25 CU with approximately 350.77 MiB stored. Provider usage counters are delayed, rather than a real-time billing statement. No payment registration, paid plan or automatic paid upgrade was accepted. The selected recurring subscription cost is **US$0**; free quota exhaustion can suspend service.
+
+### Remaining release gate
+
+The public demo works independently of the pending Git provider connection. Vercel rejected repository linking because the signed-in account has no GitHub Login Connection. No main-branch auto-deployment has been enabled. The gated release workflow and dedicated production branch are prepared, but end-to-end automatic deployment is not represented as verified. The owner must connect the intended GitHub account/repository before that final verification and v0.2.2 publication.

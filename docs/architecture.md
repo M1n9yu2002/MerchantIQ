@@ -18,6 +18,8 @@ flowchart LR
     V -.-> U
 ```
 
+The public demo uses the same warehouse and analytical routes: Vercel serves compiled React assets from its CDN and FastAPI from a Python function in Singapore, with a TLS-verified restricted connection to the existing Neon Free database. Preview and production use separate reader roles. Ingestion remains local. The [deployment architecture](public-deployment.md) describes serverless boundaries, rate limits and release promotion; Compose remains the local workflow.
+
 The raw and warehouse rebuild is one transaction. API transactions are read-only and take a shared advisory lock against ingestion, keeping multi-query responses on one published version. Invalid source keys, failed foreign keys or failed reconciliation abort publication. Attempts are written separately so failed loads remain observable. Polars performs source parsing, key validation and missing-value profiling; SQL owns the dimensional model and analytical aggregations. React renders API results and formats numbers; it does not calculate GMV, eligibility, risk, cohort membership or growth. The cohort heatmap formats returned counts as retention percentages.
 
 Money is `numeric(14,2)` in stored facts, with PostgreSQL numeric arithmetic for derived ratios. JSON numbers are converted for UI display; exact reconciliation happens in PostgreSQL and Decimal/Polars tests, never by browser floating point equality. Source timestamps have no declared timezone: they are kept as source-local, timezone-naive values. Operational load timestamps are UTC-aware.
