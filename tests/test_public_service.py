@@ -33,7 +33,7 @@ def test_no_http_mutation_or_etl_entry_point(public_client, method):
     assert response.headers['allow'] == 'GET, HEAD'
 
 
-def test_spoofed_forwarded_ips_do_not_bypass_global_budget(tmp_path):
+def test_spoofed_forwarded_ips_do_not_bypass_process_budget(tmp_path):
     (tmp_path / 'index.html').write_text('<title>Test workspace</title>')
     app = create_public_app(tmp_path, check_database=False, budget=RequestBudget(3,60))
     with TestClient(app) as client:
@@ -70,3 +70,26 @@ def test_security_headers_and_nonce_scoped_documentation(public_client):
     assert '<script nonce="' in docs.text
     assert "'nonce-" in docs.headers['content-security-policy']
     assert 'https://cdn.jsdelivr.net' not in page.headers['content-security-policy']
+
+
+def test_serverless_factory_leaves_static_files_to_cdn():
+    app = create_public_app('/missing-static-directory', check_database=False, serve_frontend=False)
+    with TestClient(app) as client:
+        assert client.get('/').status_code == 404
+        assert client.get('/api/openapi.json').status_code == 200
+
+
+def test_database_capacity_is_shared_and_released(monkeypatch):
+    from backend.db import connect
+    monkeypatch.setenv('PUBLIC_DATABASE_SLOTS', '2')
+    first = connect(read_only=True)
+    second = connect(read_only=True)
+    try:
+        with pytest.raises(psycopg.OperationalError, match='capacity'):
+            connect(read_only=True)
+        first.close()
+        with connect(read_only=True) as replacement:
+            assert replacement.execute('SELECT 1 AS ok').fetchone()['ok'] == 1
+    finally:
+        first.close()
+        second.close()

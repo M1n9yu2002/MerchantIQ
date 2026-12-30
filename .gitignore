@@ -31,3 +31,9 @@ frontend/playwright-report/
 *.zip
 coverage/
 htmlcov/
+
+# Vercel local state and generated CDN output
+.vercel/
+public/
+.vercel
+.env*

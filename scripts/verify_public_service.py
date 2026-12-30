@@ -8,12 +8,18 @@ PATHS = ['overview','overview?start=2018-08-01&end=2018-08-31&state=SP',
          'merchants?start=2018-08-01&end=2018-08-31&limit=100','fulfilment','cohorts']
 parser = argparse.ArgumentParser()
 parser.add_argument('--base', required=True)
-parser.add_argument('--reference', required=True)
+source = parser.add_mutually_exclusive_group(required=True)
+source.add_argument('--reference')
+source.add_argument('--baseline-file')
 args = parser.parse_args()
 measurements = []
+baseline = json.loads(__import__('pathlib').Path(args.baseline_file).read_text()) if args.baseline_file else None
 for path in PATHS:
-    with urllib.request.urlopen(args.reference.rstrip('/')+'/api/'+path,timeout=60) as response:
-        expected = json.load(response)
+    if baseline is not None:
+        expected = baseline[path]
+    else:
+        with urllib.request.urlopen(args.reference.rstrip('/')+'/api/'+path,timeout=60) as response:
+            expected = json.load(response)
     started = time.monotonic()
     with urllib.request.urlopen(args.base.rstrip('/')+'/api/'+path,timeout=120) as response:
         actual = json.load(response)

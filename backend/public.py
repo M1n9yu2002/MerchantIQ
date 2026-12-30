@@ -19,7 +19,7 @@ from starlette.staticfiles import StaticFiles
 from psycopg import Error as DatabaseError
 from psycopg.conninfo import conninfo_to_dict
 from backend.app import app as analytical_app
-from backend.db import connect
+from backend.db import connect, request_timings
 
 LOGGER = logging.getLogger('merchantiq.public')
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,7 +70,7 @@ def verify_application_role():
         conn.execute('SELECT 1 FROM warehouse.fact_order LIMIT 1')
 
 
-def create_public_app(frontend_dir=None, *, check_database=True, budget=None):
+def create_public_app(frontend_dir=None, *, check_database=True, budget=None, serve_frontend=True):
     directory = Path(frontend_dir or os.getenv('FRONTEND_DIST', ROOT / 'frontend/dist'))
     budget = budget or RequestBudget()
     slots = asyncio.Semaphore(4)
@@ -78,7 +78,7 @@ def create_public_app(frontend_dir=None, *, check_database=True, budget=None):
 
     @asynccontextmanager
     async def lifespan(application):
-        if not (directory / 'index.html').is_file():
+        if serve_frontend and not (directory / 'index.html').is_file():
             raise RuntimeError('Compiled frontend is required')
         if check_database:
             os.environ['PUBLIC_SERVICE'] = '1'
@@ -86,7 +86,9 @@ def create_public_app(frontend_dir=None, *, check_database=True, budget=None):
             local = os.getenv('PUBLIC_ALLOW_LOCAL_DB') == '1' and config.get('host') in ('localhost', '127.0.0.1', 'db', 'host.docker.internal')
             if not local:
                 os.environ['REQUIRE_DATABASE_TLS'] = '1'
+            started = time.perf_counter()
             await asyncio.to_thread(verify_application_role)
+            LOGGER.info('role_audit_seconds=%.3f', time.perf_counter() - started)
             health['ok'] = True
         yield
 
@@ -95,8 +97,10 @@ def create_public_app(frontend_dir=None, *, check_database=True, budget=None):
     for route in analytical_app.routes:
         if route.path.startswith('/api/') and route.path not in ('/api/docs', '/api/openapi.json'):
             app.router.routes.append(route)
-    hostname = os.getenv('RENDER_EXTERNAL_HOSTNAME', '')
-    hosts = [v.strip() for v in os.getenv('PUBLIC_HOSTS', hostname or 'localhost,127.0.0.1,testserver').split(',') if v.strip()]
+    hostname = os.getenv('RENDER_EXTERNAL_HOSTNAME') or os.getenv('VERCEL_URL', '')
+    platform_hosts = [hostname, os.getenv('VERCEL_PROJECT_PRODUCTION_URL',''), os.getenv('VERCEL_BRANCH_URL','')]
+    defaults = ','.join(v for v in platform_hosts if v) or 'localhost,127.0.0.1,testserver'
+    hosts = [v.strip() for v in os.getenv('PUBLIC_HOSTS', defaults).split(',') if v.strip()]
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
     app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)
 
@@ -111,6 +115,9 @@ def create_public_app(frontend_dir=None, *, check_database=True, budget=None):
 
     @app.middleware('http')
     async def boundary(request: Request, call_next):
+        started = time.perf_counter()
+        timings = {}
+        token = request_timings.set(timings)
         request.state.request_id = secrets.token_hex(8)
         request.state.csp_nonce = secrets.token_urlsafe(18)
         if hostname:
@@ -148,12 +155,18 @@ def create_public_app(frontend_dir=None, *, check_database=True, budget=None):
             'X-Request-ID': request.state.request_id})
         if hostname:
             response.headers['Strict-Transport-Security'] = 'max-age=31536000'
+        if os.getenv('VERCEL_REGION'):
+            response.headers['X-MerchantIQ-Region'] = os.environ['VERCEL_REGION']
         if path.startswith('/api/') or path == '/healthz':
             response.headers['Cache-Control'] = 'no-store'
         elif path.startswith('/assets/'):
             response.headers['Cache-Control'] = 'public, max-age=31536000, immutable'
         else:
             response.headers['Cache-Control'] = 'no-cache'
+        timings['app'] = time.perf_counter() - started
+        if path.startswith('/api/'):
+            response.headers['Server-Timing'] = ', '.join(f'{key};dur={value * 1000:.2f}' for key, value in timings.items())
+        request_timings.reset(token)
         return response
 
     @app.get('/healthz', include_in_schema=False)
@@ -166,7 +179,8 @@ def create_public_app(frontend_dir=None, *, check_database=True, budget=None):
                                   swagger_favicon_url='/mark.svg')
         return HTMLResponse(page.body.decode().replace('<script>', '<script nonce="' + request.state.csp_nonce + '">'))
 
-    app.mount('/', StaticFiles(directory=directory, html=True, check_dir=False), name='workspace')
+    if serve_frontend:
+        app.mount('/', StaticFiles(directory=directory, html=True, check_dir=False), name='workspace')
     return app
 
 
