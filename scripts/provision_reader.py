@@ -1,0 +1,51 @@
+"""Provision only a dedicated non-admin API role using the local deployment secret file.
+
+Run locally after ingestion; no password is printed or sent to an API client.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import secrets
+from urllib.parse import urlsplit, urlunsplit, quote
+import certifi
+import psycopg
+from psycopg import sql
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--secrets-file', default='data/deployment/secrets.json')
+args = parser.parse_args()
+path = Path(args.secrets_file)
+credentials = json.loads(path.read_text())
+password = credentials.get('reader_password') or secrets.token_hex(24)
+if os.getenv('GITHUB_ACTIONS') == 'true':
+    print('::add-mask::' + password)
+host = urlsplit(credentials['owner_url']).hostname
+local_ci = os.getenv('CI') == 'true' and host in ('localhost','127.0.0.1')
+ssl = {} if local_ci else dict(sslmode='verify-full', sslrootcert=certifi.where())
+with psycopg.connect(credentials['owner_url'], **ssl) as conn:
+    existing = conn.execute("SELECT 1 FROM pg_roles WHERE rolname='merchantiq_reader'").fetchone()
+    if not existing:
+        conn.execute("CREATE ROLE merchantiq_reader LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS CONNECTION LIMIT 5")
+    conn.execute(sql.SQL('ALTER ROLE merchantiq_reader PASSWORD {}').format(sql.Literal(password)))
+    database = conn.execute('SELECT current_database()').fetchone()[0]
+    conn.execute(sql.SQL('REVOKE ALL ON DATABASE {} FROM PUBLIC').format(sql.Identifier(database)))
+    conn.execute(sql.SQL('GRANT CONNECT ON DATABASE {} TO merchantiq_reader').format(sql.Identifier(database)))
+    conn.execute('REVOKE CREATE ON SCHEMA public FROM PUBLIC')
+    conn.execute('REVOKE ALL ON SCHEMA raw FROM PUBLIC, merchantiq_reader')
+    conn.execute('REVOKE ALL ON ALL TABLES IN SCHEMA raw FROM PUBLIC, merchantiq_reader')
+    conn.execute('GRANT USAGE ON SCHEMA warehouse, ops TO merchantiq_reader')
+    conn.execute('REVOKE ALL ON ALL TABLES IN SCHEMA warehouse, ops FROM merchantiq_reader')
+    conn.execute('GRANT SELECT ON ALL TABLES IN SCHEMA warehouse, ops TO merchantiq_reader')
+    conn.execute("ALTER ROLE merchantiq_reader SET default_transaction_read_only = on")
+    conn.execute("ALTER ROLE merchantiq_reader SET statement_timeout = '15s'")
+    conn.execute("ALTER ROLE merchantiq_reader SET lock_timeout = '5s'")
+    conn.execute("ALTER ROLE merchantiq_reader SET idle_in_transaction_session_timeout = '30s'")
+    conn.execute("ALTER ROLE merchantiq_reader SET search_path = pg_catalog, warehouse, ops")
+url = urlsplit(credentials['owner_url'])
+credentials.update(reader_password=password, reader_url=urlunsplit((url.scheme,
+    'merchantiq_reader:' + quote(password, safe='') + '@' + url.netloc.split('@',1)[1],url.path,url.query,url.fragment)))
+fd = os.open(path, os.O_WRONLY|os.O_TRUNC, 0o600)
+os.write(fd, (json.dumps(credentials) + '\n').encode())
+os.close(fd)
+print('Dedicated read-only application role provisioned; credential retained locally with mode 0600.')

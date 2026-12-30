@@ -6,7 +6,7 @@ from psycopg.errors import UndefinedTable, InvalidSchemaName
 from backend.db import connect
 from backend.metrics import risk_reasons, risk_evidence
 
-app = FastAPI(title='MerchantIQ — Merchant Intelligence & Analytics', version='0.2.1', docs_url='/api/docs', openapi_url='/api/openapi.json', redoc_url=None)
+app = FastAPI(title='MerchantIQ — Merchant Intelligence & Analytics', version='0.2.2', docs_url='/api/docs', openapi_url='/api/openapi.json', redoc_url=None)
 app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173','http://127.0.0.1:5173'], allow_methods=['GET'])
 Status = Literal['delivered','shipped','canceled','unavailable','invoiced','processing','created','approved']
 

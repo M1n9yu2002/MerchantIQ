@@ -6,3 +6,18 @@
 
 !docs/
 !docs/*.md
+
+!deploy/
+!deploy/**
+!frontend/
+!frontend/**
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/*.tsbuildinfo
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/__pycache__/

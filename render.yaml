@@ -1,0 +1,17 @@
+# Manual, release-gated deployment. This blueprint creates no database or paid resource.
+services:
+  - type: web
+    name: merchantiq-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    branch: production
+    autoDeployTrigger: commit
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: REQUIRE_DATABASE_TLS
+        value: "1"
