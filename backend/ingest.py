@@ -3,6 +3,8 @@ from pathlib import Path
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
+import csv
 import polars as pl
 from psycopg import sql
 from backend.db import connect
@@ -18,6 +20,46 @@ KEYS = {'orders':['order_id'], 'items':['order_id','order_item_id'],
         'sellers':['seller_id'], 'products':['product_id'], 'translation':['product_category_name']}
 
 
+def copy_source(conn, table, path, batch_rows=5000):
+    """Bound COPY streams at original CSV record boundaries, inside the same transaction.
+
+    csv.reader determines quoted/multiline record boundaries; recorded source text is
+    sent unchanged, preserving quoted empty strings, nulls and line endings.
+    """
+    class RecordedLines:
+        def __init__(self, source):
+            self.source, self.lines = source, []
+        def __iter__(self):
+            return self
+        def __next__(self):
+            line = next(self.source)
+            self.lines.append(line)
+            return line
+        def take(self):
+            text = ''.join(self.lines)
+            self.lines.clear()
+            return text
+
+    statement = sql.SQL('COPY raw.{} FROM STDIN WITH (FORMAT CSV, HEADER TRUE)').format(sql.Identifier(table))
+    with path.open('r', encoding='utf-8', newline='') as source:
+        lines = RecordedLines(source)
+        records = csv.reader(lines)
+        next(records)
+        header = lines.take()
+        batch = []
+        for _ in records:
+            batch.append(lines.take())
+            if len(batch) == batch_rows:
+                with conn.cursor().copy(statement) as copy:
+                    copy.write(header.encode())
+                    copy.write(''.join(batch).encode())
+                batch.clear()
+        if batch:
+            with conn.cursor().copy(statement) as copy:
+                copy.write(header.encode())
+                copy.write(''.join(batch).encode())
+
+
 def _publish():
     manifest, checks = [], []
     with connect() as conn:
@@ -28,6 +70,8 @@ def _publish():
         conn.execute('DROP SCHEMA IF EXISTS raw CASCADE')
         conn.execute('CREATE SCHEMA raw; CREATE SCHEMA warehouse')
         for table, filename in FILES.items():
+            if os.getenv('INGEST_PROGRESS') == '1':
+                print(f'Loading source: {filename}', flush=True)
             path = ROOT / 'data/raw' / filename
             frame = pl.read_csv(path, infer_schema=False)
             if not frame.height:
@@ -42,10 +86,9 @@ def _publish():
                                  nulls={k:v for k,v in zip(frame.columns,frame.null_count().row(0)) if v}))
             conn.execute(sql.SQL('CREATE TABLE raw.{} ({})').format(sql.Identifier(table),
                 sql.SQL(',').join(sql.SQL('{} text').format(sql.Identifier(c)) for c in frame.columns)))
-            with conn.cursor().copy(sql.SQL('COPY raw.{} FROM STDIN WITH (FORMAT CSV, HEADER TRUE)').format(sql.Identifier(table))) as copy:
-                with path.open('rb') as source:
-                    while block := source.read(1024*1024):
-                        copy.write(block)
+            copy_source(conn, table, path)
+        if os.getenv('INGEST_PROGRESS') == '1':
+            print('Building and validating analytical warehouse', flush=True)
         conn.execute((ROOT / 'backend/model.sql').read_text())
         assertions = {
             'order count preserved': 'SELECT abs((SELECT count(*) FROM raw.orders)-(SELECT count(*) FROM warehouse.fact_order)) AS n',
